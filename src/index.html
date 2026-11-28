@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>João Gabriel Lopes Trindade | Desenvolvedor Full Stack</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfólio de João Gabriel Lopes Trindade, desenvolvedor Full Stack com experiência em aplicações web, sistemas de gestão e automações, com foco atual em C#/.NET e Angular."
+    />
+    <meta name="author" content="João Gabriel Lopes Trindade" />
+    <meta name="theme-color" content="#171213" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="João Gabriel Lopes Trindade | Desenvolvedor Full Stack" />
+    <meta
+      property="og:description"
+      content="Portfólio de João Gabriel Lopes Trindade, desenvolvedor Full Stack com experiência em aplicações web, sistemas de gestão e automações, com foco atual em C#/.NET e Angular."
+    />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <!--
+      Quando houver domínio definitivo, adicione (com URLs absolutas):
+      <link rel="canonical" href="https://SEU-DOMINIO/" />
+      <meta property="og:url" content="https://SEU-DOMINIO/" />
+      <meta property="og:image" content="https://SEU-DOMINIO/og-image.png" />
+      <meta name="twitter:card" content="summary_large_image" />
+    -->
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <!-- Fontes: fallbacks locais definidos em styles.scss; display=swap não bloqueia a renderização. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400..800&display=swap"
+    />
+
+    <!-- Aplica o tema antes da primeira pintura para evitar flash. Mantenha a chave em sincronia com ThemeService. -->
+    <script>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('jg-portfolio:theme');
+        } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark';
+        }
+        var root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        root.style.colorScheme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F7F3F3' : '#171213');
+        try {
+          if (localStorage.getItem('jg-portfolio:lang') === 'en') root.setAttribute('lang', 'en');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+    <noscript>
+      <p style="padding: 2rem; font-family: system-ui, sans-serif">
+        João Gabriel Lopes Trindade — Desenvolvedor Full Stack. Contato:
+        <a href="mailto:jgltrindade@gmail.com">jgltrindade@gmail.com</a>
+      </p>
+    </noscript>
+  </body>
+</html>

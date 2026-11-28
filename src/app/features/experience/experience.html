@@ -1,0 +1,42 @@
+@let t = i18n.t();
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <app-section-heading
+      index="02"
+      [label]="t.experience.label"
+      [title]="t.experience.title"
+      headingId="experience-title"
+    />
+
+    <ol class="timeline" role="list">
+      @for (item of items(); track item.id; let first = $first) {
+        <li class="entry" [class.entry--latest]="first">
+          <p class="entry__period mono-label">
+            <time [attr.datetime]="item.start.iso">{{ item.start.label }}</time>
+            <span aria-hidden="true"> – </span>
+            @if (item.end) {
+              <time [attr.datetime]="item.end.iso">{{ item.end.label }}</time>
+            } @else {
+              <span>{{ t.experience.present }}</span>
+            }
+          </p>
+
+          <div class="entry__body">
+            <h3 class="entry__role">{{ item.role }}</h3>
+            <p class="entry__company">{{ item.company }}</p>
+            <p class="entry__desc">{{ item.description }}</p>
+
+            @if (item.technologies.length) {
+              <ul class="entry__tags" role="list" [attr.aria-label]="t.experience.technologies">
+                @for (tech of item.technologies; track tech) {
+                  <li><app-skill-tag>{{ tech }}</app-skill-tag></li>
+                }
+              </ul>
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,94 @@
+@let t = i18n.t();
+@let lang = i18n.lang();
+
+<section class="hero container" [class.hero--photo]="hasPhoto()" aria-labelledby="hero-title">
+  <div class="hero__content">
+    <p class="hero__eyebrow mono-label">
+      <span class="hero__eyebrow-mark" aria-hidden="true"></span>
+      {{ t.hero.eyebrow }}
+    </p>
+
+    <h1 id="hero-title" class="hero__title">
+      <span class="hero__name">{{ profile.fullName }}</span>
+      <span class="hero__headline">{{ t.hero.headline }}</span>
+    </h1>
+
+    <p class="hero__summary">{{ t.hero.summary }}</p>
+
+    <div class="hero__ctas">
+      <a class="btn btn--primary" href="#projects">
+        {{ t.hero.ctaProjects }}
+        <app-icon name="arrow-down" />
+      </a>
+      <a class="btn" href="#contact">{{ t.hero.ctaContact }}</a>
+    </div>
+
+    <div class="hero__meta">
+      <p class="hero__meta-item">
+        <app-icon name="pin" />
+        <span class="visually-hidden">{{ t.hero.location }}:</span>
+        {{ profile.location[lang] }}
+      </p>
+
+      @if (profile.availability !== 'hidden') {
+        <p class="hero__meta-item hero__availability" [attr.data-state]="profile.availability">
+          <span class="hero__availability-dot" aria-hidden="true"></span>
+          {{ t.hero.availability[profile.availability] }}
+        </p>
+      }
+
+      <ul class="hero__social" role="list" [attr.aria-label]="t.a11y.socialLinks">
+        <li>
+          <a class="hero__social-link" [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">
+            <app-icon name="linkedin" />
+            <span class="visually-hidden">LinkedIn {{ t.a11y.opensInNewTab }}</span>
+          </a>
+        </li>
+        <li>
+          <a class="hero__social-link" [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">
+            <app-icon name="github" />
+            <span class="visually-hidden">GitHub {{ t.a11y.opensInNewTab }}</span>
+          </a>
+        </li>
+        <li>
+          <a class="hero__social-link" [href]="'mailto:' + profile.email">
+            <app-icon name="mail" />
+            <span class="visually-hidden">{{ t.contact.emailLabel }}: {{ profile.email }}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  @if (hasPhoto()) {
+    <figure class="hero__photo">
+      @if (profile.photo.src) {
+        <img
+          [src]="profile.photo.src"
+          [alt]="profile.photo.alt[lang]"
+          width="480"
+          height="600"
+          fetchpriority="high"
+          decoding="async"
+        />
+      } @else {
+        <div class="hero__photo-placeholder">
+          <span class="mono-label">{{ t.hero.photoPlaceholder }}</span>
+          <code>{{ t.hero.photoPlaceholderHint }}</code>
+        </div>
+      }
+    </figure>
+  }
+</section>
+
+@if (showVariantSwitch) {
+  <div class="variant-switch" role="group" [attr.aria-label]="t.hero.variantSwitch">
+    <span class="mono-label">Hero</span>
+    <button type="button" [attr.aria-pressed]="!hasPhoto()" (click)="setVariant('typographic')">
+      {{ t.hero.variantTypographic }}
+    </button>
+    <button type="button" [attr.aria-pressed]="hasPhoto()" (click)="setVariant('photo')">
+      {{ t.hero.variantPhoto }}
+    </button>
+  </div>
+}

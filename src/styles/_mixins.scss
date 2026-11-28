@@ -1,0 +1,30 @@
+// Breakpoints (mobile-first).
+$bp-md: 48rem; // 768px — tablet
+$bp-lg: 64rem; // 1024px — desktop
+
+@mixin md {
+  @media (min-width: $bp-md) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (min-width: $bp-lg) {
+    @content;
+  }
+}
+
+@mixin below-md {
+  @media (max-width: calc(#{$bp-md} - 0.02rem)) {
+    @content;
+  }
+}
+
+// Metadado técnico em DM Mono.
+@mixin mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

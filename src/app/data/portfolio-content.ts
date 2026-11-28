@@ -1,0 +1,275 @@
+// Conteúdo do portfólio — fonte única dos dados exibidos no site.
+//
+// Regras de integridade:
+// - Não inventar datas, cargos, métricas, links, tecnologias ou status.
+// - Campos vazios ('' ou []) são ocultados automaticamente no site.
+// - Revise status, stacks e links dos projetos antes de cada publicação.
+
+import { Experience } from '../models/experience.model';
+import { Education, Profile, Skills, SpokenLanguage } from '../models/profile.model';
+import { Project } from '../models/project.model';
+
+export const profile: Profile = {
+  fullName: 'João Gabriel Lopes Trindade',
+  role: {
+    pt: 'Desenvolvedor Full Stack',
+    en: 'Full Stack Developer',
+  },
+  location: {
+    pt: 'Santa Catarina, Brasil',
+    en: 'Santa Catarina, Brazil',
+  },
+  email: 'jgltrindade@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/jgltrindade',
+  githubUrl: 'https://github.com/jgltrindade',
+  // Telefone intencionalmente omitido do site.
+
+  // Edite conforme sua situação: 'open' | 'employed' | 'hidden'.
+  availability: 'open',
+
+  // 'photo' ou 'typographic'. Também é possível comparar via URL: ?hero=typographic
+  heroVariant: 'photo',
+  photo: {
+    // Caminho relativo a public/. WebP 960×1200 (4:5).
+    src: 'images/joao-gabriel.webp',
+    alt: {
+      pt: 'Fotografia profissional de João Gabriel Lopes Trindade',
+      en: 'Professional photo of João Gabriel Lopes Trindade',
+    },
+  },
+};
+
+// Ordem cronológica inversa.
+export const experiences: Experience[] = [
+  {
+    id: 'sensus',
+    company: 'SENSUS Software',
+    role: { pt: 'Programador Full Stack Jr.', en: 'Junior Full Stack Developer' },
+    start: { year: 2025, month: 7 },
+    end: { year: 2026, month: 6 },
+    description: {
+      pt: 'Desenvolvimento de novas funcionalidades para produtos voltados ao chão de fábrica, incluindo soluções relacionadas a estoque e manufatura.',
+      en: 'Developed new features for shop-floor software products, including inventory and manufacturing solutions.',
+    },
+    technologies: ['C#', '.NET', 'Vue.js'],
+  },
+  {
+    id: 'procel',
+    company: 'Procel Software',
+    role: { pt: 'Auxiliar de Suporte de TI', en: 'IT Support Assistant' },
+    start: { year: 2024, month: 5 },
+    end: { year: 2025, month: 7 },
+    description: {
+      pt: 'Atendimento de suporte técnico de primeiro nível, manutenção, atualização e instalação do sistema ERP.',
+      en: 'Provided first-level technical support and handled maintenance, updates and installation of the ERP system.',
+    },
+    technologies: [
+      'ERP',
+      { pt: 'Suporte N1', en: 'Tier 1 support' },
+      { pt: 'Atendimento', en: 'Customer service' },
+    ],
+  },
+  {
+    id: 'ceon',
+    company: 'Ceon Tecnologia / Martinelli Labs',
+    role: { pt: 'Programador Full Stack Jr.', en: 'Junior Full Stack Developer' },
+    start: { year: 2021, month: 11 },
+    end: { year: 2024, month: 1 },
+    description: {
+      pt: 'Implementação de layouts e funcionalidades, correção de bugs e desenvolvimento/manutenção de plataformas web utilizando Yii2. Criação de automações em C# com Selenium para coleta de notas fiscais online.',
+      en: 'Implemented layouts and features, fixed bugs, and built and maintained web platforms with Yii2. Created C# automations with Selenium to collect electronic invoices online.',
+    },
+    technologies: ['PHP', 'Yii2', 'C#', 'Selenium', 'JavaScript', 'CSS', 'SQL'],
+  },
+];
+
+export const projects: Project[] = [
+  {
+    id: 'psicosaas',
+    name: 'PsicoSaaS',
+    category: {
+      pt: 'Plataforma SaaS / gestão de consultórios',
+      en: 'SaaS platform / practice management',
+    },
+    // README do repositório: "MVP concluído (Fases 0 a 7)", executado localmente.
+    status: 'mvp-completed',
+    description: {
+      pt: 'Plataforma para apoiar a organização da rotina de consultórios e profissionais de psicologia: pacientes, agenda, prontuário, cobranças e equipe em um só lugar.',
+      en: 'A platform designed to support the daily operations of psychology practices: patients, scheduling, clinical records, billing and staff in one place.',
+    },
+    highlights: [
+      {
+        // Funcionalidades conferidas no README e no plano de implementação do repositório.
+        kind: 'implemented',
+        items: {
+          pt: [
+            'Multi-organização com isolamento de dados e permissões por papel (proprietário, recepção, financeiro e psicólogo)',
+            'Agenda diária, semanal e mensal com bloqueio de horários sobrepostos',
+            'Prontuário e áudio de sessões criptografados; registros finalizados são imutáveis e corrigidos por adendos',
+            'Financeiro com cobranças, pagamentos parciais e lembretes de cobrança por WhatsApp',
+            'Autenticação com JWT de curta duração, refresh token em cookie HttpOnly e auditoria de acessos',
+          ],
+          en: [
+            'Multi-organization setup with data isolation and role-based permissions (owner, front desk, finance and psychologist)',
+            'Daily, weekly and monthly calendar that blocks overlapping appointments',
+            'Encrypted clinical records and session audio; finalized records are immutable and corrected through addenda',
+            'Billing with charges, partial payments and WhatsApp payment reminders',
+            'Authentication with short-lived JWTs, HttpOnly refresh-token cookies and access auditing',
+          ],
+        },
+      },
+    ],
+    technologies: [
+      'C# / .NET 10',
+      'ASP.NET Core',
+      'EF Core',
+      'MySQL',
+      'Angular',
+      'Angular Material',
+      'xUnit',
+    ],
+    repositoryUrl: 'https://github.com/jgltrindade/PsicoSaaS',
+    demoUrl: '',
+  },
+  {
+    id: 'mercado-no-controle',
+    name: 'Mercado no Controle',
+    context: 'Smart Grocery',
+    category: {
+      pt: 'Aplicação de gestão de compras',
+      en: 'Grocery management app',
+    },
+    // docs/STATUS_DESENVOLVIMENTO.md: todas as fases (1 a 7) concluídas, executado localmente.
+    status: 'completed',
+    description: {
+      pt: 'Aplicação web pessoal para controle de despesas de supermercado e acompanhamento histórico de preços, com leitura de notas fiscais assistida por IA.',
+      en: 'A personal web app for tracking grocery spending and price history over time, with AI-assisted receipt reading.',
+    },
+    highlights: [
+      {
+        // Funcionalidades conferidas no README e em docs/STATUS_DESENVOLVIMENTO.md.
+        kind: 'implemented',
+        items: {
+          pt: [
+            'Leitura de notas fiscais com IA (Claude), com conferência antes de registrar a compra',
+            'Histórico de preços normalizados por kg, litro ou unidade e comparação entre supermercados',
+            'Dashboard com indicadores e relatórios exportáveis em CSV, Excel e PDF',
+            'Cadastros com validação de CNPJ e código de barras (GTIN)',
+            'Login com sessão protegida, backup completo e exportação dos dados',
+          ],
+          en: [
+            'AI receipt reading (Claude), with a review step before the purchase is recorded',
+            'Price history normalized per kg, liter or unit, with comparison across supermarkets',
+            'Dashboard with key metrics and reports exportable to CSV, Excel and PDF',
+            'Store and product records with CNPJ and barcode (GTIN) validation',
+            'Login with protected sessions, full backup and data export',
+          ],
+        },
+      },
+    ],
+    technologies: [
+      'C# / .NET 10',
+      'ASP.NET Core',
+      'EF Core',
+      'SQLite',
+      'Angular',
+      'Angular Material',
+      'Apache ECharts',
+      'Claude API',
+    ],
+    repositoryUrl: 'https://github.com/jgltrindade/MercadoNoControle',
+    demoUrl: '',
+  },
+  {
+    id: 'san-remo-crm',
+    name: { pt: 'CRM e Roleta de Leads', en: 'CRM & Lead Roulette' },
+    context: 'San Remo Imóveis',
+    category: {
+      pt: 'Desafio técnico Full Stack',
+      en: 'Full Stack technical challenge',
+    },
+    status: 'completed-deployed',
+    description: {
+      pt: 'CRM imobiliário desenvolvido para o desafio técnico Full Stack da San Remo Imóveis. O gestor organiza os leads, os corretores confirmam presença por QR Code e a roleta distribui os leads entre os corretores presentes, numa fila circular contínua.',
+      en: 'Real-estate CRM built for the San Remo Imóveis Full Stack technical challenge. Managers organize leads, brokers check in with a QR code, and the roulette assigns leads to present brokers in a continuous circular queue.',
+    },
+    highlights: [
+      {
+        // Funcionalidades conferidas no README do repositório publicado.
+        kind: 'implemented',
+        items: {
+          pt: [
+            'Leads em Kanban ou tabela, com filtros, e funil de Novo a Ganho ou Perdido',
+            'Presença por QR Code renovado a cada 5 minutos, válida por 5 horas',
+            'Distribuição round-robin em uma única transação no banco, sem atribuições duplicadas',
+            'Row Level Security: cada corretor acessa apenas os próprios leads',
+            'Dashboard do gestor, histórico de distribuições e observações datadas',
+          ],
+          en: [
+            'Leads in Kanban or table view, with filters and a pipeline from New to Won or Lost',
+            'QR-code attendance renewed every 5 minutes and valid for 5 hours',
+            'Round-robin assignment in a single database transaction, with no duplicate assignments',
+            'Row Level Security: each broker can only access their own leads',
+            'Manager dashboard, assignment history and dated notes',
+          ],
+        },
+      },
+    ],
+    // Stack do desafio (não é a stack deste portfólio).
+    technologies: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'Supabase',
+      'PostgreSQL',
+      'Vercel',
+      'Claude (Anthropic)',
+    ],
+    repositoryUrl: 'https://github.com/jgltrindade/san-remo-crm',
+    demoUrl: 'https://san-remo-crm.vercel.app',
+  },
+];
+
+export const skills: Skills = {
+  focus: ['C#', '.NET', 'ASP.NET Core', 'Angular', 'TypeScript', 'SQL', 'REST APIs', 'Git / GitHub'],
+  complementary: [
+    'Vue.js',
+    'PHP',
+    'Yii2',
+    'JavaScript',
+    'CSS',
+    'Bootstrap',
+    'React',
+    'Quasar',
+    'Selenium',
+    'Xamarin',
+    'Unity',
+    'MVC',
+    'MVVM',
+  ],
+};
+
+export const education: Education[] = [
+  {
+    id: 'ads',
+    level: { pt: 'Tecnólogo', en: 'Associate degree' },
+    name: {
+      pt: 'Análise e Desenvolvimento de Sistemas',
+      en: 'Systems Analysis and Development',
+    },
+    status: { pt: 'Conclusão prevista: 2026', en: 'Expected completion: 2026' },
+    institution: '',
+  },
+  {
+    id: 'tecnico-jogos',
+    level: { pt: 'Técnico', en: 'Technical course' },
+    name: { pt: 'Programação de Jogos', en: 'Game Programming' },
+    status: { pt: 'Concluído', en: 'Completed' },
+    institution: '',
+  },
+];
+
+export const spokenLanguages: SpokenLanguage[] = [
+  { name: { pt: 'Inglês', en: 'English' }, level: { pt: 'Avançado', en: 'Advanced' } },
+];

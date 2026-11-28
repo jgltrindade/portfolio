@@ -1,0 +1,60 @@
+@let t = i18n.t();
+
+<a class="skip-link" href="#main">{{ t.a11y.skipToContent }}</a>
+
+<header class="header" [class.is-open]="menuOpen()">
+  <div class="container header__bar">
+    <a class="wordmark" href="#top" [attr.aria-label]="t.a11y.home" (click)="closeMenu()">
+      JG<span class="wordmark__dot">.</span>
+    </a>
+
+    <nav class="nav" id="main-nav" [attr.aria-label]="t.a11y.mainNav">
+      <ul class="nav__list" role="list">
+        @for (key of navKeys; track key) {
+          <li>
+            <a class="nav__link" [href]="'#' + key" (click)="closeMenu()">{{ t.nav[key] }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="controls">
+      <div class="lang" role="group" [attr.aria-label]="t.a11y.language">
+        @for (code of langs; track code) {
+          <button
+            type="button"
+            class="lang__btn"
+            [class.is-active]="i18n.lang() === code"
+            [attr.aria-pressed]="i18n.lang() === code"
+            [attr.aria-label]="code === 'pt' ? t.a11y.switchToPt : t.a11y.switchToEn"
+            [attr.lang]="code === 'pt' ? 'pt-BR' : 'en'"
+            (click)="i18n.set(code)"
+          >
+            {{ code.toUpperCase() }}
+          </button>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="icon-btn"
+        [attr.aria-label]="themeLabel()"
+        [attr.title]="themeLabel()"
+        (click)="themeService.toggle()"
+      >
+        <app-icon [name]="themeService.theme() === 'dark' ? 'sun' : 'moon'" />
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        aria-controls="main-nav"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? t.a11y.closeMenu : t.a11y.openMenu"
+        (click)="toggleMenu()"
+      >
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </div>
+</header>
