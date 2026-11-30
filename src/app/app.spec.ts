@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { HeroPhotoService } from './core/services/hero-photo.service';
 import { LanguageService } from './core/services/language.service';
 
 describe('App', () => {
@@ -15,14 +16,27 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render a single h1 with the name and headline', async () => {
+  it('should render a single h1 with the name, followed by the headline', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const headings = compiled.querySelectorAll('h1');
     expect(headings.length).toBe(1);
     expect(headings[0].textContent).toContain('João Gabriel Lopes Trindade');
-    expect(headings[0].textContent).toContain('Construindo soluções com código e propósito.');
+    expect(compiled.querySelector('.hero__headline')?.textContent).toContain(
+      'Construindo soluções com código e propósito.',
+    );
+  });
+
+  it('should show the wordmark in the header while the hero photo is visible', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const brand = (fixture.nativeElement as HTMLElement).querySelector('.brand');
+    expect(brand?.classList.contains('brand--avatar')).toBe(false);
+
+    TestBed.inject(HeroPhotoService).setVisible(false);
+    await fixture.whenStable();
+    expect(brand?.classList.contains('brand--avatar')).toBe(true);
   });
 
   it('should switch content and document lang to English', async () => {
@@ -30,7 +44,7 @@ describe('App', () => {
     TestBed.inject(LanguageService).set('en');
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
+    expect(compiled.querySelector('.hero__headline')?.textContent).toContain(
       'Building solutions with code and purpose.',
     );
     expect(document.documentElement.lang).toBe('en');

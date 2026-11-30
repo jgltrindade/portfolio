@@ -4,8 +4,30 @@
 
 <header class="header" [class.is-open]="menuOpen()">
   <div class="container header__bar">
-    <a class="wordmark" href="#top" [attr.aria-label]="t.a11y.home" (click)="closeMenu()">
-      JG<span class="wordmark__dot">.</span>
+    <!-- Wordmark e avatar ocupam a mesma célula; um some quando o outro aparece. -->
+    <a
+      class="brand"
+      href="#top"
+      [class.brand--avatar]="showAvatar()"
+      [attr.aria-label]="t.a11y.home"
+      (click)="closeMenu()"
+    >
+      <span class="wordmark" [attr.aria-hidden]="showAvatar()">
+        JG<span class="wordmark__dot">.</span>
+      </span>
+
+      @if (profile.photo.src) {
+        <span class="brand__identity" aria-hidden="true">
+          <img class="brand__avatar" [src]="profile.photo.src" alt="" width="72" height="72" />
+          <span class="brand__text">
+            <strong class="brand__name">
+              <span class="brand__name--full">{{ profile.fullName }}</span>
+              <span class="brand__name--short">{{ profile.shortName }}</span>
+            </strong>
+            <small class="brand__role">{{ profile.role[i18n.lang()] }}</small>
+          </span>
+        </span>
+      }
     </a>
 
     <nav class="nav" id="main-nav" [attr.aria-label]="t.a11y.mainNav">

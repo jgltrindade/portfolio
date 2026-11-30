@@ -11,6 +11,7 @@ import { Project } from '../models/project.model';
 
 export const profile: Profile = {
   fullName: 'João Gabriel Lopes Trindade',
+  shortName: 'João Gabriel',
   role: {
     pt: 'Desenvolvedor Full Stack',
     en: 'Full Stack Developer',

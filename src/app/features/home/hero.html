@@ -8,10 +8,29 @@
       {{ t.hero.eyebrow }}
     </p>
 
-    <h1 id="hero-title" class="hero__title">
-      <span class="hero__name">{{ profile.fullName }}</span>
-      <span class="hero__headline">{{ t.hero.headline }}</span>
-    </h1>
+    <div class="hero__identity">
+      @if (hasPhoto() && profile.photo.src) {
+        <!-- Avatar das telas estreitas; decorativo, o nome está ao lado. -->
+        <img
+          #avatar
+          class="hero__avatar"
+          [src]="profile.photo.src"
+          alt=""
+          width="112"
+          height="112"
+          decoding="async"
+        />
+      }
+      <div class="hero__identity-text">
+        <h1 id="hero-title" class="hero__name">{{ profile.fullName }}</h1>
+        <p class="hero__location">
+          <span class="visually-hidden">{{ t.hero.location }}:</span>
+          {{ profile.location[lang] }}
+        </p>
+      </div>
+    </div>
+
+    <p class="hero__headline">{{ t.hero.headline }}</p>
 
     <p class="hero__summary">{{ t.hero.summary }}</p>
 
@@ -24,16 +43,15 @@
     </div>
 
     <div class="hero__meta">
-      <p class="hero__meta-item">
-        <app-icon name="pin" />
-        <span class="visually-hidden">{{ t.hero.location }}:</span>
-        {{ profile.location[lang] }}
-      </p>
-
-      @if (profile.availability !== 'hidden') {
-        <p class="hero__meta-item hero__availability" [attr.data-state]="profile.availability">
+      @if (availabilityLabel()) {
+        <!-- Com retrato em telas largas, o selo fica preso à foto (ver .hero__chip). -->
+        <p
+          class="hero__meta-item hero__availability"
+          [class.hero__availability--moves-to-photo]="hasPhoto()"
+          [attr.data-state]="profile.availability"
+        >
           <span class="hero__availability-dot" aria-hidden="true"></span>
-          {{ t.hero.availability[profile.availability] }}
+          {{ availabilityLabel() }}
         </p>
       }
 
@@ -61,12 +79,13 @@
   </div>
 
   @if (hasPhoto()) {
-    <figure class="hero__photo">
+    <!-- Retrato circular das telas largas (a partir de 768px). -->
+    <figure #portrait class="hero__photo">
       @if (profile.photo.src) {
         <img
           [src]="profile.photo.src"
           [alt]="profile.photo.alt[lang]"
-          width="480"
+          width="600"
           height="600"
           fetchpriority="high"
           decoding="async"
@@ -77,18 +96,17 @@
           <code>{{ t.hero.photoPlaceholderHint }}</code>
         </div>
       }
+
+      @if (availabilityLabel()) {
+        <p class="hero__chip" [attr.data-state]="profile.availability">
+          <span class="hero__availability-dot" aria-hidden="true"></span>
+          {{ availabilityLabel() }}
+        </p>
+      }
     </figure>
   }
 </section>
 
 @if (showVariantSwitch) {
-  <div class="variant-switch" role="group" [attr.aria-label]="t.hero.variantSwitch">
-    <span class="mono-label">Hero</span>
-    <button type="button" [attr.aria-pressed]="!hasPhoto()" (click)="setVariant('typographic')">
-      {{ t.hero.variantTypographic }}
-    </button>
-    <button type="button" [attr.aria-pressed]="hasPhoto()" (click)="setVariant('photo')">
-      {{ t.hero.variantPhoto }}
-    </button>
-  </div>
+  <app-hero-variant-switch [(variant)]="variant" />
 }

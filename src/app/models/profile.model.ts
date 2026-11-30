@@ -12,6 +12,8 @@ export type Availability = 'open' | 'employed' | 'hidden';
 
 export interface Profile {
   fullName: string;
+  /** Versão curta do nome, usada no cabeçalho em telas pequenas. */
+  shortName: string;
   role: Localized;
   location: Localized;
   email: string;

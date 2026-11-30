@@ -2,24 +2,37 @@ import {
   ChangeDetectionStrategy,
   Component,
   DOCUMENT,
+  ElementRef,
   computed,
+  effect,
   inject,
   isDevMode,
   signal,
+  viewChild,
 } from '@angular/core';
+import { HeroPhotoService } from '../../core/services/hero-photo.service';
 import { LanguageService } from '../../core/services/language.service';
 import { profile } from '../../data/portfolio-content';
 import { HeroVariant } from '../../models/profile.model';
 import { Icon } from '../../shared/components/icon/icon';
+import { HeroVariantSwitch } from './hero-variant-switch';
+
+/** Altura do cabeçalho fixo (`--header-h`): a foto conta como "fora da tela" quando passa por baixo dele. */
+const HEADER_HEIGHT_PX = 64;
 
 /**
- * Hero com duas apresentações: tipográfica ou com fotografia.
- * A variante vem de `profile.heroVariant` e pode ser sobrescrita pela URL (`?hero=photo` ou `?hero=typographic`)
- * para comparar as duas versões sem alterar o código.
+ * Hero com duas apresentações: com fotografia ou tipográfica.
+ *
+ * Com fotografia:
+ * - telas a partir de 768px: retrato circular com anel e selo de disponibilidade;
+ * - telas menores: avatar circular junto ao nome.
+ * Em ambos os casos, quando a foto sai da tela o cabeçalho passa a exibir o avatar (HeroPhotoService).
+ *
+ * A variante vem de `profile.heroVariant` e pode ser sobrescrita pela URL (`?hero=photo` ou `?hero=typographic`).
  */
 @Component({
   selector: 'app-hero',
-  imports: [Icon],
+  imports: [Icon, HeroVariantSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
@@ -27,14 +40,50 @@ import { Icon } from '../../shared/components/icon/icon';
 export class Hero {
   protected readonly i18n = inject(LanguageService);
   private readonly document = inject(DOCUMENT);
+  private readonly heroPhoto = inject(HeroPhotoService);
 
   protected readonly profile = profile;
   protected readonly showVariantSwitch = isDevMode();
   protected readonly variant = signal<HeroVariant>(this.initialVariant());
   protected readonly hasPhoto = computed(() => this.variant() === 'photo');
+  /** Texto do estado de disponibilidade; vazio quando `availability` é 'hidden'. */
+  protected readonly availabilityLabel = computed(() => {
+    const availability = profile.availability;
+    return availability === 'hidden' ? '' : this.i18n.t().hero.availability[availability];
+  });
 
-  protected setVariant(variant: HeroVariant): void {
-    this.variant.set(variant);
+  /** Retrato (telas largas) e avatar (telas estreitas): só um deles fica visível por vez, via CSS. */
+  private readonly portrait = viewChild<ElementRef<HTMLElement>>('portrait');
+  private readonly avatar = viewChild<ElementRef<HTMLElement>>('avatar');
+
+  constructor() {
+    effect((onCleanup) => {
+      const targets = [this.portrait(), this.avatar()]
+        .filter((ref): ref is ElementRef<HTMLElement> => !!ref)
+        .map((ref) => ref.nativeElement);
+      const Observer = this.document.defaultView?.IntersectionObserver;
+
+      if (!targets.length || !Observer) {
+        this.heroPhoto.setVisible(true);
+        return;
+      }
+
+      // Elementos com display:none nunca intersectam; basta um visível para a foto contar como visível.
+      const state = new Map<Element, boolean>();
+      const observer = new Observer(
+        (entries) => {
+          for (const entry of entries) state.set(entry.target, entry.isIntersecting);
+          this.heroPhoto.setVisible([...state.values()].some(Boolean));
+        },
+        { rootMargin: `-${HEADER_HEIGHT_PX}px 0px 0px 0px` },
+      );
+      targets.forEach((target) => observer.observe(target));
+
+      onCleanup(() => {
+        observer.disconnect();
+        this.heroPhoto.setVisible(true);
+      });
+    });
   }
 
   private initialVariant(): HeroVariant {
