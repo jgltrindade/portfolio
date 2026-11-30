@@ -86,6 +86,18 @@ describe('App', () => {
     });
   });
 
+  it('should show a decorative icon for every technology in the skills section', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const tags = [...(fixture.nativeElement as HTMLElement).querySelectorAll('#skills app-skill-tag')];
+    expect(tags.length).toBeGreaterThan(0);
+    for (const tag of tags) {
+      const icon = tag.querySelector('app-tech-icon');
+      expect(icon?.getAttribute('aria-hidden')).toBe('true');
+      expect(icon?.querySelector('svg path'), tag.textContent?.trim()).toBeTruthy();
+    }
+  });
+
   it('should toggle project card details with an accessible button', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

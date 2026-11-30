@@ -3,10 +3,12 @@ import { LanguageService } from '../../core/services/language.service';
 import { skills } from '../../data/portfolio-content';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { SkillTag } from '../../shared/components/skill-tag/skill-tag';
+import { TechIcon } from '../../shared/components/tech-icon/tech-icon';
+import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-skills',
-  imports: [SectionHeading, SkillTag],
+  imports: [SectionHeading, SkillTag, TechIcon, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     @use 'mixins' as *;
@@ -49,6 +51,11 @@ import { SkillTag } from '../../shared/components/skill-tag/skill-tag';
       margin-top: var(--space-2);
     }
 
+    .group--focus app-tech-icon {
+      color: var(--color-accent);
+      opacity: 1;
+    }
+
     .group--focus app-skill-tag {
       min-height: 2.25rem;
       padding-inline: var(--space-4);
@@ -57,9 +64,10 @@ import { SkillTag } from '../../shared/components/skill-tag/skill-tag';
   `,
   template: `
     @let t = i18n.t();
-    <section id="skills" class="section" aria-labelledby="skills-title">
+    <section id="skills" class="section mesh-bg mesh-bg--section" aria-labelledby="skills-title">
       <div class="container">
         <app-section-heading
+          appReveal
           index="04"
           [label]="t.skills.label"
           [title]="t.skills.title"
@@ -67,22 +75,24 @@ import { SkillTag } from '../../shared/components/skill-tag/skill-tag';
         />
 
         <div class="groups">
-          <div class="group group--focus">
+          <div class="group group--focus" appReveal>
             <h3>{{ t.skills.focusTitle }}</h3>
             <p>{{ t.skills.focusText }}</p>
             <ul class="tags" role="list">
               @for (skill of skills.focus; track skill) {
-                <li><app-skill-tag class="is-accent">{{ skill }}</app-skill-tag></li>
+                <li>
+                  <app-skill-tag class="is-accent"><app-tech-icon [name]="skill" />{{ skill }}</app-skill-tag>
+                </li>
               }
             </ul>
           </div>
 
-          <div class="group">
+          <div class="group" [appReveal]="1">
             <h3>{{ t.skills.complementaryTitle }}</h3>
             <p>{{ t.skills.complementaryText }}</p>
             <ul class="tags" role="list">
               @for (skill of skills.complementary; track skill) {
-                <li><app-skill-tag>{{ skill }}</app-skill-tag></li>
+                <li><app-skill-tag><app-tech-icon [name]="skill" />{{ skill }}</app-skill-tag></li>
               }
             </ul>
           </div>

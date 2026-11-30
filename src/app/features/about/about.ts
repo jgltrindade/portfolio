@@ -3,10 +3,11 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { profile, spokenLanguages } from '../../data/portfolio-content';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
+import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-about',
-  imports: [SectionHeading, LowerCasePipe],
+  imports: [SectionHeading, LowerCasePipe, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     @use 'mixins' as *;
@@ -55,15 +56,16 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
       <div class="container about">
         <div>
           <app-section-heading
+            appReveal
             index="01"
             [label]="t.about.label"
             [title]="t.about.title"
             headingId="about-title"
           />
-          <p class="about__body">{{ t.about.body }}</p>
+          <p class="about__body" [appReveal]="1">{{ t.about.body }}</p>
         </div>
 
-        <dl class="facts" [attr.aria-label]="t.about.factsLabel">
+        <dl class="facts" [appReveal]="2" [attr.aria-label]="t.about.factsLabel">
           <div>
             <dt class="mono-label">{{ t.about.factFocus }}</dt>
             <dd>{{ t.about.factFocusValue }}</dd>

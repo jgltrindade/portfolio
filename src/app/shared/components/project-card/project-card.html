@@ -2,7 +2,7 @@
 @let t = i18n.t();
 @let lang = i18n.lang();
 
-<article #card class="card" [class.is-expanded]="expanded()" [attr.aria-labelledby]="headingId()">
+<article #card class="card mesh-bg mesh-bg--corner" [class.is-expanded]="expanded()" [attr.aria-labelledby]="headingId()">
   <div class="card__top">
     <p class="mono-label">{{ p.category[lang] }}</p>
     <p class="status" [attr.data-status]="p.status">

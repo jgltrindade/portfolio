@@ -3,12 +3,12 @@
 
 <section class="hero container" [class.hero--photo]="hasPhoto()" aria-labelledby="hero-title">
   <div class="hero__content">
-    <p class="hero__eyebrow mono-label">
+    <p class="hero__eyebrow mono-label enter">
       <span class="hero__eyebrow-mark" aria-hidden="true"></span>
       {{ t.hero.eyebrow }}
     </p>
 
-    <div class="hero__identity">
+    <div class="hero__identity enter" style="--enter-delay: 0.06s">
       @if (hasPhoto() && profile.photo.src) {
         <!-- Avatar das telas estreitas; decorativo, o nome está ao lado. -->
         <img
@@ -30,11 +30,11 @@
       </div>
     </div>
 
-    <p class="hero__headline">{{ t.hero.headline }}</p>
+    <p class="hero__headline enter" style="--enter-delay: 0.12s">{{ t.hero.headline }}</p>
 
-    <p class="hero__summary">{{ t.hero.summary }}</p>
+    <p class="hero__summary enter" style="--enter-delay: 0.18s">{{ t.hero.summary }}</p>
 
-    <div class="hero__ctas">
+    <div class="hero__ctas enter" style="--enter-delay: 0.24s">
       <a class="btn btn--primary" href="#projects">
         {{ t.hero.ctaProjects }}
         <app-icon name="arrow-down" />
@@ -42,7 +42,7 @@
       <a class="btn" href="#contact">{{ t.hero.ctaContact }}</a>
     </div>
 
-    <div class="hero__meta">
+    <div class="hero__meta enter" style="--enter-delay: 0.3s">
       @if (availabilityLabel()) {
         <!-- Com retrato em telas largas, o selo fica preso à foto (ver .hero__chip). -->
         <p
@@ -80,7 +80,7 @@
 
   @if (hasPhoto()) {
     <!-- Retrato circular das telas largas (a partir de 768px). -->
-    <figure #portrait class="hero__photo">
+    <figure #portrait class="hero__photo enter--zoom" style="--enter-delay: 0.15s">
       @if (profile.photo.src) {
         <img
           [src]="profile.photo.src"

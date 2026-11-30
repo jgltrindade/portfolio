@@ -18,6 +18,14 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       font-size: var(--fs-xs);
       line-height: 1.2;
       white-space: nowrap;
+      transition:
+        transform 0.2s var(--ease),
+        border-color 0.2s var(--ease);
+    }
+
+    :host(:hover) {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
     }
 
     :host(.is-accent) {

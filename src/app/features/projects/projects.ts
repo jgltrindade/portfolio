@@ -3,10 +3,11 @@ import { LanguageService } from '../../core/services/language.service';
 import { projects } from '../../data/portfolio-content';
 import { ProjectCard } from '../../shared/components/project-card/project-card';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
+import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-projects',
-  imports: [SectionHeading, ProjectCard],
+  imports: [SectionHeading, ProjectCard, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     @use 'mixins' as *;
@@ -44,6 +45,7 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
     <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="container">
         <app-section-heading
+          appReveal
           index="03"
           [label]="t.projects.label"
           [title]="t.projects.title"
@@ -54,7 +56,7 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
 
         <ul class="grid" [class.grid--thirds]="projects.length % 3 === 0" role="list">
           @for (project of projects; track project.id) {
-            <li><app-project-card [project]="project" /></li>
+            <li [appReveal]="$index"><app-project-card [project]="project" /></li>
           }
         </ul>
       </div>

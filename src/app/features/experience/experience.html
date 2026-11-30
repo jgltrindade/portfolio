@@ -1,8 +1,9 @@
 @let t = i18n.t();
 
-<section id="experience" class="section" aria-labelledby="experience-title">
+<section id="experience" class="section mesh-bg mesh-bg--section" aria-labelledby="experience-title">
   <div class="container">
     <app-section-heading
+      appReveal
       index="02"
       [label]="t.experience.label"
       [title]="t.experience.title"
@@ -11,7 +12,7 @@
 
     <ol class="timeline" role="list">
       @for (item of items(); track item.id; let first = $first) {
-        <li class="entry" [class.entry--latest]="first">
+        <li class="entry" [class.entry--latest]="first" [appReveal]="$index">
           <p class="entry__period mono-label">
             <time [attr.datetime]="item.start.iso">{{ item.start.label }}</time>
             <span aria-hidden="true"> – </span>

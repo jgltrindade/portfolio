@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { education, spokenLanguages } from '../../data/portfolio-content';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
+import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-education',
-  imports: [SectionHeading],
+  imports: [SectionHeading, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     @use 'mixins' as *;
@@ -60,6 +61,7 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
     <section id="education" class="section" aria-labelledby="education-title">
       <div class="container">
         <app-section-heading
+          appReveal
           index="05"
           [label]="t.education.label"
           [title]="t.education.title"
@@ -68,7 +70,7 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
 
         <ul class="list" role="list">
           @for (item of education; track item.id) {
-            <li class="item">
+            <li class="item" [appReveal]="$index">
               <p class="mono-label">{{ item.level[lang] }}</p>
               <div>
                 <h3>{{ item.name[lang] }}</h3>
@@ -81,7 +83,7 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
           }
         </ul>
 
-        <div class="languages">
+        <div class="languages" [appReveal]="2">
           <h3 class="mono-label">{{ t.education.languagesTitle }}</h3>
           <ul role="list">
             @for (language of languages; track language.name.pt) {

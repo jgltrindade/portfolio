@@ -3,10 +3,11 @@ import { LanguageService } from '../../core/services/language.service';
 import { profile } from '../../data/portfolio-content';
 import { Icon } from '../../shared/components/icon/icon';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
+import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-contact',
-  imports: [SectionHeading, Icon],
+  imports: [SectionHeading, Icon, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     @use 'mixins' as *;
@@ -75,10 +76,11 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
   `,
   template: `
     @let t = i18n.t();
-    <section id="contact" class="section" aria-labelledby="contact-title">
+    <section id="contact" class="section mesh-bg mesh-bg--section" aria-labelledby="contact-title">
       <div class="container contact">
         <div>
           <app-section-heading
+            appReveal
             index="06"
             [label]="t.contact.label"
             [title]="t.contact.title"
@@ -87,7 +89,7 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
             {{ t.contact.text }}
           </app-section-heading>
 
-          <a class="email" [href]="'mailto:' + profile.email">
+          <a class="email" [appReveal]="1" [href]="'mailto:' + profile.email">
             <app-icon name="mail" />
             <span class="visually-hidden">{{ t.contact.emailLabel }}:</span>
             {{ profile.email }}
@@ -95,7 +97,7 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
         </div>
 
         <ul class="links" role="list" [attr.aria-label]="t.a11y.socialLinks">
-          <li>
+          <li [appReveal]="0">
             <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">
               <app-icon name="linkedin" />
               LinkedIn
@@ -103,7 +105,7 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
               <span class="handle" aria-hidden="true">{{ handle(profile.linkedinUrl) }} ↗</span>
             </a>
           </li>
-          <li>
+          <li [appReveal]="1">
             <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">
               <app-icon name="github" />
               GitHub

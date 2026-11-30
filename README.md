@@ -6,6 +6,9 @@ Landing page profissional de página única, construída com **Angular 22** (com
 - Temas: escuro e claro (respeita `prefers-color-scheme` na primeira visita e salva a escolha em `localStorage`).
 - Hero em duas variantes: com fotografia (padrão) e tipográfica.
 - Header em barra cheia no topo da página que, ao rolar, vira uma bolha flutuante em vidro (estilo tab bar do iOS), com a aba da seção em leitura destacada; no celular, o menu abre numa bolha de vidro compacta, alinhada à direita sob o botão.
+- Textura de malha triangular no topo, nas seções Experiência, Tecnologias e Contato (mais suave) e no canto dos cards de projeto.
+- Movimento discreto: entrada animada do topo, seções surgindo ao rolar e hover nos cards e tags — tudo desativado com `prefers-reduced-motion`.
+- Ícones monocromáticos das tecnologias, embutidos no site (sem requisições externas).
 - Responsivo (desktop, tablet, celular) e acessível (landmarks, um único H1, foco visível, `prefers-reduced-motion`, menu mobile com `aria-expanded`).
 
 Documentação de produto e conteúdo: [docs/DOCUMENTACAO_PORTFOLIO.md](docs/DOCUMENTACAO_PORTFOLIO.md).
@@ -38,7 +41,8 @@ Todo o conteúdo fica em arquivos tipados, separados dos componentes:
 |---|---|
 | `src/app/data/portfolio-content.ts` | Perfil, disponibilidade, foto, experiências, projetos, tecnologias, formação e idiomas |
 | `src/app/core/i18n/ui-text.ts` | Textos de interface PT/EN (navegação, hero, títulos de seção, rótulos, acessibilidade, SEO) |
-| `src/styles.scss` | Tokens de design (cores dos temas, tipografia, espaçamento, raio, movimento) |
+| `src/styles.scss` | Tokens de design (cores dos temas, tipografia, espaçamento, raio, movimento), malha de fundo (`.mesh-bg`), entrada (`.enter`) e surgimento ao rolar (`.reveal`) |
+| `src/app/shared/components/tech-icon/tech-icons.ts` | Ícones das tecnologias e o mapa nome → ícone (tecnologia sem entrada aparece sem ícone) |
 | `src/index.html` | Meta tags iniciais, Open Graph, fontes e script anti-flash do tema |
 
 Regras de integridade: campos vazios (`''` ou `[]`) são **ocultados** no site. Não preencha links, stacks, instituições ou status sem confirmação — nunca use URLs fictícias.
@@ -125,3 +129,12 @@ public/
 1. Links de demonstração do PsicoSaaS e do Mercado no Controle, se forem publicados (hoje rodam localmente; só o repositório aparece).
 2. Estado de disponibilidade (`profile.availability`).
 3. Imagem de compartilhamento (`og:image`, 1200×630) para pré-visualizações no LinkedIn e WhatsApp.
+
+## Créditos
+
+Ícones de tecnologias:
+
+- [Simple Icons](https://simpleicons.org) — CC0 1.0.
+- [Devicon](https://devicon.dev) — MIT (C#, .NET e Xamarin).
+
+As marcas pertencem aos respectivos donos e aparecem apenas para identificar as tecnologias.

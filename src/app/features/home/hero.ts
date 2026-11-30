@@ -33,6 +33,8 @@ import { HeroVariantSwitch } from './hero-variant-switch';
   imports: [Icon, HeroVariantSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.html',
+  // Malha de fundo do topo (styles.scss).
+  host: { class: 'mesh-bg mesh-bg--hero' },
   styleUrl: './hero.scss',
 })
 export class Hero {
