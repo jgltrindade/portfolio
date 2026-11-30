@@ -76,18 +76,17 @@ O build gera arquivos estáticos em `dist/portfolio/browser`. Como é uma págin
 
 ### GitHub Pages
 
-Para publicar em `https://<usuario>.github.io/<repositorio>/`, ajuste o `base href`:
+O site está publicado em **https://jgltrindade.github.io/portfolio/**.
 
-```bash
-npx ng build --base-href /<repositorio>/
-npx angular-cli-ghpages --dir=dist/portfolio/browser   # ou publique a pasta via GitHub Actions
-```
+O deploy é automático: a cada push no branch `main`, o workflow [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) instala as dependências, roda os testes, gera a build com `--base-href /portfolio/` e publica no GitHub Pages. Também é possível rodá-lo manualmente em **Actions → Deploy no GitHub Pages → Run workflow**.
 
-Para um domínio próprio ou repositório `<usuario>.github.io`, use `npm run build` normalmente.
+Requisito no repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-### SEO após definir o domínio
+Se os testes ou a build falharem, nada é publicado e o site anterior continua no ar.
 
-Em `src/index.html` há um bloco comentado para `canonical`, `og:url`, `og:image` e `twitter:card`. Preencha com URLs absolutas quando o domínio e a imagem de compartilhamento existirem.
+### SEO
+
+`canonical` e `og:url` em `src/index.html` apontam para a URL do GitHub Pages; atualize-os se passar a usar um domínio próprio. Há um bloco comentado para `og:image` e `twitter:card`, a preencher quando existir uma imagem de compartilhamento (1200×630).
 
 ## Estrutura
 
@@ -117,4 +116,4 @@ public/
 1. Instituições da graduação em ADS e do curso técnico (campos `institution`, hoje ocultos).
 2. Links de demonstração do PsicoSaaS e do Mercado no Controle, se forem publicados (hoje rodam localmente; só o repositório aparece).
 3. Estado de disponibilidade (`profile.availability`).
-4. Domínio definitivo para `canonical`, `og:url` e `og:image` em `src/index.html`.
+4. Imagem de compartilhamento (`og:image`, 1200×630) para pré-visualizações no LinkedIn e WhatsApp.
