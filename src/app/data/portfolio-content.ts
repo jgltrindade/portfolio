@@ -52,7 +52,7 @@ export const experiences: Experience[] = [
       pt: 'Desenvolvimento de novas funcionalidades para produtos voltados ao chão de fábrica, incluindo soluções relacionadas a estoque e manufatura.',
       en: 'Developed new features for shop-floor software products, including inventory and manufacturing solutions.',
     },
-    technologies: ['C#', '.NET', 'Vue.js'],
+    technologies: ['C#', '.NET', 'Vue.js', 'REST APIs', 'Dapper', 'SQL Server', 'Git'],
   },
   {
     id: 'procel',
@@ -229,6 +229,54 @@ export const projects: Project[] = [
     ],
     repositoryUrl: 'https://github.com/jgltrindade/san-remo-crm',
     demoUrl: 'https://san-remo-crm.vercel.app',
+  },
+  {
+    id: 'vagaaqui',
+    name: 'VagaAqui',
+    category: {
+      pt: 'Plataforma de vagas / busca geográfica',
+      en: 'Job board / geographic search',
+    },
+    // README do repositório: "MVP concluído", executado localmente.
+    status: 'mvp-completed',
+    description: {
+      pt: 'Plataforma web de vagas de emprego presenciais com busca geográfica: o candidato informa um endereço, usa a localização atual ou clica no mapa e vê as oportunidades dentro do raio escolhido, das mais próximas às mais distantes.',
+      en: 'A web platform for on-site job openings with geographic search: candidates enter an address, use their current location or click the map to see openings within the chosen radius, from nearest to farthest.',
+    },
+    highlights: [
+      {
+        // Funcionalidades conferidas no README do repositório.
+        kind: 'implemented',
+        items: {
+          pt: [
+            'Busca de vagas no mapa com raio de 1 a 50 km, lista e marcadores sincronizados',
+            'Geocodificação de endereços pela API (Nominatim), com cache e limite de requisições',
+            'Perfil do candidato com currículo em PDF, candidaturas e acompanhamento do processo seletivo',
+            'Vagas com ciclo de vida (rascunho, publicada, pausada e encerrada) e painel de indicadores para empresas',
+            'Cenário de aceite de ponta a ponta verificado por teste automatizado',
+          ],
+          en: [
+            'Map-based job search within a 1–50 km radius, with synced list and markers',
+            'Address geocoding through the API (Nominatim), with caching and rate limiting',
+            'Candidate profiles with PDF résumé, applications and hiring-process tracking',
+            'Job postings with a full lifecycle (draft, published, paused and closed) and an employer dashboard',
+            'End-to-end acceptance scenario verified by an automated test',
+          ],
+        },
+      },
+    ],
+    technologies: [
+      'C# / .NET 10',
+      'ASP.NET Core',
+      'EF Core',
+      'MySQL',
+      'Angular',
+      'Angular Material',
+      'Leaflet',
+      'xUnit',
+    ],
+    repositoryUrl: 'https://github.com/jgltrindade/VagaAqui',
+    demoUrl: '',
   },
 ];
 

@@ -66,10 +66,12 @@ const PT = {
     label: 'Projetos',
     title: 'Projetos em destaque.',
     intro:
-      'Dois projetos pessoais e um desafio técnico, do problema à aplicação funcionando. Cada card indica o estado real do projeto.',
+      'Três projetos pessoais e um desafio técnico, do problema à aplicação funcionando. Cada card indica o estado real do projeto.',
     stack: 'Stack',
     repository: 'Repositório',
     demo: 'Ver aplicação',
+    expand: 'Ver detalhes',
+    collapse: 'Ocultar detalhes',
     status: {
       planning: 'Em planejamento',
       'in-development': 'Em desenvolvimento',
@@ -177,10 +179,12 @@ const EN: UiText = {
     label: 'Projects',
     title: 'Featured projects.',
     intro:
-      'Two personal projects and a technical challenge, from the problem to a working application. Each card shows the actual state of the project.',
+      'Three personal projects and a technical challenge, from the problem to a working application. Each card shows the actual state of the project.',
     stack: 'Stack',
     repository: 'Repository',
     demo: 'View app',
+    expand: 'Show details',
+    collapse: 'Hide details',
     status: {
       planning: 'Planning',
       'in-development': 'In development',

@@ -19,20 +19,22 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      @include lg {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
     }
 
-    // Tablet: o terceiro card ocupa a largura toda para não deixar uma coluna vazia.
+    // Quantidade ímpar em 2 colunas: o último card ocupa a largura toda para não deixar uma coluna vazia.
     @include md {
       .grid > li:last-child:nth-child(odd) {
         grid-column: 1 / -1;
       }
     }
 
+    // Desktop: 3 colunas só quando a quantidade é múltipla de 3; caso contrário, mantém 2 (ex.: 4 cards em 2×2).
     @include lg {
-      .grid > li:last-child:nth-child(odd) {
+      .grid--thirds {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid--thirds > li:last-child:nth-child(odd) {
         grid-column: auto;
       }
     }
@@ -50,7 +52,7 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
           {{ t.projects.intro }}
         </app-section-heading>
 
-        <ul class="grid" role="list">
+        <ul class="grid" [class.grid--thirds]="projects.length % 3 === 0" role="list">
           @for (project of projects; track project.id) {
             <li><app-project-card [project]="project" /></li>
           }

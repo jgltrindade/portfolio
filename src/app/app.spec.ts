@@ -51,18 +51,37 @@ describe('App', () => {
     expect(compiled.textContent).toContain('Completed and deployed');
   });
 
-  it('should render three project cards with San Remo last and no empty links', async () => {
+  it('should render four project cards with San Remo third and no empty links', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const cards = compiled.querySelectorAll('app-project-card');
-    expect(cards.length).toBe(3);
+    expect(cards.length).toBe(4);
     expect(cards[2].textContent).toContain('San Remo Imóveis');
+    expect(cards[3].textContent).toContain('VagaAqui');
     compiled.querySelectorAll('a').forEach((link) => {
       expect(link.getAttribute('href')).toBeTruthy();
       if (link.getAttribute('target') === '_blank') {
         expect(link.getAttribute('rel')).toBe('noopener noreferrer');
       }
     });
+  });
+
+  it('should toggle project card details with an accessible button', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const card = (fixture.nativeElement as HTMLElement).querySelector('app-project-card .card')!;
+    const button = card.querySelector<HTMLButtonElement>('.card__toggle')!;
+    const details = card.querySelector('.card__details')!;
+
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(button.getAttribute('aria-controls')).toBe(details.id);
+    expect(card.classList.contains('is-expanded')).toBe(false);
+
+    button.click();
+    await fixture.whenStable();
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(card.classList.contains('is-expanded')).toBe(true);
+    expect(button.textContent).toContain('Ocultar detalhes');
   });
 });
