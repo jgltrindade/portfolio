@@ -99,7 +99,7 @@ Se os testes ou a build falharem, nada é publicado e o site anterior continua n
 
 ### SEO
 
-`canonical` e `og:url` em `src/index.html` apontam para a URL do GitHub Pages; atualize-os se passar a usar um domínio próprio. Há um bloco comentado para `og:image` e `twitter:card`, a preencher quando existir uma imagem de compartilhamento (1200×630).
+`canonical` e `og:url` em `src/index.html` apontam para a URL do GitHub Pages; atualize-os se passar a usar um domínio próprio. A imagem de compartilhamento é `public/og-image.jpg` (1200×630, JPEG com menos de 300 KB para o WhatsApp exibir), referenciada por `og:image` e `twitter:image` com URL absoluta. Se mudar nome, cargo, foto ou disponibilidade, gere a imagem de novo.
 
 ## Estrutura
 
@@ -126,9 +126,7 @@ public/
 
 ## Pendências antes de publicar
 
-1. Links de demonstração do PsicoSaaS e do Mercado no Controle, se forem publicados (hoje rodam localmente; só o repositório aparece).
-2. Estado de disponibilidade (`profile.availability`).
-3. Imagem de compartilhamento (`og:image`, 1200×630) para pré-visualizações no LinkedIn e WhatsApp.
+1. Links de demonstração do PsicoSaaS, do Mercado no Controle e do VagaAqui, se forem publicados (hoje rodam localmente; só o repositório aparece).
 
 ## Créditos
 
