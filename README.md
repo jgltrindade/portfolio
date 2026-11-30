@@ -113,7 +113,6 @@ public/
 
 ## Pendências antes de publicar
 
-1. Instituições da graduação em ADS e do curso técnico (campos `institution`, hoje ocultos).
-2. Links de demonstração do PsicoSaaS e do Mercado no Controle, se forem publicados (hoje rodam localmente; só o repositório aparece).
-3. Estado de disponibilidade (`profile.availability`).
-4. Imagem de compartilhamento (`og:image`, 1200×630) para pré-visualizações no LinkedIn e WhatsApp.
+1. Links de demonstração do PsicoSaaS e do Mercado no Controle, se forem publicados (hoje rodam localmente; só o repositório aparece).
+2. Estado de disponibilidade (`profile.availability`).
+3. Imagem de compartilhamento (`og:image`, 1200×630) para pré-visualizações no LinkedIn e WhatsApp.

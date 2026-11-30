@@ -259,14 +259,14 @@ export const education: Education[] = [
       en: 'Systems Analysis and Development',
     },
     status: { pt: 'Conclusão prevista: 2026', en: 'Expected completion: 2026' },
-    institution: '',
+    institution: 'SENAC',
   },
   {
     id: 'tecnico-jogos',
     level: { pt: 'Técnico', en: 'Technical course' },
-    name: { pt: 'Programação de Jogos', en: 'Game Programming' },
+    name: { pt: 'Programação de Jogos Digitais', en: 'Digital Game Programming' },
     status: { pt: 'Concluído', en: 'Completed' },
-    institution: '',
+    institution: 'SENAI',
   },
 ];
 
