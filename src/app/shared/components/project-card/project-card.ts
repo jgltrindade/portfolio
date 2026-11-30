@@ -10,13 +10,11 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { HEADER_BOTTOM_PX } from '../../../core/layout';
 import { LanguageService } from '../../../core/services/language.service';
 import { Project } from '../../../models/project.model';
 import { Icon } from '../icon/icon';
 import { SkillTag } from '../skill-tag/skill-tag';
-
-/** Altura do cabeçalho fixo (`--header-h`). */
-const HEADER_HEIGHT_PX = 64;
 
 /**
  * Card de projeto.
@@ -56,7 +54,7 @@ export class ProjectCard {
       afterNextRender(
         () => {
           const card = this.card().nativeElement;
-          if (card.getBoundingClientRect().top < HEADER_HEIGHT_PX) card.scrollIntoView({ block: 'start' });
+          if (card.getBoundingClientRect().top < HEADER_BOTTOM_PX) card.scrollIntoView({ block: 'start' });
         },
         { injector: this.injector },
       );

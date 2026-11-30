@@ -31,12 +31,12 @@ describe('App', () => {
   it('should show the wordmark in the header while the hero photo is visible', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const brand = (fixture.nativeElement as HTMLElement).querySelector('.brand');
-    expect(brand?.classList.contains('brand--avatar')).toBe(false);
+    const brand = (fixture.nativeElement as HTMLElement).querySelector('a[appHeaderBrand]');
+    expect(brand?.classList.contains('is-avatar')).toBe(false);
 
     TestBed.inject(HeroPhotoService).setVisible(false);
     await fixture.whenStable();
-    expect(brand?.classList.contains('brand--avatar')).toBe(true);
+    expect(brand?.classList.contains('is-avatar')).toBe(true);
   });
 
   it('should switch content and document lang to English', async () => {

@@ -20,6 +20,27 @@ $bp-lg: 64rem; // 1024px — desktop
   }
 }
 
+// Superfície de vidro (header flutuante e menu móvel), inspirada nas tab bars do iOS.
+@mixin glass($strong: false) {
+  border: var(--border-width) solid var(--glass-border);
+  @if $strong {
+    background: var(--glass-bg-strong);
+  } @else {
+    background: var(--glass-bg);
+  }
+
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+
+  // Sem suporte a desfoque: fundo mais opaco para manter a legibilidade.
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--glass-bg-strong);
+  }
+}
+
 // Metadado técnico em DM Mono.
 @mixin mono-label {
   font-family: var(--font-mono);

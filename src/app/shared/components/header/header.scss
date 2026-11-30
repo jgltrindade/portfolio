@@ -1,166 +1,102 @@
 @use 'mixins' as *;
 
-// O host é o elemento sticky (o <header> interno teria como limite o próprio host).
+// O host é sticky e transparente; a "bolha" é a barra interna. O host não captura cliques fora dela.
 :host {
+  // Recuo extra da bolha em relação às margens do conteúdo (0 no celular).
+  --header-inset: 0rem;
+
   position: sticky;
   top: 0;
   z-index: 50;
   display: block;
+  padding: var(--header-offset) calc(var(--gutter) + var(--header-inset)) 0;
+  pointer-events: none;
+
+  @include md {
+    --header-inset: clamp(1rem, 6vw - 2rem, 3.5rem);
+  }
+}
+
+.skip-link,
+.header {
+  pointer-events: auto;
 }
 
 .header {
   position: relative;
-  border-bottom: var(--border-width) solid var(--color-border);
-  background: var(--color-header);
-  backdrop-filter: saturate(140%) blur(10px);
-  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  max-width: calc(var(--container) - 2 * var(--header-inset));
+  margin-inline: auto;
 }
 
+/* Bolha em vidro. O vidro fica num pseudo-elemento: um backdrop-filter na própria barra
+   viraria a "raiz" do desfoque do menu móvel (filho dela), que deixaria a página aparecer através dele. */
 .header__bar {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-4);
   height: var(--header-h);
-}
+  padding: 0 var(--space-4) 0 var(--space-6);
 
-/* Marca: "JG." e avatar empilhados na mesma célula da grade, alternando por opacidade. */
-.brand {
-  display: inline-grid;
-  align-items: center;
-  min-width: 0;
-  text-decoration: none;
-
-  > * {
-    grid-area: 1 / 1;
-    transition:
-      opacity var(--dur) var(--ease),
-      transform var(--dur) var(--ease);
+  &::before {
+    @include glass;
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--radius-pill);
   }
 }
 
-.wordmark {
-  justify-self: start;
-  font-size: var(--fs-lg);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-
-  &__dot {
-    color: var(--color-accent);
-  }
-}
-
-.brand__identity {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-width: 0;
-  opacity: 0;
-  transform: translateY(0.375rem);
-}
-
-.brand--avatar {
-  .wordmark {
-    opacity: 0;
-    transform: translateY(-0.375rem);
-  }
-
-  .brand__identity {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.brand__avatar {
-  flex-shrink: 0;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 22%;
-  box-shadow:
-    0 0 0 2px var(--color-bg),
-    0 0 0 3.5px var(--color-accent);
-}
-
-.brand__text {
-  display: grid;
-  min-width: 0;
-  line-height: 1.25;
-}
-
-.brand__name {
-  overflow: hidden;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.brand__role {
-  @include mono-label;
-  font-size: 0.625rem;
-  color: var(--color-muted);
-  white-space: nowrap;
-}
-
-// Celular: nome curto, sem cargo. Tablet: só o avatar. Desktop: nome completo e cargo.
-.brand__name--full {
-  display: none;
-}
-
-@include lg {
-  .brand__name--full {
-    display: inline;
-  }
-
-  .brand__name--short {
-    display: none;
-  }
-}
-
-@media (min-width: 48rem) and (max-width: 63.98rem) {
-  .brand__text {
-    display: none;
-  }
-}
-
+/* Abas */
 .nav {
   margin-left: auto;
 }
 
 .nav__list {
   display: flex;
-  gap: var(--space-1);
+  gap: 2px;
 }
 
 .nav__link {
   display: inline-flex;
   align-items: center;
   min-height: 2.5rem;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-sm);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
   color: var(--color-muted);
   font-size: var(--fs-sm);
   font-weight: 600;
   text-decoration: none;
-  transition: color var(--dur-fast) var(--ease);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
 
   &:hover {
     color: var(--color-text);
   }
+
+  // Aba selecionada: pílula de vidro mais clara e texto na cor de destaque.
+  &.is-active {
+    background: var(--glass-active);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+    color: var(--color-accent);
+  }
 }
 
+/* Controles */
 .controls {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
 .lang {
   display: inline-flex;
   padding: 3px;
-  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-pill);
+  background: var(--glass-active);
 }
 
 .lang__btn {
@@ -191,16 +127,16 @@
 .icon-btn {
   display: inline-grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: var(--border-width) solid var(--color-border);
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
   cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease);
+  transition: background-color var(--dur-fast) var(--ease);
 
   &:hover {
-    border-color: var(--color-border-strong);
+    background: var(--glass-active);
   }
 }
 
@@ -208,57 +144,60 @@
   display: none;
 }
 
+/* Celular: marca + controles na bolha; abas numa segunda bolha, aberta pelo menu. */
 @include below-md {
   .header__bar {
-    gap: var(--space-3);
-  }
-
-  .brand__role {
-    display: none;
-  }
-
-  .brand__avatar {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  .brand__name {
-    font-size: 0.8125rem;
+    gap: var(--space-2);
+    padding: 0 var(--space-3) 0 var(--space-5);
   }
 
   .controls {
     margin-left: auto;
   }
 
+  .lang__btn {
+    min-width: 2.25rem;
+  }
+
   .menu-btn {
     display: inline-grid;
   }
 
+  // Menu: bolha de vidro compacta, alinhada à direita, logo abaixo do botão.
   .nav {
+    @include glass;
     position: absolute;
-    inset: var(--header-h) 0 auto 0;
+    top: calc(100% + var(--space-2));
+    right: 0;
     display: none;
+    min-width: 12rem;
     margin: 0;
-    padding: var(--space-3) var(--gutter) var(--space-5);
-    border-bottom: var(--border-width) solid var(--color-border);
-    background: var(--color-bg);
+    padding: var(--space-2);
+    border-radius: var(--radius-lg);
+    transform-origin: top right;
   }
 
   .is-open .nav {
     display: block;
+    animation: menu-in var(--dur) var(--ease);
   }
 
   .nav__list {
     flex-direction: column;
-    gap: 0;
   }
 
   .nav__link {
     width: 100%;
-    min-height: 3rem;
-    padding: 0;
-    border-bottom: var(--border-width) solid var(--color-border);
+    min-height: 2.75rem;
+    border-radius: var(--radius-md);
     color: var(--color-text);
-    font-size: var(--fs-md);
+    font-size: var(--fs-base);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem) scale(0.96);
   }
 }

@@ -10,15 +10,13 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { HEADER_BOTTOM_PX } from '../../core/layout';
 import { HeroPhotoService } from '../../core/services/hero-photo.service';
 import { LanguageService } from '../../core/services/language.service';
 import { profile } from '../../data/portfolio-content';
 import { HeroVariant } from '../../models/profile.model';
 import { Icon } from '../../shared/components/icon/icon';
 import { HeroVariantSwitch } from './hero-variant-switch';
-
-/** Altura do cabeçalho fixo (`--header-h`): a foto conta como "fora da tela" quando passa por baixo dele. */
-const HEADER_HEIGHT_PX = 64;
 
 /**
  * Hero com duas apresentações: com fotografia ou tipográfica.
@@ -75,7 +73,7 @@ export class Hero {
           for (const entry of entries) state.set(entry.target, entry.isIntersecting);
           this.heroPhoto.setVisible([...state.values()].some(Boolean));
         },
-        { rootMargin: `-${HEADER_HEIGHT_PX}px 0px 0px 0px` },
+        { rootMargin: `-${HEADER_BOTTOM_PX}px 0px 0px 0px` },
       );
       targets.forEach((target) => observer.observe(target));
 
