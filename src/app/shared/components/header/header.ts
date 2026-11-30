@@ -10,19 +10,23 @@ import {
 } from '@angular/core';
 import { LanguageService } from '../../../core/services/language.service';
 import { ThemeService } from '../../../core/services/theme.service';
-import { LANGS } from '../../../models/localized.model';
 import { Icon } from '../icon/icon';
 import { HeaderBrand } from './header-brand';
+import { LangSwitch } from './lang-switch';
 
 type NavKey = 'about' | 'experience' | 'projects' | 'contact';
 
+/** Rolagem (px) a partir da qual o header deixa de ser a barra cheia e vira a bolha flutuante. */
+const FLOATING_SCROLL_PX = 24;
+
 @Component({
   selector: 'app-header',
-  imports: [Icon, HeaderBrand],
+  imports: [Icon, HeaderBrand, LangSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.html',
   styleUrl: './header.scss',
   host: {
+    '[class.is-floating]': 'floating()',
     '(document:keydown.escape)': 'closeMenu()',
   },
 })
@@ -31,11 +35,12 @@ export class Header {
   protected readonly themeService = inject(ThemeService);
   private readonly document = inject(DOCUMENT);
 
-  protected readonly langs = LANGS;
   protected readonly navKeys: readonly NavKey[] = ['about', 'experience', 'projects', 'contact'];
   protected readonly menuOpen = signal(false);
   /** Seção em leitura, destacada como a aba selecionada. */
   protected readonly activeSection = signal<NavKey | null>(null);
+  /** `false` no topo da página (barra cheia); `true` após rolar um pouco (bolha flutuante). */
+  protected readonly floating = signal(false);
 
   protected readonly themeLabel = computed(() =>
     this.themeService.theme() === 'dark'
@@ -48,6 +53,9 @@ export class Header {
     afterNextRender(() => {
       const observer = this.observeSections();
       if (observer) destroyRef.onDestroy(() => observer.disconnect());
+
+      const stopTracking = this.trackScroll();
+      if (stopTracking) destroyRef.onDestroy(stopTracking);
     });
   }
 
@@ -57,6 +65,20 @@ export class Header {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
+  }
+
+  /**
+   * Acompanha a rolagem para alternar entre barra cheia (topo) e bolha flutuante.
+   * O listener é passivo e o signal só muda (e só renderiza) quando o estado troca.
+   */
+  private trackScroll(): (() => void) | undefined {
+    const win = this.document.defaultView;
+    if (!win) return undefined;
+
+    const update = () => this.floating.set(win.scrollY > FLOATING_SCROLL_PX);
+    update();
+    win.addEventListener('scroll', update, { passive: true });
+    return () => win.removeEventListener('scroll', update);
   }
 
   /**

@@ -5,7 +5,7 @@ Landing page profissional de página única, construída com **Angular 22** (com
 - Idiomas: português e inglês (troca sem recarregar; `lang`, título e meta tags acompanham o idioma).
 - Temas: escuro e claro (respeita `prefers-color-scheme` na primeira visita e salva a escolha em `localStorage`).
 - Hero em duas variantes: com fotografia (padrão) e tipográfica.
-- Header flutuante em vidro (estilo tab bar do iOS), com a aba da seção em leitura destacada; no celular, o menu abre numa bolha de vidro compacta, alinhada à direita sob o botão.
+- Header em barra cheia no topo da página que, ao rolar, vira uma bolha flutuante em vidro (estilo tab bar do iOS), com a aba da seção em leitura destacada; no celular, o menu abre numa bolha de vidro compacta, alinhada à direita sob o botão.
 - Responsivo (desktop, tablet, celular) e acessível (landmarks, um único H1, foco visível, `prefers-reduced-motion`, menu mobile com `aria-expanded`).
 
 Documentação de produto e conteúdo: [docs/DOCUMENTACAO_PORTFOLIO.md](docs/DOCUMENTACAO_PORTFOLIO.md).

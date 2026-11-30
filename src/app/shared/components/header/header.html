@@ -27,21 +27,7 @@
     </nav>
 
     <div class="controls">
-      <div class="lang" role="group" [attr.aria-label]="t.a11y.language">
-        @for (code of langs; track code) {
-          <button
-            type="button"
-            class="lang__btn"
-            [class.is-active]="i18n.lang() === code"
-            [attr.aria-pressed]="i18n.lang() === code"
-            [attr.aria-label]="code === 'pt' ? t.a11y.switchToPt : t.a11y.switchToEn"
-            [attr.lang]="code === 'pt' ? 'pt-BR' : 'en'"
-            (click)="i18n.set(code)"
-          >
-            {{ code.toUpperCase() }}
-          </button>
-        }
-      </div>
+      <app-lang-switch />
 
       <button
         type="button"

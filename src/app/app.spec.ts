@@ -39,6 +39,25 @@ describe('App', () => {
     expect(brand?.classList.contains('is-avatar')).toBe(true);
   });
 
+  it('should keep the full-width header at the top and float it after scrolling', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const header = (fixture.nativeElement as HTMLElement).querySelector('app-header')!;
+    expect(header.classList.contains('is-floating')).toBe(false);
+
+    const setScroll = async (y: number) => {
+      Object.defineProperty(window, 'scrollY', { value: y, configurable: true });
+      window.dispatchEvent(new Event('scroll'));
+      await fixture.whenStable();
+    };
+
+    await setScroll(200);
+    expect(header.classList.contains('is-floating')).toBe(true);
+
+    await setScroll(0);
+    expect(header.classList.contains('is-floating')).toBe(false);
+  });
+
   it('should switch content and document lang to English', async () => {
     const fixture = TestBed.createComponent(App);
     TestBed.inject(LanguageService).set('en');

@@ -1,51 +1,106 @@
 @use 'mixins' as *;
 
-// O host é sticky e transparente; a "bolha" é a barra interna. O host não captura cliques fora dela.
+// Dois estados, com o host sempre do mesmo tamanho (largura total, altura fixa):
+// - topo da página: barra cheia de ponta a ponta, com linha inferior (visual clássico);
+// - após rolar um pouco (.is-floating): bolha de vidro, afastada do topo e das laterais.
+// A troca anima só opacity, transform e translate: sem recalcular layout nem redimensionar
+// áreas com backdrop-filter, o que mantém a transição fluida também no Firefox.
 :host {
-  // Recuo extra da bolha em relação às margens do conteúdo (0 no celular).
-  --header-inset: 0rem;
+  --header-inset: 0rem; // recuo extra da bolha em relação às margens do conteúdo
+  --pad-start: var(--space-6); // espaço interno da bolha
+  --pad-end: var(--space-4);
+  --morph: 320ms var(--ease);
 
   position: sticky;
   top: 0;
   z-index: 50;
   display: block;
-  padding: var(--header-offset) calc(var(--gutter) + var(--header-inset)) 0;
-  pointer-events: none;
+  pointer-events: none; // cliques nas margens vazias passam para a página
 
   @include md {
     --header-inset: clamp(1rem, 6vw - 2rem, 3.5rem);
   }
+
+  @include below-md {
+    --pad-start: var(--space-5);
+    --pad-end: var(--space-3);
+  }
 }
 
 .skip-link,
-.header {
+.header__bar > * {
   pointer-events: auto;
 }
 
-.header {
-  position: relative;
-  max-width: calc(var(--container) - 2 * var(--header-inset));
-  margin-inline: auto;
-}
-
-/* Bolha em vidro. O vidro fica num pseudo-elemento: um backdrop-filter na própria barra
-   viraria a "raiz" do desfoque do menu móvel (filho dela), que deixaria a página aparecer através dele. */
 .header__bar {
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  height: var(--header-h);
-  padding: 0 var(--space-4) 0 var(--space-6);
+  height: calc(var(--header-offset) + var(--header-h));
+  // Conteúdo alinhado às margens das seções (estado do topo).
+  padding-inline: max(var(--gutter), (100% - var(--container)) / 2);
 
-  &::before {
-    @include glass;
+  // Fundos em pseudo-elementos: um backdrop-filter na própria barra viraria a "raiz"
+  // do desfoque do menu móvel (filho dela), que deixaria a página aparecer através dele.
+  &::before,
+  &::after {
     content: '';
     position: absolute;
-    inset: 0;
     z-index: -1;
-    border-radius: var(--radius-pill);
+    transition:
+      opacity var(--morph),
+      transform var(--morph);
+  }
+
+  // Barra cheia (topo)
+  &::after {
+    inset: 0;
+    border-bottom: var(--border-width) solid var(--color-border);
+    background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  // Bolha (rolado): já posicionada no tamanho final; só aparece e se ajusta na escala.
+  &::before {
+    @include glass;
+    top: var(--header-offset);
+    left: 50%;
+    width: min(
+      100% - 2 * (var(--gutter) + var(--header-inset)),
+      var(--container) - 2 * var(--header-inset)
+    );
+    height: var(--header-h);
+    border-radius: calc(var(--header-h) / 2);
+    opacity: 0;
+    transform: translateX(-50%) scale(1.04, 1.2);
+  }
+
+  > * {
+    transition: translate var(--morph);
+  }
+}
+
+:host(.is-floating) .header__bar {
+  &::after {
+    opacity: 0;
+  }
+
+  &::before {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+
+  // O conteúdo desliza para dentro da bolha: centro vertical dela e espaço interno nas laterais.
+  > [appHeaderBrand] {
+    translate: calc(var(--header-inset) + var(--pad-start)) calc(var(--header-offset) / 2);
+  }
+
+  > .nav,
+  > .controls {
+    translate: calc(-1 * (var(--header-inset) + var(--pad-end))) calc(var(--header-offset) / 2);
   }
 }
 
@@ -92,38 +147,6 @@
   gap: var(--space-1);
 }
 
-.lang {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: var(--radius-pill);
-  background: var(--glass-active);
-}
-
-.lang__btn {
-  min-width: 2.5rem;
-  min-height: 2rem;
-  padding: 0 var(--space-2);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  cursor: pointer;
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
-
-  &:hover {
-    color: var(--color-text);
-  }
-
-  &.is-active {
-    background: var(--color-text);
-    color: var(--color-bg);
-  }
-}
-
 .icon-btn {
   display: inline-grid;
   place-items: center;
@@ -148,15 +171,10 @@
 @include below-md {
   .header__bar {
     gap: var(--space-2);
-    padding: 0 var(--space-3) 0 var(--space-5);
   }
 
   .controls {
     margin-left: auto;
-  }
-
-  .lang__btn {
-    min-width: 2.25rem;
   }
 
   .menu-btn {
@@ -168,13 +186,17 @@
     @include glass;
     position: absolute;
     top: calc(100% + var(--space-2));
-    right: 0;
+    right: var(--gutter); // alinhado à margem do conteúdo e à borda da bolha
     display: none;
     min-width: 12rem;
-    margin: 0;
     padding: var(--space-2);
     border-radius: var(--radius-lg);
     transform-origin: top right;
+  }
+
+  // O menu é posicionado em relação à barra inteira; não desliza com o conteúdo.
+  :host(.is-floating) .header__bar > .nav {
+    translate: none;
   }
 
   .is-open .nav {
