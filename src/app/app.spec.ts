@@ -67,16 +67,16 @@ describe('App', () => {
       'Building solutions with code and purpose.',
     );
     expect(document.documentElement.lang).toBe('en');
-    expect(compiled.textContent).toContain('Completed and deployed');
+    expect(compiled.textContent).toContain('MVP completed');
   });
 
-  it('should render four project cards with San Remo third and no empty links', async () => {
+  it('should render four project cards with Altum Morada third and no empty links', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const cards = compiled.querySelectorAll('app-project-card');
     expect(cards.length).toBe(4);
-    expect(cards[2].textContent).toContain('San Remo Imóveis');
+    expect(cards[2].textContent).toContain('Altum Morada');
     expect(cards[3].textContent).toContain('VagaAqui');
     compiled.querySelectorAll('a').forEach((link) => {
       expect(link.getAttribute('href')).toBeTruthy();
@@ -128,8 +128,8 @@ describe('App', () => {
     const images = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.card__media img')];
     expect(images.length).toBe(4);
     images.forEach((img) => expect(img.getAttribute('alt')).toBeTruthy());
-    // Só a imagem que não é captura real recebe o selo.
-    expect((fixture.nativeElement as HTMLElement).querySelectorAll('.card__media-note').length).toBe(1);
+    // Todas são capturas reais: nenhum selo de imagem ilustrativa.
+    expect((fixture.nativeElement as HTMLElement).querySelectorAll('.card__media-note').length).toBe(0);
   });
 
   it('should toggle project card details with an accessible button', async () => {

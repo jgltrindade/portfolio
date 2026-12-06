@@ -198,62 +198,51 @@ export const projects: Project[] = [
     demoUrl: '',
   },
   {
-    id: 'san-remo-crm',
-    // Imagem ilustrativa (não é captura): troque por uma tela real da aplicação publicada.
+    id: 'altum-morada',
+    // Captura do repositório (docs/portfolio/telas/desktop/02-dashboard.png), com dados fictícios de demonstração.
     image: {
-      src: 'projects/san-remo-crm.svg',
+      src: 'projects/altum-morada.webp',
       alt: {
-        pt: 'Ilustração de um funil de leads em quadro Kanban',
-        en: 'Illustration of a lead pipeline on a Kanban board',
+        pt: 'Dashboard do Altum Morada com alertas, financeiro do mês e indicadores de locações',
+        en: 'Altum Morada dashboard with alerts, monthly finances and rental metrics',
       },
-      illustrative: true,
     },
-    name: { pt: 'CRM e Roleta de Leads', en: 'CRM & Lead Roulette' },
-    context: 'San Remo Imóveis',
+    name: 'Altum Morada',
     category: {
-      pt: 'Desafio técnico Full Stack',
-      en: 'Full Stack technical challenge',
+      pt: 'Sistema de gestão imobiliária',
+      en: 'Real-estate management system',
     },
-    status: 'completed-deployed',
+    // README do repositório: "MVP concluído — Fase 8 (Validação) encerrada", implantação local pendente.
+    status: 'mvp-completed',
     description: {
-      pt: 'CRM imobiliário desenvolvido para o desafio técnico Full Stack da San Remo Imóveis. O gestor organiza os leads, os corretores confirmam presença por QR Code e a roleta distribui os leads entre os corretores presentes, numa fila circular contínua.',
-      en: 'Real-estate CRM built for the San Remo Imóveis Full Stack technical challenge. Managers organize leads, brokers check in with a QR code, and the roulette assigns leads to present brokers in a continuous circular queue.',
+      pt: 'Sistema de gestão imobiliária para compra, venda e locação: imóveis e ofertas, proprietários, clientes, leads, negociações e contratos de locação, executado em servidor local e acessado pela rede da empresa.',
+      en: 'Real-estate management system for sales and rentals: properties and listings, owners, clients, leads, negotiations and lease contracts, running on a local server and accessed over the company network.',
     },
     highlights: [
       {
-        // Funcionalidades conferidas no README do repositório publicado.
+        // Funcionalidades conferidas no README do repositório.
         kind: 'implemented',
         items: {
           pt: [
-            'Leads em Kanban ou tabela, com filtros, e funil de Novo a Ganho ou Perdido',
-            'Presença por QR Code renovado a cada 5 minutos, válida por 5 horas',
-            'Distribuição round-robin em uma única transação no banco, sem atribuições duplicadas',
-            'Row Level Security: cada corretor acessa apenas os próprios leads',
-            'Dashboard do gestor, histórico de distribuições e observações datadas',
+            'Imóveis e ofertas de venda e locação independentes, com galeria, características e proprietários com participação percentual',
+            'CRM de leads em Kanban com roleta round-robin por presença confirmada via QR Code',
+            'Locações com contratos, garantias, cobranças por competência, reajustes e repasses a proprietários',
+            'Dashboard, relatórios financeiros e comerciais, documentos com download autorizado e auditoria',
+            'Implantação com Docker Compose e Nginx (HTTPS), com backup e restauração testados',
           ],
           en: [
-            'Leads in Kanban or table view, with filters and a pipeline from New to Won or Lost',
-            'QR-code attendance renewed every 5 minutes and valid for 5 hours',
-            'Round-robin assignment in a single database transaction, with no duplicate assignments',
-            'Row Level Security: each broker can only access their own leads',
-            'Manager dashboard, assignment history and dated notes',
+            'Properties and independent sale and rental listings, with gallery, features and owners with percentage shares',
+            'Kanban lead CRM with round-robin assignment based on QR-code check-in',
+            'Rentals with contracts, guarantees, monthly billing, rent adjustments and owner payouts',
+            'Dashboard, financial and sales reports, authorized document downloads and audit trail',
+            'Deployment with Docker Compose and Nginx (HTTPS), with tested backup and restore',
           ],
         },
       },
     ],
-    // Stack do desafio (não é a stack deste portfólio).
-    technologies: [
-      'React',
-      'TypeScript',
-      'Vite',
-      'Tailwind CSS',
-      'Supabase',
-      'PostgreSQL',
-      'Vercel',
-      'Claude (Anthropic)',
-    ],
-    repositoryUrl: 'https://github.com/jgltrindade/san-remo-crm',
-    demoUrl: 'https://san-remo-crm.vercel.app',
+    technologies: ['C# / .NET 10', 'ASP.NET Core', 'EF Core', 'MySQL', 'React', 'TypeScript', 'Tailwind CSS', 'Docker'],
+    repositoryUrl: 'https://github.com/jgltrindade/AltumMorada',
+    demoUrl: '',
   },
   {
     id: 'vagaaqui',
