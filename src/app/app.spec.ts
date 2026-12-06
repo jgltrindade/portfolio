@@ -98,6 +98,40 @@ describe('App', () => {
     }
   });
 
+  it('should show projects in a carousel with only the active card interactive', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const positions = () =>
+      [...root.querySelectorAll('.carousel__slide')].map((s) => s.getAttribute('data-position'));
+
+    expect(positions()).toEqual(['active', 'next', 'hidden', 'prev']);
+    const cards = root.querySelectorAll('app-project-card');
+    expect(cards[0].hasAttribute('inert')).toBe(false);
+    expect(cards[1].hasAttribute('inert')).toBe(true);
+
+    root.querySelector<HTMLButtonElement>('.carousel__arrow--next')!.click();
+    await fixture.whenStable();
+    expect(positions()).toEqual(['prev', 'active', 'next', 'hidden']);
+    expect(root.querySelectorAll('.carousel__dot')[1].getAttribute('aria-current')).toBe('true');
+
+    // Circular: voltar duas vezes a partir do segundo leva ao último.
+    root.querySelector<HTMLButtonElement>('.carousel__arrow--prev')!.click();
+    root.querySelector<HTMLButtonElement>('.carousel__arrow--prev')!.click();
+    await fixture.whenStable();
+    expect(positions()).toEqual(['next', 'hidden', 'prev', 'active']);
+  });
+
+  it('should show an image with alt text on every project card', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const images = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.card__media img')];
+    expect(images.length).toBe(4);
+    images.forEach((img) => expect(img.getAttribute('alt')).toBeTruthy());
+    // Só a imagem que não é captura real recebe o selo.
+    expect((fixture.nativeElement as HTMLElement).querySelectorAll('.card__media-note').length).toBe(1);
+  });
+
   it('should toggle project card details with an accessible button', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

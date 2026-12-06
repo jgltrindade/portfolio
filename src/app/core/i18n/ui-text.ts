@@ -71,6 +71,16 @@ const PT = {
     repository: 'Repositório',
     demo: 'Ver aplicação',
     expand: 'Ver detalhes',
+    illustrative: 'Imagem ilustrativa',
+    carousel: {
+      label: 'Carrossel de projetos',
+      roledescription: 'carrossel',
+      slide: 'projeto',
+      of: 'de',
+      prev: 'Projeto anterior',
+      next: 'Próximo projeto',
+      goTo: 'Ir para o projeto',
+    },
     collapse: 'Ocultar detalhes',
     status: {
       planning: 'Em planejamento',
@@ -184,6 +194,16 @@ const EN: UiText = {
     repository: 'Repository',
     demo: 'View app',
     expand: 'Show details',
+    illustrative: 'Illustrative image',
+    carousel: {
+      label: 'Projects carousel',
+      roledescription: 'carousel',
+      slide: 'project',
+      of: 'of',
+      prev: 'Previous project',
+      next: 'Next project',
+      goTo: 'Go to project',
+    },
     collapse: 'Hide details',
     status: {
       planning: 'Planning',

@@ -8,6 +8,7 @@ Landing page profissional de página única, construída com **Angular 22** (com
 - Header em barra cheia no topo da página que, ao rolar, vira uma bolha flutuante em vidro (estilo tab bar do iOS), com a aba da seção em leitura destacada; no celular, o menu abre numa bolha de vidro compacta, alinhada à direita sob o botão.
 - Textura de malha triangular no topo, nas seções Experiência, Tecnologias e Contato (mais suave) e no canto dos cards de projeto.
 - Movimento discreto: entrada animada do topo, seções surgindo ao rolar e hover nos cards e tags — tudo desativado com `prefers-reduced-motion`.
+- Projetos em carrossel: card ativo no centro, vizinhos menores dos lados; setas, indicadores, teclado (← →) e deslize no celular.
 - Ícones monocromáticos das tecnologias, embutidos no site (sem requisições externas).
 - Responsivo (desktop, tablet, celular) e acessível (landmarks, um único H1, foco visível, `prefers-reduced-motion`, menu mobile com `aria-expanded`).
 
@@ -75,6 +76,7 @@ Cada projeto em `projects` aceita:
 - `highlights`: listas do tipo `implemented` (funcionalidades verificadas), `scope` (escopo de um desafio) ou `planned` (ideias ainda não implementadas)
 - `technologies`: stack real (lista vazia = oculta)
 - `repositoryUrl` / `demoUrl`: botões aparecem somente quando preenchidos
+- `image`: imagem do card (`public/projects/`, proporção 16:10) com texto alternativo PT/EN; `illustrative: true` mostra o selo "Imagem ilustrativa" quando não é uma captura real
 
 ## Publicação
 

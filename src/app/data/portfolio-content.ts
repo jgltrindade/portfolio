@@ -87,6 +87,14 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     id: 'psicosaas',
+    // Captura do repositório (docs/screenshots/04-agenda-semana.png), com dados fictícios de demonstração.
+    image: {
+      src: 'projects/psicosaas.webp',
+      alt: {
+        pt: 'Agenda semanal do PsicoSaaS com consultas de demonstração',
+        en: 'PsicoSaaS weekly calendar with demo appointments',
+      },
+    },
     name: 'PsicoSaaS',
     category: {
       pt: 'Plataforma SaaS / gestão de consultórios',
@@ -134,6 +142,14 @@ export const projects: Project[] = [
   },
   {
     id: 'mercado-no-controle',
+    // Captura do repositório (docs/screenshots/02-dashboard.png), com dados fictícios.
+    image: {
+      src: 'projects/mercado-no-controle.webp',
+      alt: {
+        pt: 'Dashboard do Mercado no Controle com gastos mensais e indicadores',
+        en: 'Mercado no Controle dashboard with monthly spending and metrics',
+      },
+    },
     name: 'Mercado no Controle',
     context: 'Smart Grocery',
     category: {
@@ -183,6 +199,15 @@ export const projects: Project[] = [
   },
   {
     id: 'san-remo-crm',
+    // Imagem ilustrativa (não é captura): troque por uma tela real da aplicação publicada.
+    image: {
+      src: 'projects/san-remo-crm.svg',
+      alt: {
+        pt: 'Ilustração de um funil de leads em quadro Kanban',
+        en: 'Illustration of a lead pipeline on a Kanban board',
+      },
+      illustrative: true,
+    },
     name: { pt: 'CRM e Roleta de Leads', en: 'CRM & Lead Roulette' },
     context: 'San Remo Imóveis',
     category: {
@@ -232,6 +257,14 @@ export const projects: Project[] = [
   },
   {
     id: 'vagaaqui',
+    // Captura do repositório (docs/images/mapa-resultados.png), com vagas de exemplo.
+    image: {
+      src: 'projects/vagaaqui.webp',
+      alt: {
+        pt: 'Mapa do VagaAqui com vagas dentro do raio de busca',
+        en: 'VagaAqui map showing openings within the search radius',
+      },
+    },
     name: 'VagaAqui',
     category: {
       pt: 'Plataforma de vagas / busca geográfica',

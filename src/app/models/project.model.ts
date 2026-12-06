@@ -20,8 +20,18 @@ export interface ProjectHighlights {
   items: Localized<string[]>;
 }
 
+export interface ProjectImage {
+  /** Caminho relativo a `public/`, ex.: `projects/psicosaas.webp` (proporção 16:10). */
+  src: string;
+  alt: Localized;
+  /** `true` quando não é uma captura real do projeto: o card mostra o selo "Imagem ilustrativa". */
+  illustrative?: boolean;
+}
+
 export interface Project {
   id: string;
+  /** Opcional: sem imagem, o card aparece sem a área de mídia. */
+  image?: ProjectImage;
   name: LocalizableText;
   /** Contexto opcional, como o cliente ou a empresa do desafio. */
   context?: string;

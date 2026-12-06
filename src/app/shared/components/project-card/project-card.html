@@ -3,6 +3,22 @@
 @let lang = i18n.lang();
 
 <article #card class="card mesh-bg mesh-bg--corner" [class.is-expanded]="expanded()" [attr.aria-labelledby]="headingId()">
+  @if (p.image; as image) {
+    <figure class="card__media">
+      <img
+        [src]="image.src"
+        [alt]="image.alt[lang]"
+        width="960"
+        height="600"
+        loading="lazy"
+        decoding="async"
+      />
+      @if (image.illustrative) {
+        <figcaption class="card__media-note">{{ t.projects.illustrative }}</figcaption>
+      }
+    </figure>
+  }
+
   <div class="card__top">
     <p class="mono-label">{{ p.category[lang] }}</p>
     <p class="status" [attr.data-status]="p.status">

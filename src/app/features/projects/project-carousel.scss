@@ -1,0 +1,144 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+/*
+ * Todos os slides ocupam a mesma célula da grade (a altura do palco é a do card mais alto)
+ * e são posicionados só com transform/opacity, para a troca ser fluida.
+ * Distância entre centros = metade do card ativo + metade do lateral (já escalado) + espaço.
+ */
+.carousel {
+  --slide-w: 84%;
+  --side-scale: 0.92;
+  --gap: var(--space-4);
+  position: relative;
+}
+
+.carousel__stage {
+  display: grid;
+  touch-action: pan-y; // o deslize horizontal fica com o carrossel; a rolagem vertical, com a página
+}
+
+.carousel__slide {
+  --o: 0;
+  --s: 1;
+  grid-area: 1 / 1;
+  align-self: start; // no celular cada card tem a própria altura (os textos variam muito)
+  justify-self: center;
+  width: var(--slide-w);
+
+  // Desktop: mesma altura para os três visíveis, com os botões alinhados no rodapé.
+  @include lg {
+    align-self: stretch;
+  }
+  transform: translateX(calc(var(--o) * (50% + 50% * var(--s) + var(--gap)))) scale(var(--s));
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.5s var(--ease);
+
+  &[data-position='active'] {
+    z-index: 3;
+  }
+
+  &[data-position='prev'],
+  &[data-position='next'] {
+    --s: var(--side-scale);
+    z-index: 2;
+    opacity: 0.5;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 0.75;
+    }
+  }
+
+  &[data-position='prev'] {
+    --o: -1;
+  }
+
+  &[data-position='next'] {
+    --o: 1;
+  }
+
+  // Os demais ficam atrás do ativo, menores e invisíveis, prontos para entrar por um dos lados.
+  &[data-position='hidden'] {
+    --s: 0.7;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Controles: setas e indicadores acima dos cards */
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.carousel__arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+  --icon-size: 1.25rem;
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+}
+
+.carousel__dots {
+  display: flex;
+  align-items: center;
+}
+
+// Área de toque de 1.5rem; o indicador visível é o ::before.
+.carousel__dot {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-border-strong);
+    transition:
+      width var(--dur) var(--ease),
+      background-color var(--dur) var(--ease);
+  }
+
+  &[aria-current='true']::before {
+    width: 1.75rem;
+    background: var(--color-accent-fill);
+  }
+}
+
+/* Desktop: três cards visíveis, laterais menores. */
+@include lg {
+  .carousel {
+    --slide-w: clamp(18rem, 36%, 26rem);
+    --side-scale: 0.8;
+    --gap: var(--space-6);
+  }
+}
