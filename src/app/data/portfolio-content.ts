@@ -195,7 +195,7 @@ export const projects: Project[] = [
       en: 'Grocery management app',
     },
     // docs/STATUS_DESENVOLVIMENTO.md: todas as fases (1 a 7) concluídas, executado localmente.
-    status: 'completed',
+    status: 'mvp-completed',
     description: {
       pt: 'Aplicação web pessoal para controle de despesas de supermercado e acompanhamento histórico de preços, com leitura de notas fiscais assistida por IA.',
       en: 'A personal web app for tracking grocery spending and price history over time, with AI-assisted receipt reading.',
