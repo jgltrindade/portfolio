@@ -1,0 +1,142 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.gallery {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+/* A moldura ocupa o topo do card de borda a borda (o card desconta o próprio padding). */
+.gallery__frame {
+  position: relative;
+  margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 0;
+  overflow: hidden;
+  border-bottom: var(--border-width) solid var(--color-border);
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+  background: var(--color-surface-alt);
+  touch-action: pan-y;
+  --icon-size: 1rem;
+}
+
+.gallery__track {
+  display: flex;
+  transition: transform 0.45s var(--ease);
+
+  img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    user-select: none;
+  }
+}
+
+// Peças sobre a imagem: vidro escuro, legível nos dois temas e sobre prints claros.
+%overlay {
+  position: absolute;
+  background: rgb(23 18 19 / 0.6);
+  backdrop-filter: blur(8px);
+  color: #f5eeef;
+}
+
+.gallery__count {
+  @extend %overlay;
+  top: var(--space-3);
+  right: var(--space-3);
+  padding: 0.15rem var(--space-2);
+  border-radius: var(--radius-pill);
+  font: 500 0.68rem/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+.gallery__nav {
+  @extend %overlay;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: var(--border-width) solid rgb(255 255 255 / 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  translate: 0 -50%;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+
+  &--prev {
+    left: var(--space-3);
+  }
+
+  &--next {
+    right: var(--space-3);
+  }
+}
+
+// Mouse: setas surgem no hover/foco. Toque (sem hover): sempre visíveis.
+.gallery__frame:hover .gallery__nav,
+.gallery__frame:focus-within .gallery__nav {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .gallery__nav {
+    opacity: 1;
+  }
+}
+
+.gallery__dots {
+  @extend %overlay;
+  bottom: var(--space-3);
+  left: 50%;
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--radius-pill);
+  translate: -50% 0;
+
+  button {
+    width: 0.45rem;
+    height: 0.45rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.45);
+    cursor: pointer;
+    transition:
+      width 0.3s var(--ease),
+      background-color 0.3s var(--ease);
+
+    &[aria-current='true'] {
+      width: 1.2rem;
+      background: #fff;
+    }
+  }
+}
+
+.gallery__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+
+  strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__track {
+    transition: none;
+  }
+}

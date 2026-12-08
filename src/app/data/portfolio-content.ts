@@ -87,14 +87,33 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     id: 'psicosaas',
-    // Captura do repositório (docs/screenshots/04-agenda-semana.png), com dados fictícios de demonstração.
-    image: {
-      src: 'projects/psicosaas.webp',
-      alt: {
-        pt: 'Agenda semanal do PsicoSaaS com consultas de demonstração',
-        en: 'PsicoSaaS weekly calendar with demo appointments',
+    // Capturas do repositório (docs/screenshots/03-painel-clinica.png, 04-agenda-semana.png e 18-atendimento-prontuario-audio.png, versão de 08/12/2026), com dados fictícios de demonstração.
+    images: [
+      {
+        src: 'projects/psicosaas-1.webp',
+        caption: { pt: 'Painel da clínica', en: 'Clinic dashboard' },
+        alt: {
+          pt: 'Painel da clínica no PsicoSaaS com os atendimentos do dia e pacientes que precisam de atenção',
+          en: 'PsicoSaaS clinic dashboard with the day’s appointments and patients needing attention',
+        },
       },
-    },
+      {
+        src: 'projects/psicosaas-2.webp',
+        caption: { pt: 'Agenda semanal', en: 'Weekly calendar' },
+        alt: {
+          pt: 'Agenda semanal do PsicoSaaS com consultas de demonstração',
+          en: 'PsicoSaaS weekly calendar with demo appointments',
+        },
+      },
+      {
+        src: 'projects/psicosaas-3.webp',
+        caption: { pt: 'Prontuário com áudio', en: 'Records with audio' },
+        alt: {
+          pt: 'Registro de atendimento no PsicoSaaS com prontuário e gravação de áudio',
+          en: 'PsicoSaaS session record with clinical notes and audio recording',
+        },
+      },
+    ],
     name: 'PsicoSaaS',
     category: {
       pt: 'Plataforma SaaS / gestão de consultórios',
@@ -142,14 +161,33 @@ export const projects: Project[] = [
   },
   {
     id: 'mercado-no-controle',
-    // Captura do repositório (docs/screenshots/02-dashboard.png), com dados fictícios.
-    image: {
-      src: 'projects/mercado-no-controle.webp',
-      alt: {
-        pt: 'Dashboard do Mercado no Controle com gastos mensais e indicadores',
-        en: 'Mercado no Controle dashboard with monthly spending and metrics',
+    // Capturas do repositório (docs/screenshots/02-dashboard.png, 04-gastos-por-nota.png e 10-historico-de-precos.png), com dados fictícios de demonstração.
+    images: [
+      {
+        src: 'projects/mercado-no-controle-1.webp',
+        caption: { pt: 'Dashboard', en: 'Dashboard' },
+        alt: {
+          pt: 'Dashboard do Mercado no Controle com gastos mensais e indicadores',
+          en: 'Mercado no Controle dashboard with monthly spending and metrics',
+        },
       },
-    },
+      {
+        src: 'projects/mercado-no-controle-2.webp',
+        caption: { pt: 'Gastos por nota', en: 'Spending per receipt' },
+        alt: {
+          pt: 'Gráfico de gastos por nota fiscal no Mercado no Controle, agrupados por semana',
+          en: 'Mercado no Controle chart of spending per receipt, grouped by week',
+        },
+      },
+      {
+        src: 'projects/mercado-no-controle-3.webp',
+        caption: { pt: 'Histórico de preços', en: 'Price history' },
+        alt: {
+          pt: 'Histórico de preços de um produto no Mercado no Controle, comparando supermercados',
+          en: 'Mercado no Controle price history of a product, comparing supermarkets',
+        },
+      },
+    ],
     name: 'Mercado no Controle',
     context: 'Smart Grocery',
     category: {
@@ -199,14 +237,33 @@ export const projects: Project[] = [
   },
   {
     id: 'altum-morada',
-    // Captura do repositório (docs/portfolio/telas/desktop/02-dashboard.png), com dados fictícios de demonstração.
-    image: {
-      src: 'projects/altum-morada.webp',
-      alt: {
-        pt: 'Dashboard do Altum Morada com alertas, financeiro do mês e indicadores de locações',
-        en: 'Altum Morada dashboard with alerts, monthly finances and rental metrics',
+    // Capturas do repositório (docs/portfolio/telas/desktop/02-dashboard.png, 07-leads-funil.png e 21-relatorio-financeiro.png), com dados fictícios de demonstração.
+    images: [
+      {
+        src: 'projects/altum-morada-1.webp',
+        caption: { pt: 'Dashboard', en: 'Dashboard' },
+        alt: {
+          pt: 'Dashboard do Altum Morada com alertas, financeiro do mês e indicadores de locações',
+          en: 'Altum Morada dashboard with alerts, monthly finances and rental metrics',
+        },
       },
-    },
+      {
+        src: 'projects/altum-morada-2.webp',
+        caption: { pt: 'Funil de leads', en: 'Lead pipeline' },
+        alt: {
+          pt: 'Funil de leads do Altum Morada organizado em colunas por etapa',
+          en: 'Altum Morada lead pipeline organized in columns by stage',
+        },
+      },
+      {
+        src: 'projects/altum-morada-3.webp',
+        caption: { pt: 'Relatório financeiro', en: 'Financial report' },
+        alt: {
+          pt: 'Relatório financeiro do Altum Morada com totais do período e tabela mensal',
+          en: 'Altum Morada financial report with period totals and a monthly table',
+        },
+      },
+    ],
     name: 'Altum Morada',
     category: {
       pt: 'Sistema de gestão imobiliária',
@@ -246,14 +303,33 @@ export const projects: Project[] = [
   },
   {
     id: 'vagaaqui',
-    // Captura do repositório (docs/images/mapa-resultados.png), com vagas de exemplo.
-    image: {
-      src: 'projects/vagaaqui.webp',
-      alt: {
-        pt: 'Mapa do VagaAqui com vagas dentro do raio de busca',
-        en: 'VagaAqui map showing openings within the search radius',
+    // Capturas do repositório (docs/images/mapa-resultados.png, painel-empresa.png e painel-candidato.png), com dados fictícios de demonstração.
+    images: [
+      {
+        src: 'projects/vagaaqui-1.webp',
+        caption: { pt: 'Mapa de vagas', en: 'Openings map' },
+        alt: {
+          pt: 'Mapa do VagaAqui com vagas dentro do raio de busca',
+          en: 'VagaAqui map showing openings within the search radius',
+        },
       },
-    },
+      {
+        src: 'projects/vagaaqui-2.webp',
+        caption: { pt: 'Painel da empresa', en: 'Company dashboard' },
+        alt: {
+          pt: 'Painel da empresa no VagaAqui com vagas, candidaturas e próximos passos',
+          en: 'VagaAqui company dashboard with openings, applications and next steps',
+        },
+      },
+      {
+        src: 'projects/vagaaqui-3.webp',
+        caption: { pt: 'Painel do candidato', en: 'Candidate dashboard' },
+        alt: {
+          pt: 'Painel do candidato no VagaAqui com perfil e últimas candidaturas',
+          en: 'VagaAqui candidate dashboard with profile and latest applications',
+        },
+      },
+    ],
     name: 'VagaAqui',
     category: {
       pt: 'Plataforma de vagas / busca geográfica',

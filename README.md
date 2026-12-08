@@ -76,7 +76,7 @@ Cada projeto em `projects` aceita:
 - `highlights`: listas do tipo `implemented` (funcionalidades verificadas), `scope` (escopo de um desafio) ou `planned` (ideias ainda não implementadas)
 - `technologies`: stack real (lista vazia = oculta)
 - `repositoryUrl` / `demoUrl`: botões aparecem somente quando preenchidos
-- `image`: imagem do card (`public/projects/`, proporção 16:10) com texto alternativo PT/EN; `illustrative: true` mostra o selo "Imagem ilustrativa" quando não é uma captura real
+- `images`: galeria do card (recomendado: 3 telas em `public/projects/`, proporção 16:10), cada uma com `caption` (legenda curta) e `alt` (texto alternativo) em PT/EN; o status do projeto aparece sobre a imagem
 
 ## Publicação
 

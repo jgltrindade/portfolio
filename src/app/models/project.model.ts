@@ -21,17 +21,17 @@ export interface ProjectHighlights {
 }
 
 export interface ProjectImage {
-  /** Caminho relativo a `public/`, ex.: `projects/psicosaas.webp` (proporção 16:10). */
+  /** Caminho relativo a `public/`, ex.: `projects/psicosaas-1.webp` (proporção 16:10). */
   src: string;
+  /** Nome curto da tela, exibido como legenda da galeria (ex.: "Agenda semanal"). */
+  caption: Localized;
   alt: Localized;
-  /** `true` quando não é uma captura real do projeto: o card mostra o selo "Imagem ilustrativa". */
-  illustrative?: boolean;
 }
 
 export interface Project {
   id: string;
-  /** Opcional: sem imagem, o card aparece sem a área de mídia. */
-  image?: ProjectImage;
+  /** Galeria do card (recomendado: 3 telas). Vazia: o card aparece sem a área de mídia. */
+  images: ProjectImage[];
   name: LocalizableText;
   /** Contexto opcional, como o cliente ou a empresa do desafio. */
   context?: string;

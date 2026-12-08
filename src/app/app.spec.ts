@@ -122,14 +122,30 @@ describe('App', () => {
     expect(positions()).toEqual(['next', 'hidden', 'prev', 'active']);
   });
 
-  it('should show an image with alt text on every project card', async () => {
+  it('should show a 3-image gallery with alt text and captions on every project card', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const images = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.card__media img')];
-    expect(images.length).toBe(4);
-    images.forEach((img) => expect(img.getAttribute('alt')).toBeTruthy());
-    // Todas são capturas reais: nenhum selo de imagem ilustrativa.
-    expect((fixture.nativeElement as HTMLElement).querySelectorAll('.card__media-note').length).toBe(0);
+    const root = fixture.nativeElement as HTMLElement;
+    const galleries = [...root.querySelectorAll('app-project-gallery')];
+    expect(galleries.length).toBe(4);
+    galleries.forEach((g) => {
+      const images = [...g.querySelectorAll('img')];
+      expect(images.length).toBe(3);
+      images.forEach((img) => expect(img.getAttribute('alt')).toBeTruthy());
+    });
+
+    const first = galleries[0];
+    const caption = () => first.querySelector('.gallery__caption strong')!.textContent!.trim();
+    expect(caption()).toBe('Painel da clínica');
+    first.querySelector<HTMLButtonElement>('.gallery__nav--next')!.click();
+    await fixture.whenStable();
+    expect(caption()).toBe('Agenda semanal');
+    expect(first.querySelectorAll('.gallery__dots button')[1].getAttribute('aria-current')).toBe('true');
+
+    // Trocar de projeto devolve a galeria do card anterior à primeira imagem.
+    root.querySelector<HTMLButtonElement>('.carousel__arrow--next')!.click();
+    await fixture.whenStable();
+    expect(caption()).toBe('Painel da clínica');
   });
 
   it('should toggle project card details with an accessible button', async () => {

@@ -71,7 +71,13 @@ const PT = {
     repository: 'Repositório',
     demo: 'Ver aplicação',
     expand: 'Ver detalhes',
-    illustrative: 'Imagem ilustrativa',
+    gallery: {
+      label: 'Imagens do projeto',
+      prev: 'Imagem anterior',
+      next: 'Próxima imagem',
+      image: 'Imagem',
+      of: 'de',
+    },
     carousel: {
       label: 'Carrossel de projetos',
       roledescription: 'carrossel',
@@ -194,7 +200,13 @@ const EN: UiText = {
     repository: 'Repository',
     demo: 'View app',
     expand: 'Show details',
-    illustrative: 'Illustrative image',
+    gallery: {
+      label: 'Project screenshots',
+      prev: 'Previous image',
+      next: 'Next image',
+      image: 'Image',
+      of: 'of',
+    },
     carousel: {
       label: 'Projects carousel',
       roledescription: 'carousel',

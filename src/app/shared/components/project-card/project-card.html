@@ -3,28 +3,25 @@
 @let lang = i18n.lang();
 
 <article #card class="card mesh-bg mesh-bg--corner" [class.is-expanded]="expanded()" [attr.aria-labelledby]="headingId()">
-  @if (p.image; as image) {
-    <figure class="card__media">
-      <img
-        [src]="image.src"
-        [alt]="image.alt[lang]"
-        width="960"
-        height="600"
-        loading="lazy"
-        decoding="async"
-      />
-      @if (image.illustrative) {
-        <figcaption class="card__media-note">{{ t.projects.illustrative }}</figcaption>
-      }
-    </figure>
-  }
-
-  <div class="card__top">
-    <p class="mono-label">{{ p.category[lang] }}</p>
+  <ng-template #status>
     <p class="status" [attr.data-status]="p.status">
       <span class="status__dot" aria-hidden="true"></span>
       {{ t.projects.status[p.status] }}
     </p>
+  </ng-template>
+
+  <!-- Com imagens, o status fica sobre a galeria (não disputa espaço com a categoria). -->
+  @if (p.images.length) {
+    <app-project-gallery [images]="p.images" [active]="active()">
+      <div galleryBadge class="card__badge"><ng-container [ngTemplateOutlet]="status" /></div>
+    </app-project-gallery>
+  }
+
+  <div class="card__top">
+    <p class="mono-label">{{ p.category[lang] }}</p>
+    @if (!p.images.length) {
+      <ng-container [ngTemplateOutlet]="status" />
+    }
   </div>
 
   <div class="card__title">

@@ -32,35 +32,6 @@
   }
 }
 
-/* Imagem do projeto: ocupa o topo do card, de borda a borda. */
-.card__media {
-  position: relative;
-  margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 0;
-  overflow: hidden;
-  border-bottom: var(--border-width) solid var(--color-border);
-  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
-  background: var(--color-surface-alt);
-
-  img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
-  }
-}
-
-.card__media-note {
-  position: absolute;
-  bottom: var(--space-3);
-  left: var(--space-3);
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: rgb(23 18 19 / 0.75);
-  color: #f5eeef;
-  @include mono-label;
-}
-
 .card__top {
   display: flex;
   flex-wrap: wrap;
@@ -86,6 +57,22 @@
   height: 0.5rem;
   border: 1.5px solid var(--color-accent);
   border-radius: 50%;
+}
+
+/* Status sobre a imagem: vidro escuro, igual ao contador da galeria. */
+.card__badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+
+  .status[data-status] {
+    border-color: rgb(255 255 255 / 0.18);
+    background: rgb(23 18 19 / 0.6);
+    backdrop-filter: blur(8px);
+    color: #f5eeef;
+    --color-accent: #e57a8d;
+  }
 }
 
 .status[data-status*='completed'] {

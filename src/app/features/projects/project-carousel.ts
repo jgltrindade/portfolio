@@ -64,7 +64,7 @@ const SWIPE_PX = 50;
             [attr.data-position]="o === 0 ? 'active' : o === -1 ? 'prev' : o === 1 ? 'next' : 'hidden'"
             (click)="o !== 0 && go(i)"
           >
-            <app-project-card [project]="project" [attr.inert]="o !== 0 ? '' : null" />
+            <app-project-card [project]="project" [active]="o === 0" [attr.inert]="o !== 0 ? '' : null" />
           </div>
         }
       </div>

@@ -10,10 +10,12 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { HEADER_BOTTOM_PX } from '../../../core/layout';
 import { LanguageService } from '../../../core/services/language.service';
 import { Project } from '../../../models/project.model';
 import { Icon } from '../icon/icon';
+import { ProjectGallery } from '../project-gallery/project-gallery';
 import { SkillTag } from '../skill-tag/skill-tag';
 
 /**
@@ -24,7 +26,7 @@ import { SkillTag } from '../skill-tag/skill-tag';
  */
 @Component({
   selector: 'app-project-card',
-  imports: [Icon, SkillTag],
+  imports: [Icon, SkillTag, ProjectGallery, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './project-card.html',
   styleUrl: './project-card.scss',
@@ -33,6 +35,8 @@ export class ProjectCard {
   protected readonly i18n = inject(LanguageService);
 
   readonly project = input.required<Project>();
+  /** `false` quando o card está nas laterais do carrossel (a galeria volta à primeira imagem). */
+  readonly active = input(true);
 
   private readonly injector = inject(Injector);
   protected readonly expanded = signal(false);
