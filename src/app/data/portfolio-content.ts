@@ -189,7 +189,6 @@ export const projects: Project[] = [
       },
     ],
     name: 'Mercado no Controle',
-    context: 'Smart Grocery',
     category: {
       pt: 'Aplicação de gestão de compras',
       en: 'Grocery management app',
