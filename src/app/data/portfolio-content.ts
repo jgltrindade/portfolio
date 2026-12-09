@@ -87,7 +87,7 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     id: 'psicosaas',
-    // Capturas do repositório (docs/screenshots/03-painel-clinica.png, 04-agenda-semana.png e 18-atendimento-prontuario-audio.png, versão de 08/12/2026), com dados fictícios de demonstração.
+    // Capturas do repositório (branch redesign/papel-e-tinta, docs/screenshots/03-painel-clinica.png, 04-agenda-semana.png e 18-atendimento-prontuario-audio.png; tema "Papel & Tinta"), com dados fictícios de demonstração.
     images: [
       {
         src: 'projects/psicosaas-1.webp',
@@ -374,6 +374,82 @@ export const projects: Project[] = [
     ],
     repositoryUrl: 'https://github.com/jgltrindade/VagaAqui',
     demoUrl: '',
+  },
+  {
+    id: 'fornohub',
+    // Capturas da demonstração publicada (modo sem servidor, dados fictícios do seed): início da loja,
+    // montagem de pizza no cardápio e fila de pedidos da operação.
+    images: [
+      {
+        src: 'projects/fornohub-1.webp',
+        caption: { pt: 'Loja online', en: 'Online store' },
+        alt: {
+          pt: 'Página inicial do FornoHub com a escolha entre entrega e retirada',
+          en: 'FornoHub home page with the choice between delivery and pickup',
+        },
+      },
+      {
+        src: 'projects/fornohub-2.webp',
+        caption: { pt: 'Montar pizza', en: 'Pizza builder' },
+        alt: {
+          pt: 'Montagem de pizza no FornoHub com escolha de tamanho e de até três sabores',
+          en: 'FornoHub pizza builder with size selection and up to three flavors',
+        },
+      },
+      {
+        src: 'projects/fornohub-3.webp',
+        caption: { pt: 'Fila de pedidos', en: 'Order queue' },
+        alt: {
+          pt: 'Fila de pedidos da operação do FornoHub em colunas por status',
+          en: 'FornoHub operations order queue in columns by status',
+        },
+      },
+    ],
+    name: 'FornoHub',
+    category: {
+      pt: 'Pedidos online / pizzaria com várias unidades',
+      en: 'Online ordering / multi-location pizzeria',
+    },
+    // README do repositório: MVP com demonstração publicada no GitHub Pages (backend simulado no navegador).
+    status: 'mvp-completed',
+    description: {
+      pt: 'Sistema de pedidos e gestão para uma pizzaria com matriz e filiais: catálogo central, com preço, disponibilidade, horários e área de entrega definidos por unidade, e acompanhamento dos pedidos em tempo real.',
+      en: 'An ordering and management system for a pizzeria with a main store and branches: a central catalog with prices, availability, hours and delivery areas set per location, plus real-time order tracking.',
+    },
+    highlights: [
+      {
+        // Funcionalidades conferidas no README do repositório.
+        kind: 'implemented',
+        items: {
+          pt: [
+            'Loja com entrega ou retirada, unidades elegíveis pelo CEP e montagem de pizza com até três sabores (vale o preço do mais caro)',
+            'Carrinho vinculado à unidade, cupons e promoções validados no backend e checkout idempotente',
+            'Fila Kanban por unidade e acompanhamento do pedido em tempo real com SignalR',
+            'Pagamentos por gateway simulado com webhook assinado (HMAC) e idempotente',
+            'Permissões por perfil e unidade, JWT com refresh token rotativo e auditoria; testes de unidade e de integração',
+          ],
+          en: [
+            'Store with delivery or pickup, eligible locations by postal code and a pizza builder with up to three flavors (priced by the most expensive one)',
+            'Location-bound cart, coupons and promotions validated on the backend, and idempotent checkout',
+            'Per-location Kanban queue and real-time order tracking with SignalR',
+            'Payments through a simulated gateway with signed (HMAC), idempotent webhooks',
+            'Role- and location-based permissions, JWT with rotating refresh tokens and auditing; unit and integration tests',
+          ],
+        },
+      },
+    ],
+    technologies: [
+      'C# / .NET 10',
+      'ASP.NET Core',
+      'EF Core',
+      'SQL Server',
+      'SignalR',
+      'Angular',
+      'TypeScript',
+      'xUnit',
+    ],
+    repositoryUrl: 'https://github.com/jgltrindade/FornoHub',
+    demoUrl: 'https://jgltrindade.github.io/FornoHub/',
   },
 ];
 

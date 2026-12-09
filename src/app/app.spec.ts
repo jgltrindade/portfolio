@@ -70,14 +70,15 @@ describe('App', () => {
     expect(compiled.textContent).toContain('MVP completed');
   });
 
-  it('should render four project cards with Altum Morada third and no empty links', async () => {
+  it('should render five project cards with FornoHub last and no empty links', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const cards = compiled.querySelectorAll('app-project-card');
-    expect(cards.length).toBe(4);
+    expect(cards.length).toBe(5);
     expect(cards[2].textContent).toContain('Altum Morada');
     expect(cards[3].textContent).toContain('VagaAqui');
+    expect(cards[4].textContent).toContain('FornoHub');
     compiled.querySelectorAll('a').forEach((link) => {
       expect(link.getAttribute('href')).toBeTruthy();
       if (link.getAttribute('target') === '_blank') {
@@ -105,21 +106,21 @@ describe('App', () => {
     const positions = () =>
       [...root.querySelectorAll('.carousel__slide')].map((s) => s.getAttribute('data-position'));
 
-    expect(positions()).toEqual(['active', 'next', 'hidden', 'prev']);
+    expect(positions()).toEqual(['active', 'next', 'hidden', 'hidden', 'prev']);
     const cards = root.querySelectorAll('app-project-card');
     expect(cards[0].hasAttribute('inert')).toBe(false);
     expect(cards[1].hasAttribute('inert')).toBe(true);
 
     root.querySelector<HTMLButtonElement>('.carousel__arrow--next')!.click();
     await fixture.whenStable();
-    expect(positions()).toEqual(['prev', 'active', 'next', 'hidden']);
+    expect(positions()).toEqual(['prev', 'active', 'next', 'hidden', 'hidden']);
     expect(root.querySelectorAll('.carousel__dot')[1].getAttribute('aria-current')).toBe('true');
 
     // Circular: voltar duas vezes a partir do segundo leva ao último.
     root.querySelector<HTMLButtonElement>('.carousel__arrow--prev')!.click();
     root.querySelector<HTMLButtonElement>('.carousel__arrow--prev')!.click();
     await fixture.whenStable();
-    expect(positions()).toEqual(['next', 'hidden', 'prev', 'active']);
+    expect(positions()).toEqual(['next', 'hidden', 'hidden', 'prev', 'active']);
   });
 
   it('should show a 3-image gallery with alt text and captions on every project card', async () => {
@@ -127,7 +128,7 @@ describe('App', () => {
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
     const galleries = [...root.querySelectorAll('app-project-gallery')];
-    expect(galleries.length).toBe(4);
+    expect(galleries.length).toBe(5);
     galleries.forEach((g) => {
       const images = [...g.querySelectorAll('img')];
       expect(images.length).toBe(3);
