@@ -302,7 +302,7 @@ export const projects: Project[] = [
   },
   {
     id: 'vagaaqui',
-    // Capturas do repositório (docs/images/mapa-resultados.png, painel-empresa.png e painel-candidato.png), com dados fictícios de demonstração.
+    // Capturas do repositório (branch deploy/demo-oracle, docs/images/mapa-resultados.png, painel-empresa.png e painel-candidato.png; identidade visual "Orla"), com dados fictícios de demonstração.
     images: [
       {
         src: 'projects/vagaaqui-1.webp',
