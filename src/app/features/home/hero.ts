@@ -23,7 +23,7 @@ import { HeroFrame } from './hero-frame';
  *
  * Com fotografia:
  * - telas a partir de 768px: retrato circular com anel, moldura de triângulos (HeroFrame) e selo de disponibilidade;
- * - telas menores: avatar circular junto ao nome.
+ * - telas menores: avatar circular junto ao nome, com a moldura em versão compacta.
  * Em ambos os casos, quando a foto sai da tela o cabeçalho passa a exibir o avatar (HeroPhotoService).
  *
  * A variante vem de `profile.heroVariant` ou da URL (HeroVariantService).

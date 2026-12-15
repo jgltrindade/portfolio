@@ -35,15 +35,10 @@
     <div class="hero__identity enter" style="--enter-delay: 0.06s">
       @if (hasPhoto() && profile.photo.src) {
         <!-- Avatar das telas estreitas; decorativo, o nome está ao lado. -->
-        <img
-          #avatar
-          class="hero__avatar"
-          [src]="profile.photo.src"
-          alt=""
-          width="112"
-          height="112"
-          decoding="async"
-        />
+        <div #avatar class="hero__avatar">
+          <app-hero-frame compact [paused]="heroPhoto.showAvatarInHeader()" />
+          <img [src]="profile.photo.src" alt="" width="128" height="128" decoding="async" />
+        </div>
       }
       <div class="hero__identity-text">
         <h1 id="hero-title" class="hero__name">{{ profile.fullName }}</h1>

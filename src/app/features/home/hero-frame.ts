@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input } from '@angular/core';
 
 /** Raio da foto no sistema de coordenadas do SVG (viewBox de 500 unidades, centrado na foto). */
 const PHOTO_RADIUS = 180;
@@ -68,7 +68,7 @@ function createRing(bands: Band[], random: () => number, baseDuration: number, b
 
 const random = seededRandom(77);
 /** A volta de dentro começa depois do anel da foto; a de fora tem triângulos menores e mais raros. */
-const RINGS = [
+const PORTRAIT_RINGS = [
   { name: 'inner', groups: createRing([{ count: 46, distance: [25, 32], size: [12, 21] }], random, 3.4, 0) },
   {
     name: 'outer',
@@ -84,6 +84,19 @@ const RINGS = [
   },
 ];
 
+const compactRandom = seededRandom(77);
+/** Para o avatar do celular: menos triângulos e maiores, que no desenho do retrato teriam 2 a 3 px. */
+const COMPACT_RINGS = [
+  {
+    name: 'inner',
+    groups: createRing([{ count: 24, distance: [46, 52], size: [28, 42] }], compactRandom, 3.4, 0),
+  },
+  {
+    name: 'outer',
+    groups: createRing([{ count: 18, distance: [74, 92], size: [14, 24] }], compactRandom, 3.9, -0.8),
+  },
+];
+
 /**
  * Moldura decorativa do retrato: triângulos que giram em torno do centro da foto e
  * se afastam e se aproximam dela de leve. Parada com "reduzir movimento" e fora da tela.
@@ -91,11 +104,11 @@ const RINGS = [
 @Component({
   selector: 'app-hero-frame',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { 'aria-hidden': 'true', '[class.is-paused]': 'paused()' },
+  host: { 'aria-hidden': 'true', '[class.is-paused]': 'paused()', '[class.is-compact]': 'compact()' },
   styleUrl: './hero-frame.scss',
   template: `
     <svg viewBox="-250 -250 500 500" focusable="false">
-      @for (ring of rings; track ring.name) {
+      @for (ring of rings(); track ring.name) {
         <g [attr.class]="'spin spin--' + ring.name">
           @for (group of ring.groups; track $index) {
             <g class="float" [style.animation-duration]="group.duration" [style.animation-delay]="group.delay">
@@ -112,6 +125,8 @@ const RINGS = [
 export class HeroFrame {
   /** Pausa a animação (ex.: quando a foto não está visível). */
   readonly paused = input(false);
+  /** Desenho para foto pequena (avatar do celular). */
+  readonly compact = input(false, { transform: booleanAttribute });
 
-  protected readonly rings = RINGS;
+  protected readonly rings = computed(() => (this.compact() ? COMPACT_RINGS : PORTRAIT_RINGS));
 }

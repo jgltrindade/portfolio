@@ -80,6 +80,14 @@ describe('App', () => {
     expect(frame.querySelectorAll('path').length).toBe(104);
   });
 
+  it('should frame the mobile avatar with fewer triangles', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const frame = (fixture.nativeElement as HTMLElement).querySelector('.hero__avatar app-hero-frame')!;
+    expect(frame.getAttribute('aria-hidden')).toBe('true');
+    expect(frame.querySelectorAll('path').length).toBe(42);
+  });
+
   it('should let the visitor choose the styles and keep them in the URL', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
