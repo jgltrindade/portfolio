@@ -37,7 +37,7 @@ export const profile: Profile = {
   // Também é possível comparar via URL: ?backdrop=E
   sectionBackdrop: 'stream',
 
-  // Reação da malha ao mouse (topo, Experiência, Tecnologias e Contato):
+  // Reação da malha ao mouse e, no celular, ao toque e à rolagem (topo, Experiência, Tecnologias e Contato):
   //   'glow' (luz) · 'lift' (os triângulos se elevam) · 'sink' (afundam) · 'wave' (onda) ·
   //   'fabric' (tecido elástico) · 'pulse' (sinais pelas linhas) · 'flip' (os triângulos viram) ·
   //   'shatter' (a malha se solta em fragmentos) · 'detail' (triângulos menores) · 'none' (sem efeito)
