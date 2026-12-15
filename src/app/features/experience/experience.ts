@@ -4,12 +4,13 @@ import { experiences } from '../../data/portfolio-content';
 import { resolveText } from '../../models/localized.model';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { SkillTag } from '../../shared/components/skill-tag/skill-tag';
+import { MeshHover } from '../../shared/directives/mesh-hover/mesh-hover';
 import { Reveal } from '../../shared/directives/reveal';
 import { formatYearMonth, isoYearMonth } from '../../shared/utils/period';
 
 @Component({
   selector: 'app-experience',
-  imports: [SectionHeading, SkillTag, Reveal],
+  imports: [SectionHeading, SkillTag, MeshHover, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './experience.html',
   styleUrl: './experience.scss',

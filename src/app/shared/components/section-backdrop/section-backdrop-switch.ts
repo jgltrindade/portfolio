@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MeshHoverService } from '../../../core/services/mesh-hover.service';
 import { SectionBackdropService } from '../../../core/services/section-backdrop.service';
+import { MESH_HOVERS, MeshHoverVariant } from '../../../models/mesh-hover.model';
 import { SECTION_BACKDROPS, SectionBackdropVariant } from '../../../models/section-backdrop.model';
 
-/** Alternador do fundo das seções — exibido somente em `ng serve` (isDevMode), para comparar as versões. */
+/** Alternador do fundo das seções e do efeito da malha — exibido somente em `ng serve` (isDevMode), para comparar as versões. */
 @Component({
   selector: 'app-section-backdrop-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -12,6 +14,8 @@ import { SECTION_BACKDROPS, SectionBackdropVariant } from '../../../models/secti
       left: var(--space-4);
       bottom: var(--space-4);
       z-index: 40;
+      display: flex;
+      gap: var(--space-4);
       padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
       border: var(--border-width) solid var(--color-border-strong);
       border-radius: var(--radius-pill);
@@ -54,13 +58,27 @@ import { SECTION_BACKDROPS, SectionBackdropVariant } from '../../../models/secti
         }
       </select>
     </label>
+    <label>
+      <span class="mono-label">Malha</span>
+      <select #mesh (change)="chooseMesh(mesh.value)">
+        @for (option of meshOptions; track option.id) {
+          <option [value]="option.id" [selected]="option.id === meshHover.variant()">{{ option.name }}</option>
+        }
+      </select>
+    </label>
   `,
 })
 export class SectionBackdropSwitch {
   protected readonly backdrop = inject(SectionBackdropService);
   protected readonly options = SECTION_BACKDROPS;
+  protected readonly meshHover = inject(MeshHoverService);
+  protected readonly meshOptions = MESH_HOVERS;
 
   protected choose(id: string): void {
     this.backdrop.variant.set(id as SectionBackdropVariant);
+  }
+
+  protected chooseMesh(id: string): void {
+    this.meshHover.variant.set(id as MeshHoverVariant);
   }
 }

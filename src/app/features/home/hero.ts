@@ -17,6 +17,7 @@ import { LanguageService } from '../../core/services/language.service';
 import { profile } from '../../data/portfolio-content';
 import { HeroVariant } from '../../models/profile.model';
 import { Icon } from '../../shared/components/icon/icon';
+import { MeshHover } from '../../shared/directives/mesh-hover/mesh-hover';
 import { HeroFrame } from './hero-frame';
 import { HeroVariantSwitch } from './hero-variant-switch';
 
@@ -37,6 +38,7 @@ import { HeroVariantSwitch } from './hero-variant-switch';
   templateUrl: './hero.html',
   // Malha de fundo do topo (styles.scss).
   host: { class: 'mesh-bg mesh-bg--hero' },
+  hostDirectives: [MeshHover],
   styleUrl: './hero.scss',
 })
 export class Hero {

@@ -1,4 +1,5 @@
 import { Localized } from './localized.model';
+import { MeshHoverVariant } from './mesh-hover.model';
 import { SectionBackdropVariant } from './section-backdrop.model';
 
 /** `typographic`: hero sem foto. `photo`: hero com fotografia profissional. */
@@ -24,6 +25,8 @@ export interface Profile {
   heroVariant: HeroVariant;
   /** Fundo de triângulos das seções Sobre, Projetos e Formação. */
   sectionBackdrop: SectionBackdropVariant;
+  /** Reação da malha de fundo (topo, Experiência, Tecnologias e Contato) ao mouse. */
+  meshHover: MeshHoverVariant;
   photo: {
     /** Caminho relativo a `public/`, ex.: `images/joao-gabriel.webp`. Vazio = sem foto. */
     src: string;

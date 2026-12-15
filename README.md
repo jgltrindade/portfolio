@@ -87,6 +87,10 @@ As seções Sobre, Projetos e Formação têm um fundo animado de triângulos. E
 
 Para comparar sem alterar o código, use a URL (`/?backdrop=E` ou `/?backdrop=mosaic`) ou, em `npm start`, o seletor "Fundo" no canto da tela. Os desenhos ficam em `src/app/shared/components/section-backdrop/scenes.ts`.
 
+### Malha e mouse
+
+No topo, em Experiência, Tecnologias e Contato, a malha reage à passagem do mouse. Escolha o efeito com `profile.meshHover`: `'glow'` (luz nas linhas), `'lift'` (os triângulos se elevam), `'sink'` (os triângulos afundam) ou `'none'`. Para comparar, use a URL (ex.: `/?mesh=sink`) ou, em `npm start`, o seletor "Malha". Os efeitos ficam em `src/app/shared/directives/mesh-hover/`.
+
 ### Projetos
 
 Cada projeto em `projects` aceita:

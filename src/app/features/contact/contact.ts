@@ -3,11 +3,12 @@ import { LanguageService } from '../../core/services/language.service';
 import { profile } from '../../data/portfolio-content';
 import { Icon } from '../../shared/components/icon/icon';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
+import { MeshHover } from '../../shared/directives/mesh-hover/mesh-hover';
 import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-contact',
-  imports: [SectionHeading, Icon, Reveal],
+  imports: [SectionHeading, Icon, MeshHover, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     @use 'mixins' as *;
@@ -76,7 +77,7 @@ import { Reveal } from '../../shared/directives/reveal';
   `,
   template: `
     @let t = i18n.t();
-    <section id="contact" class="section mesh-bg mesh-bg--section" aria-labelledby="contact-title">
+    <section id="contact" appMeshHover class="section mesh-bg mesh-bg--section" aria-labelledby="contact-title">
       <div class="container contact">
         <div>
           <app-section-heading

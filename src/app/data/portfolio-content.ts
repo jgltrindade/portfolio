@@ -37,6 +37,11 @@ export const profile: Profile = {
   // Também é possível comparar via URL: ?backdrop=E
   sectionBackdrop: 'stream',
 
+  // Reação da malha ao mouse (topo, Experiência, Tecnologias e Contato):
+  //   'glow' (luz) · 'lift' (os triângulos se elevam) · 'sink' (afundam) · 'none' (sem efeito)
+  // Também é possível comparar via URL: ?mesh=lift
+  meshHover: 'sink',
+
   photo: {
     // Caminho relativo a public/. WebP 960×1200 (4:5).
     src: 'images/joao-gabriel.webp',

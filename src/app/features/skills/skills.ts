@@ -4,11 +4,12 @@ import { skills } from '../../data/portfolio-content';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { SkillTag } from '../../shared/components/skill-tag/skill-tag';
 import { TechIcon } from '../../shared/components/tech-icon/tech-icon';
+import { MeshHover } from '../../shared/directives/mesh-hover/mesh-hover';
 import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-skills',
-  imports: [SectionHeading, SkillTag, TechIcon, Reveal],
+  imports: [SectionHeading, SkillTag, TechIcon, MeshHover, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     @use 'mixins' as *;
@@ -64,7 +65,7 @@ import { Reveal } from '../../shared/directives/reveal';
   `,
   template: `
     @let t = i18n.t();
-    <section id="skills" class="section mesh-bg mesh-bg--section" aria-labelledby="skills-title">
+    <section id="skills" appMeshHover class="section mesh-bg mesh-bg--section" aria-labelledby="skills-title">
       <div class="container">
         <app-section-heading
           appReveal
