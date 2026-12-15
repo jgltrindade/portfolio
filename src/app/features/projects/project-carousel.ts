@@ -62,7 +62,7 @@ const SWIPE_PX = 50;
             aria-roledescription="{{ c.slide }}"
             [attr.aria-label]="i + 1 + ' ' + c.of + ' ' + projects().length + ': ' + i18n.text(project.name)"
             [attr.data-position]="o === 0 ? 'active' : o === -1 ? 'prev' : o === 1 ? 'next' : 'hidden'"
-            (click)="o !== 0 && go(i)"
+            (click)="onSlideClick(i)"
           >
             <app-project-card [project]="project" [active]="o === 0" [attr.inert]="o !== 0 ? '' : null" />
           </div>
@@ -103,6 +103,14 @@ export class ProjectCarousel {
     const n = this.projects().length;
     this.active.set(((index % n) + n) % n);
     this.interacted.set(true);
+  }
+
+  /**
+   * Clique num card lateral: traz ele para o centro. Precisa ser um método sem retorno: se a expressão
+   * do template resultasse em `false`, o Angular cancelaria o clique e os links do card não abririam.
+   */
+  protected onSlideClick(index: number): void {
+    if (index !== this.active()) this.go(index);
   }
 
   protected prev(): void {

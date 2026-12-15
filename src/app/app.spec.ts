@@ -175,6 +175,36 @@ describe('App', () => {
     expect(positions()).toEqual(['next', 'hidden', 'hidden', 'hidden', 'prev', 'active']);
   });
 
+  it('should let the links of the active project card open', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const dots = root.querySelectorAll<HTMLButtonElement>('.carousel__dot');
+    const cards = root.querySelectorAll('app-project-card');
+
+    // Anota se o site cancelou o clique e só então o cancela, para o teste não navegar.
+    let blocked: boolean | undefined;
+    const onClick = (event: Event) => {
+      blocked = event.defaultPrevented;
+      event.preventDefault();
+    };
+    document.body.append(root);
+    document.addEventListener('click', onClick);
+    try {
+      for (let i = 0; i < cards.length; i++) {
+        dots[i].click();
+        await fixture.whenStable();
+        for (const link of cards[i].querySelectorAll<HTMLAnchorElement>('.card__links a')) {
+          blocked = undefined;
+          link.click();
+          expect(blocked, link.href).toBe(false);
+        }
+      }
+    } finally {
+      document.removeEventListener('click', onClick);
+    }
+  });
+
   it('should show a gallery with the cover first (when available) and 3 screenshots on every project card', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
