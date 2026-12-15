@@ -65,7 +65,7 @@ Para comparar sem alterar o código, use o painel de estilos (`/?dev=true`) ou a
 Como a foto aparece na variante `photo`:
 
 - **A partir de 768px (tablet e desktop):** retrato circular com anel na cor de destaque, ao lado do título, com o selo de disponibilidade preso à foto.
-- **Celular:** avatar circular junto ao nome, sem foto grande antes do texto.
+- **Celular:** avatar circular junto ao nome, ao cargo atual e à localização, com os ícones das redes logo abaixo, sem foto grande antes do texto.
 - **Ao rolar a página:** quando a foto sai da tela, o "JG." do cabeçalho dá lugar ao avatar — com nome completo e cargo no desktop, só o avatar no tablet e o nome curto (`profile.shortName`) no celular. Ao voltar ao topo, o "JG." retorna.
 
 O enquadramento do rosto nos recortes circulares é controlado por `object-position: 50% 22%` em `hero.scss` e `header.scss`; ajuste se trocar a foto.

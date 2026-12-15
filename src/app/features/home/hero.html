@@ -1,7 +1,7 @@
 @let t = i18n.t();
 @let lang = i18n.lang();
 
-<!-- Redes: embaixo do retrato nas telas largas; no fim do texto no celular e na variante sem foto. -->
+<!-- Redes: acima do título no celular; nas telas largas, embaixo do retrato ou, sem foto, no fim do texto. -->
 <ng-template #social>
   <ul class="hero__social" role="list" [attr.aria-label]="t.a11y.socialLinks">
     <li>
@@ -47,11 +47,19 @@
       }
       <div class="hero__identity-text">
         <h1 id="hero-title" class="hero__name">{{ profile.fullName }}</h1>
+        @if (availabilityLabel()) {
+          <!-- Só no celular; nas telas largas fica no selo da foto ou em .hero__meta. -->
+          <p class="hero__role">{{ availabilityLabel() }}</p>
+        }
         <p class="hero__location">
           <span class="visually-hidden">{{ t.hero.location }}:</span>
           {{ profile.location[lang] }}
         </p>
       </div>
+    </div>
+
+    <div class="hero__social-top enter" style="--enter-delay: 0.09s">
+      <ng-container [ngTemplateOutlet]="social" />
     </div>
 
     <p class="hero__headline enter" style="--enter-delay: 0.12s">{{ t.hero.headline }}</p>
@@ -66,20 +74,19 @@
       <a class="btn" href="#contact">{{ t.hero.ctaContact }}</a>
     </div>
 
-    <div class="hero__meta enter" [class.hero__meta--moves-to-photo]="hasPhoto()" style="--enter-delay: 0.3s">
-      @if (availabilityLabel()) {
-        <!-- Com retrato em telas largas, o selo fica preso à foto (ver .hero__chip). -->
-        <p
-          class="hero__meta-item hero__availability"
-          [attr.data-state]="profile.availability"
-        >
-          <span class="hero__availability-dot" aria-hidden="true"></span>
-          {{ availabilityLabel() }}
-        </p>
-      }
+    @if (!hasPhoto()) {
+      <!-- Só em telas largas; com foto, o selo e as redes ficam junto do retrato. -->
+      <div class="hero__meta enter" style="--enter-delay: 0.3s">
+        @if (availabilityLabel()) {
+          <p class="hero__meta-item hero__availability" [attr.data-state]="profile.availability">
+            <span class="hero__availability-dot" aria-hidden="true"></span>
+            {{ availabilityLabel() }}
+          </p>
+        }
 
-      <ng-container [ngTemplateOutlet]="social" />
-    </div>
+        <ng-container [ngTemplateOutlet]="social" />
+      </div>
+    }
   </div>
 
   @if (hasPhoto()) {

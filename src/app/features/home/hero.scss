@@ -31,7 +31,7 @@
   background: var(--color-accent);
 }
 
-/* Identidade: avatar (telas estreitas) + nome + localização */
+/* Identidade: avatar e cargo atual (telas estreitas) + nome + localização */
 .hero__identity {
   display: flex;
   align-items: center;
@@ -66,6 +66,15 @@
   letter-spacing: -0.01em;
 }
 
+.hero__role {
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+
+  @include md {
+    display: none;
+  }
+}
+
 .hero__location {
   @include mono-label;
   color: var(--color-muted);
@@ -93,8 +102,9 @@
   --icon-size: 1rem;
 }
 
+// Só em telas largas, na variante sem foto. No celular, o cargo e as redes ficam no alto.
 .hero__meta {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3) var(--space-6);
@@ -102,19 +112,16 @@
   border-top: var(--border-width) solid var(--color-border);
   color: var(--color-muted);
   font-size: var(--fs-sm);
+
+  @include md {
+    display: flex;
+  }
 }
 
 .hero__meta-item {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-}
-
-// Com retrato, disponibilidade e redes ficam junto dele nas telas largas.
-.hero__meta--moves-to-photo {
-  @include md {
-    display: none;
-  }
 }
 
 .hero__availability-dot {
@@ -136,11 +143,18 @@
   gap: var(--space-1);
 }
 
+// Celular: alinha o desenho do primeiro ícone com o texto, sem diminuir a área de toque.
+.hero__social-top {
+  margin: calc(-1 * var(--space-3)) 0 calc(-1 * var(--space-3)) -0.75rem;
+
+  @include md {
+    display: none;
+  }
+}
+
 // Variante sem foto: redes à direita do selo.
 .hero__meta .hero__social {
-  @include md {
-    margin-left: auto;
-  }
+  margin-left: auto;
 }
 
 .hero__social-link {
