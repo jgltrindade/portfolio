@@ -1,9 +1,5 @@
 import { Point } from './mesh-effect';
 
-/** Altura da janela em que o ponto da rolagem percorre a malha. */
-const SCROLL_HEIGHT = 0.45;
-/** Rolagem, em px, para o ponto ir de um lado ao outro da tela e voltar. */
-const SCROLL_PERIOD = 900;
 /** Passada de entrada: altura na janela, espera e duração em ms. */
 const SWEEP_HEIGHT = 0.17;
 const SWEEP_DELAY = 900;
@@ -18,15 +14,9 @@ export interface TouchPointerTarget {
   leave(): void;
 }
 
-/** Ponto da janela que acompanha a rolagem, indo e voltando na horizontal. */
-export function scrollPoint(scrollY: number, width: number, height: number): Point {
-  const swing = Math.sin((scrollY / SCROLL_PERIOD) * Math.PI * 2);
-  return { x: width * (0.5 + swing * 0.38), y: height * SCROLL_HEIGHT };
-}
-
 /**
- * Faz as vezes do mouse em telas de toque. O ponto vem do dedo e, com `ambient`, também da
- * rolagem e de uma passada única quando a malha aparece (o dedo costuma cobrir o efeito).
+ * Faz as vezes do mouse em telas de toque. O ponto vem do dedo e, com `intro`, também de uma
+ * passada única no topo ao abrir o site.
  * Só escuta os eventos: não impede a rolagem nem os toques em links.
  */
 export function followTouch(
@@ -34,13 +24,13 @@ export function followTouch(
   host: HTMLElement,
   target: TouchPointerTarget,
   signal: AbortSignal,
-  ambient: boolean,
+  intro: boolean,
 ): void {
   const options = { signal, passive: true };
   let leaveTimer = 0;
   let sweepTimer = 0;
   let sweepFrame = 0;
-  let scrolling = false;
+  let sweeping = false;
   let active = false;
   let tap: Point | null = null;
 
@@ -51,7 +41,6 @@ export function followTouch(
   };
   const leave = () => {
     view.clearTimeout(leaveTimer);
-    scrolling = false;
     if (active) target.leave();
     active = false;
   };
@@ -63,10 +52,6 @@ export function followTouch(
     view.clearTimeout(sweepTimer);
     view.cancelAnimationFrame(sweepFrame);
   };
-  const isOverHost = ({ y }: Point) => {
-    const { top, bottom } = host.getBoundingClientRect();
-    return y >= top && y <= bottom;
-  };
   signal.addEventListener('abort', () => {
     stopSweep();
     view.clearTimeout(leaveTimer);
@@ -75,8 +60,9 @@ export function followTouch(
   const onTouch = (event: TouchEvent) => {
     const { clientX: x, clientY: y } = event.touches[0];
     stopSweep();
+    sweeping = false;
     tap = event.type === 'touchstart' ? { x, y } : null;
-    if (!scrolling) move({ x, y }); // durante a rolagem, vale o ponto dela
+    move({ x, y });
   };
   host.addEventListener('touchstart', onTouch, options);
   host.addEventListener('touchmove', onTouch, options);
@@ -91,33 +77,30 @@ export function followTouch(
   );
   host.addEventListener('touchcancel', leaveSoon, options);
 
-  if (!ambient) return;
+  if (!intro) return;
 
-  view.addEventListener(
-    'scroll',
-    () => {
-      stopSweep();
-      const point = scrollPoint(view.scrollY, view.innerWidth, view.innerHeight);
-      if (!isOverHost(point)) {
-        if (scrolling) leave();
-        return;
-      }
-      scrolling = true;
-      move(point);
-      leaveSoon();
-    },
-    options,
-  );
+  // Rolar a página encerra a passada.
+  const onScroll = () => {
+    stopSweep();
+    if (sweeping) leave();
+    sweeping = false;
+  };
+  view.addEventListener('scroll', onScroll, options);
 
   sweepTimer = view.setTimeout(() => {
     const y = view.innerHeight * SWEEP_HEIGHT;
-    if (!isOverHost({ x: 0, y })) return;
+    const { top, bottom } = host.getBoundingClientRect();
+    if (y < top || y > bottom) return;
+    sweeping = true;
     const start = view.performance.now();
     const step = (now: number) => {
       const progress = Math.min(1, Math.max(0, (now - start) / SWEEP_DURATION));
       move({ x: view.innerWidth * (progress * 1.1 - 0.05), y: y + Math.sin(progress * Math.PI * 2) * 30 });
       if (progress < 1) sweepFrame = view.requestAnimationFrame(step);
-      else leave();
+      else {
+        sweeping = false;
+        leave();
+      }
     };
     sweepFrame = view.requestAnimationFrame(step);
   }, SWEEP_DELAY);

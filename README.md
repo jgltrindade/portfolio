@@ -93,7 +93,7 @@ Para comparar sem alterar o código, use o painel de estilos (`/?dev=true`) ou a
 
 No topo, em Experiência, Tecnologias e Contato, a malha reage à passagem do mouse. Escolha o efeito com `profile.meshHover`: `'glow'` (luz nas linhas), `'lift'` (os triângulos se elevam), `'sink'` (os triângulos afundam), `'wave'` (ondas), `'fabric'` (tecido elástico), `'pulse'` (sinais que correm pelas linhas), `'flip'` (os triângulos viram), `'shatter'` (a malha se solta em fragmentos), `'detail'` (os triângulos se dividem em menores) ou `'none'`. Para comparar, use o painel de estilos (`/?dev=true`) ou a URL (ex.: `/?mesh=sink`). Os efeitos ficam em `src/app/shared/directives/mesh-hover/`.
 
-No celular, os mesmos efeitos respondem ao dedo, à rolagem (um ponto percorre a malha de um lado ao outro enquanto a página se move) e fazem uma passada única no topo ao abrir o site. Com "reduzir movimento" ativado no aparelho, só o toque vale. Os ajustes estão em `touch-pointer.ts`.
+No celular, os mesmos efeitos respondem ao dedo e fazem uma passada única no topo ao abrir o site. Com "reduzir movimento" ativado no aparelho, só o toque vale. Os ajustes estão em `touch-pointer.ts`.
 
 ### Projetos
 

@@ -1,4 +1,4 @@
-/** Reação da malha de fundo à passagem do mouse ou, no celular, ao toque e à rolagem. */
+/** Reação da malha de fundo à passagem do mouse ou, no celular, ao toque. */
 export const MESH_HOVERS = [
   { id: 'glow', name: { pt: 'Luz', en: 'Light' } },
   { id: 'lift', name: { pt: 'Elevar', en: 'Raise' } },

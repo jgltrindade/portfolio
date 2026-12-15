@@ -27,7 +27,7 @@ const EFFECTS: Record<Exclude<MeshHoverVariant, 'none'>, (layer: HTMLElement) =>
 const MAX_ELAPSED = 0.05;
 
 /**
- * Faz a malha de fundo (`.mesh-bg`) reagir ao mouse ou, no celular, ao toque e à rolagem, com o efeito de `profile.meshHover`.
+ * Faz a malha de fundo (`.mesh-bg`) reagir ao mouse ou, no celular, ao toque, com o efeito de `profile.meshHover`.
  *
  * Cria uma camada do tamanho da malha (`.mesh-hover`, em styles.scss) e redesenha só um trecho
  * em torno do ponto, apenas enquanto há movimento.
@@ -41,7 +41,7 @@ export class MeshHover {
 
   private layer?: HTMLElement;
   private effect?: MeshEffect;
-  /** Mouse (ou ponto do toque e da rolagem) na janela; `null` fora da seção. */
+  /** Mouse (ou dedo) na janela; `null` fora da seção. */
   private pointer: Point | null = null;
   private frameId = 0;
   /** Momento do último quadro; 0 quando a animação está parada. */

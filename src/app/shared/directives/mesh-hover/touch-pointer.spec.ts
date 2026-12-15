@@ -1,4 +1,4 @@
-import { TouchPointerTarget, followTouch, scrollPoint } from './touch-pointer';
+import { TouchPointerTarget, followTouch } from './touch-pointer';
 
 describe('touch pointer', () => {
   let host: HTMLElement;
@@ -24,14 +24,6 @@ describe('touch pointer', () => {
     vi.useRealTimers();
   });
 
-  it('should keep the scroll point inside the screen', () => {
-    for (let y = 0; y < 4000; y += 50) {
-      const { x } = scrollPoint(y, 375, 800);
-      expect(x).toBeGreaterThan(0);
-      expect(x).toBeLessThan(375);
-    }
-  });
-
   it('should follow the finger, press on tap and leave shortly after', () => {
     followTouch(window, host, target, listeners.signal, false);
     touch('touchstart', 10, 20);
@@ -49,19 +41,11 @@ describe('touch pointer', () => {
     expect(calls).toEqual(['move 10,20', 'move 40,20']);
   });
 
-  it('should react to scrolling only while the section is under the point', () => {
+  it('should not react to scrolling', () => {
     followTouch(window, host, target, listeners.signal, true);
-    const rect = vi.spyOn(host, 'getBoundingClientRect');
-    rect.mockReturnValue({ top: 5000, bottom: 6000 } as DOMRect);
+    vi.spyOn(host, 'getBoundingClientRect').mockReturnValue({ top: -100, bottom: 5000 } as DOMRect);
     window.dispatchEvent(new Event('scroll'));
+    vi.advanceTimersByTime(5000);
     expect(calls).toEqual([]);
-
-    rect.mockReturnValue({ top: -100, bottom: 5000 } as DOMRect);
-    window.dispatchEvent(new Event('scroll'));
-    expect(calls.length).toBe(1);
-
-    rect.mockReturnValue({ top: -6000, bottom: -5000 } as DOMRect);
-    window.dispatchEvent(new Event('scroll'));
-    expect(calls.at(-1)).toBe('leave');
   });
 });
