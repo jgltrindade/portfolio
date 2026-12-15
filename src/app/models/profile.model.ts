@@ -5,7 +5,7 @@ export type HeroVariant = 'typographic' | 'photo';
 
 /**
  * `open`: exibe "Aberto a novas oportunidades".
- * `employed`: exibe "Atualmente empregado".
+ * `employed`: exibe "Analista de Desenvolvimento de Produtos Jr.".
  * `hidden`: não exibe nenhum estado.
  */
 export type Availability = 'open' | 'employed' | 'hidden';

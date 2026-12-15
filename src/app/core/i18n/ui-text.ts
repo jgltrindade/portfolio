@@ -38,7 +38,7 @@ const PT = {
     location: 'Localização',
     availability: {
       open: 'Aberto a novas oportunidades',
-      employed: 'Atualmente empregado',
+      employed: 'Analista de Desenvolvimento de Produtos Jr.',
     },
     photoPlaceholder: 'Espaço para fotografia profissional',
     photoPlaceholderHint: 'Defina profile.photo.src em portfolio-content.ts',
@@ -66,7 +66,7 @@ const PT = {
     label: 'Projetos',
     title: 'Projetos em destaque.',
     intro:
-      'Cinco projetos pessoais, do problema à aplicação funcionando. Cada card indica o estado real do projeto.',
+      'Seis projetos, do problema à aplicação funcionando. Cada card indica o estado real do projeto.',
     stack: 'Stack',
     repository: 'Repositório',
     demo: 'Ver aplicação',
@@ -167,7 +167,7 @@ const EN: UiText = {
     location: 'Location',
     availability: {
       open: 'Open to new opportunities',
-      employed: 'Currently employed',
+      employed: 'Junior Product Development Analyst',
     },
     photoPlaceholder: 'Space for a professional photo',
     photoPlaceholderHint: 'Set profile.photo.src in portfolio-content.ts',
@@ -195,7 +195,7 @@ const EN: UiText = {
     label: 'Projects',
     title: 'Featured projects.',
     intro:
-      'Five personal projects, from the problem to a working application. Each card shows the actual state of the project.',
+      'Six projects, from the problem to a working application. Each card shows the actual state of the project.',
     stack: 'Stack',
     repository: 'Repository',
     demo: 'View app',

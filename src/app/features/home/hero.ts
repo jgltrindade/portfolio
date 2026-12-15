@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -30,7 +31,7 @@ import { HeroVariantSwitch } from './hero-variant-switch';
  */
 @Component({
   selector: 'app-hero',
-  imports: [Icon, HeroVariantSwitch],
+  imports: [NgTemplateOutlet, Icon, HeroVariantSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.html',
   // Malha de fundo do topo (styles.scss).

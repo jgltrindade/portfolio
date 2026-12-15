@@ -1,6 +1,30 @@
 @let t = i18n.t();
 @let lang = i18n.lang();
 
+<!-- Redes: embaixo do retrato nas telas largas; no fim do texto no celular e na variante sem foto. -->
+<ng-template #social>
+  <ul class="hero__social" role="list" [attr.aria-label]="t.a11y.socialLinks">
+    <li>
+      <a class="hero__social-link" [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">
+        <app-icon name="linkedin" />
+        <span class="visually-hidden">LinkedIn {{ t.a11y.opensInNewTab }}</span>
+      </a>
+    </li>
+    <li>
+      <a class="hero__social-link" [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">
+        <app-icon name="github" />
+        <span class="visually-hidden">GitHub {{ t.a11y.opensInNewTab }}</span>
+      </a>
+    </li>
+    <li>
+      <a class="hero__social-link" [href]="'mailto:' + profile.email">
+        <app-icon name="mail" />
+        <span class="visually-hidden">{{ t.contact.emailLabel }}: {{ profile.email }}</span>
+      </a>
+    </li>
+  </ul>
+</ng-template>
+
 <section class="hero container" [class.hero--photo]="hasPhoto()" aria-labelledby="hero-title">
   <div class="hero__content">
     <p class="hero__eyebrow mono-label enter">
@@ -42,12 +66,11 @@
       <a class="btn" href="#contact">{{ t.hero.ctaContact }}</a>
     </div>
 
-    <div class="hero__meta enter" style="--enter-delay: 0.3s">
+    <div class="hero__meta enter" [class.hero__meta--moves-to-photo]="hasPhoto()" style="--enter-delay: 0.3s">
       @if (availabilityLabel()) {
         <!-- Com retrato em telas largas, o selo fica preso à foto (ver .hero__chip). -->
         <p
           class="hero__meta-item hero__availability"
-          [class.hero__availability--moves-to-photo]="hasPhoto()"
           [attr.data-state]="profile.availability"
         >
           <span class="hero__availability-dot" aria-hidden="true"></span>
@@ -55,55 +78,41 @@
         </p>
       }
 
-      <ul class="hero__social" role="list" [attr.aria-label]="t.a11y.socialLinks">
-        <li>
-          <a class="hero__social-link" [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">
-            <app-icon name="linkedin" />
-            <span class="visually-hidden">LinkedIn {{ t.a11y.opensInNewTab }}</span>
-          </a>
-        </li>
-        <li>
-          <a class="hero__social-link" [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">
-            <app-icon name="github" />
-            <span class="visually-hidden">GitHub {{ t.a11y.opensInNewTab }}</span>
-          </a>
-        </li>
-        <li>
-          <a class="hero__social-link" [href]="'mailto:' + profile.email">
-            <app-icon name="mail" />
-            <span class="visually-hidden">{{ t.contact.emailLabel }}: {{ profile.email }}</span>
-          </a>
-        </li>
-      </ul>
+      <ng-container [ngTemplateOutlet]="social" />
     </div>
   </div>
 
   @if (hasPhoto()) {
     <!-- Retrato circular das telas largas (a partir de 768px). -->
-    <figure #portrait class="hero__photo enter--zoom" style="--enter-delay: 0.15s">
-      @if (profile.photo.src) {
-        <img
-          [src]="profile.photo.src"
-          [alt]="profile.photo.alt[lang]"
-          width="600"
-          height="600"
-          fetchpriority="high"
-          decoding="async"
-        />
-      } @else {
-        <div class="hero__photo-placeholder">
-          <span class="mono-label">{{ t.hero.photoPlaceholder }}</span>
-          <code>{{ t.hero.photoPlaceholderHint }}</code>
-        </div>
-      }
+    <div class="hero__portrait">
+      <figure #portrait class="hero__photo enter--zoom" style="--enter-delay: 0.15s">
+        @if (profile.photo.src) {
+          <img
+            [src]="profile.photo.src"
+            [alt]="profile.photo.alt[lang]"
+            width="600"
+            height="600"
+            fetchpriority="high"
+            decoding="async"
+          />
+        } @else {
+          <div class="hero__photo-placeholder">
+            <span class="mono-label">{{ t.hero.photoPlaceholder }}</span>
+            <code>{{ t.hero.photoPlaceholderHint }}</code>
+          </div>
+        }
 
-      @if (availabilityLabel()) {
-        <p class="hero__chip" [attr.data-state]="profile.availability">
-          <span class="hero__availability-dot" aria-hidden="true"></span>
-          {{ availabilityLabel() }}
-        </p>
-      }
-    </figure>
+        @if (availabilityLabel()) {
+          <p class="hero__chip" [attr.data-state]="profile.availability">
+            <span class="hero__availability-dot" aria-hidden="true"></span>
+            {{ availabilityLabel() }}
+          </p>
+        }
+      </figure>
+      <div class="enter" style="--enter-delay: 0.3s">
+        <ng-container [ngTemplateOutlet]="social" />
+      </div>
+    </div>
   }
 </section>
 

@@ -85,8 +85,12 @@
   opacity: 1;
 }
 
+// Ali ficam nos cantos de baixo, na linha dos indicadores, para não cobrir o título das capas.
 @media (hover: none) {
   .gallery__nav {
+    top: auto;
+    bottom: var(--space-2);
+    translate: none;
     opacity: 1;
   }
 }

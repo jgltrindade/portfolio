@@ -26,7 +26,7 @@ export const profile: Profile = {
   // Telefone intencionalmente omitido do site.
 
   // Edite conforme sua situação: 'open' | 'employed' | 'hidden'.
-  availability: 'open',
+  availability: 'employed',
 
   // 'photo' ou 'typographic'. Também é possível comparar via URL: ?hero=typographic
   heroVariant: 'photo',
@@ -42,6 +42,14 @@ export const profile: Profile = {
 
 // Ordem cronológica inversa.
 export const experiences: Experience[] = [
+  {
+    id: 'primebras',
+    company: 'Primebras',
+    role: { pt: 'Analista de Desenvolvimento de Produtos Jr.', en: 'Junior Product Development Analyst' },
+    start: { year: 2026, month: 12 },
+    end: null,
+    technologies: [],
+  },
   {
     id: 'sensus',
     company: 'SENSUS Software',
@@ -87,8 +95,17 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     id: 'psicosaas',
-    // Capturas do repositório (branch redesign/papel-e-tinta, docs/screenshots/03-painel-clinica.png, 04-agenda-semana.png e 18-atendimento-prontuario-audio.png; tema "Papel & Tinta"), com dados fictícios de demonstração.
+    // Capturas do repositório (docs/screenshots/03-painel-clinica.png, 04-agenda-semana.png e 18-atendimento-prontuario-audio.png; tema "Papel & Tinta"), com dados fictícios de demonstração.
+    // Capa: docs/capa/capa.png do repositório, ajustada para 16:10.
     images: [
+      {
+        src: 'projects/psicosaas-capa.webp',
+        caption: { pt: 'Capa', en: 'Cover' },
+        alt: {
+          pt: 'Capa do PsicoSaaS: mesa com notebook, caderno e óculos ao lado do nome do projeto',
+          en: 'PsicoSaaS cover: a desk with a laptop, notebook and glasses next to the project name',
+        },
+      },
       {
         src: 'projects/psicosaas-1.webp',
         caption: { pt: 'Painel da clínica', en: 'Clinic dashboard' },
@@ -237,7 +254,16 @@ export const projects: Project[] = [
   {
     id: 'altum-morada',
     // Capturas do repositório (docs/portfolio/telas/desktop/02-dashboard.png, 07-leads-funil.png e 21-relatorio-financeiro.png), com dados fictícios de demonstração.
+    // Capa: docs/portfolio/capa-marca.png do repositório, ajustada para 16:10.
     images: [
+      {
+        src: 'projects/altum-morada-capa.webp',
+        caption: { pt: 'Capa', en: 'Cover' },
+        alt: {
+          pt: 'Capa do Altum Morada: prédio residencial ao entardecer ao lado do nome do projeto',
+          en: 'Altum Morada cover: a residential building at dusk next to the project name',
+        },
+      },
       {
         src: 'projects/altum-morada-1.webp',
         caption: { pt: 'Dashboard', en: 'Dashboard' },
@@ -302,8 +328,17 @@ export const projects: Project[] = [
   },
   {
     id: 'vagaaqui',
-    // Capturas do repositório (branch deploy/demo-oracle, docs/images/mapa-resultados.png, painel-empresa.png e painel-candidato.png; identidade visual "Orla"), com dados fictícios de demonstração.
+    // Capturas do repositório (docs/images/mapa-resultados.png, painel-empresa.png e painel-candidato.png; identidade visual "Orla"), com dados fictícios de demonstração.
+    // Capa: docs/images/capa.png do repositório, ajustada para 16:10.
     images: [
+      {
+        src: 'projects/vagaaqui-capa.webp',
+        caption: { pt: 'Capa', en: 'Cover' },
+        alt: {
+          pt: 'Capa do VagaAqui: mapa com alfinetes, bússola e lupa ao lado do nome do projeto',
+          en: 'VagaAqui cover: a map with pins, a compass and a magnifying glass next to the project name',
+        },
+      },
       {
         src: 'projects/vagaaqui-1.webp',
         caption: { pt: 'Mapa de vagas', en: 'Openings map' },
@@ -379,7 +414,16 @@ export const projects: Project[] = [
     id: 'fornohub',
     // Capturas da demonstração publicada (modo sem servidor, dados fictícios do seed): início da loja,
     // montagem de pizza no cardápio e fila de pedidos da operação.
+    // Capa: docs/cover/cover.png do repositório, ajustada para 16:10.
     images: [
+      {
+        src: 'projects/fornohub-capa.webp',
+        caption: { pt: 'Capa', en: 'Cover' },
+        alt: {
+          pt: 'Capa do FornoHub: pizza saindo do forno e comanda de pedido ao lado do nome do projeto',
+          en: 'FornoHub cover: a pizza fresh from the oven and an order ticket next to the project name',
+        },
+      },
       {
         src: 'projects/fornohub-1.webp',
         caption: { pt: 'Loja online', en: 'Online store' },
@@ -450,6 +494,80 @@ export const projects: Project[] = [
     ],
     repositoryUrl: 'https://github.com/jgltrindade/FornoHub',
     demoUrl: 'https://jgltrindade.github.io/FornoHub/',
+  },
+  {
+    id: 'nad',
+    // Capa: portfolio/00-capa.jpg. Capturas: portfolio/capturas/desktop-01-inicio, 02-oficina e 03-pranchas.
+    images: [
+      {
+        src: 'projects/nad-capa.webp',
+        caption: { pt: 'Capa', en: 'Cover' },
+        alt: {
+          pt: 'Capa do site da NAD: desenho em arame de uma prancha de surf ao lado do título Pranchas feitas à mão para a sua onda',
+          en: 'NAD website cover: wireframe drawing of a surfboard next to the headline, in Portuguese, Boards handmade for your wave',
+        },
+      },
+      {
+        src: 'projects/nad-1.webp',
+        caption: { pt: 'Página inicial', en: 'Home page' },
+        alt: {
+          pt: 'Topo do site da NAD com foto de um surfista na onda e botão de orçamento pelo WhatsApp',
+          en: 'Top of the NAD website with a photo of a surfer on a wave and a WhatsApp quote button',
+        },
+      },
+      {
+        src: 'projects/nad-2.webp',
+        caption: { pt: 'A oficina', en: 'The workshop' },
+        alt: {
+          pt: 'Seção A oficina do site da NAD com a história da marca e foto aérea de uma praia de Florianópolis',
+          en: 'Workshop section of the NAD website with the brand story and an aerial photo of a Florianópolis beach',
+        },
+      },
+      {
+        src: 'projects/nad-3.webp',
+        caption: { pt: 'Prancha em 3D', en: '3D surfboard' },
+        alt: {
+          pt: 'Seção do site da NAD com os tipos de prancha e uma prancha em 3D que pode ser girada',
+          en: 'NAD website section with the board types and a 3D surfboard that can be rotated',
+        },
+      },
+    ],
+    name: 'NAD',
+    category: {
+      pt: 'Site institucional / pranchas artesanais',
+      en: 'Business website / handcrafted surfboards',
+    },
+    // Publicado no GitHub Pages (README do repositório).
+    status: 'completed-deployed',
+    description: {
+      pt: 'Site de uma página para a NAD, que fabrica pranchas de surf e stand up paddle artesanais em Florianópolis. Apresenta a oficina e os tipos de prancha e leva o visitante a pedir um orçamento pelo WhatsApp.',
+      en: 'A one-page website for NAD, a maker of handcrafted surfboards and stand up paddle boards in Florianópolis, Brazil. It presents the workshop and the board types and leads visitors to request a quote on WhatsApp.',
+    },
+    highlights: [
+      {
+        // Conferidas no README e no código do repositório.
+        kind: 'implemented',
+        items: {
+          pt: [
+            'Prancha em 3D desenhada em SVG, que gira com arraste ou pelas setas do teclado',
+            'Ondas animadas entre as seções, calculadas em JavaScript e ativas só quando visíveis na tela',
+            'Layout responsivo, com fotos em WebP em mais de um tamanho',
+            'Animações reduzidas para quem ativa "reduzir movimento" no sistema',
+            'Dados estruturados (schema.org) e imagem de compartilhamento para buscadores e redes sociais',
+          ],
+          en: [
+            '3D surfboard drawn in SVG that rotates by dragging or with the arrow keys',
+            'Animated waves between sections, computed in JavaScript and active only while on screen',
+            'Responsive layout with WebP photos in multiple sizes',
+            'Reduced animations for visitors who enable "reduce motion" on their system',
+            'Structured data (schema.org) and a sharing image for search engines and social networks',
+          ],
+        },
+      },
+    ],
+    technologies: ['HTML', 'CSS', 'JavaScript', 'SVG', 'GitHub Pages'],
+    repositoryUrl: 'https://github.com/jgltrindade/NAD',
+    demoUrl: 'https://jgltrindade.github.io/NAD/',
   },
 ];
 

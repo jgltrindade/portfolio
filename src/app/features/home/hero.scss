@@ -110,7 +110,8 @@
   gap: var(--space-2);
 }
 
-.hero__availability--moves-to-photo {
+// Com retrato, disponibilidade e redes ficam junto dele nas telas largas.
+.hero__meta--moves-to-photo {
   @include md {
     display: none;
   }
@@ -133,7 +134,10 @@
 .hero__social {
   display: flex;
   gap: var(--space-1);
+}
 
+// Variante sem foto: redes à direita do selo.
+.hero__meta .hero__social {
   @include md {
     margin-left: auto;
   }
@@ -164,16 +168,20 @@
   }
 }
 
-/* Retrato circular com anel — somente telas largas */
-.hero__photo {
+/* Retrato circular com anel e redes embaixo — somente telas largas */
+.hero__portrait {
   display: none;
 
   @include md {
-    position: relative;
-    display: block;
-    justify-self: center;
-    width: min(100%, 22rem);
+    display: grid;
+    justify-items: center;
+    gap: var(--space-6);
   }
+}
+
+.hero__photo {
+  position: relative;
+  width: min(100%, 22rem);
 
   img,
   .hero__photo-placeholder {

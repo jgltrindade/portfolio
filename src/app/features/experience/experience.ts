@@ -24,7 +24,7 @@ export class ExperienceSection {
       id: item.id,
       company: item.company,
       role: item.role[lang],
-      description: item.description[lang],
+      description: item.description?.[lang],
       technologies: item.technologies.map((tech) => resolveText(tech, lang)),
       start: { label: formatYearMonth(item.start, lang), iso: isoYearMonth(item.start) },
       end: item.end

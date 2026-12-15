@@ -50,7 +50,7 @@ Regras de integridade: campos vazios (`''` ou `[]`) são **ocultados** no site. 
 
 ### Disponibilidade
 
-`profile.availability` aceita `'open'` (Aberto a novas oportunidades), `'employed'` (Atualmente empregado) ou `'hidden'` (não exibe nada).
+`profile.availability` aceita `'open'` (Aberto a novas oportunidades), `'employed'` (Analista de Desenvolvimento de Produtos Jr.) ou `'hidden'` (não exibe nada).
 
 ### Hero com foto
 
@@ -76,7 +76,7 @@ Cada projeto em `projects` aceita:
 - `highlights`: listas do tipo `implemented` (funcionalidades verificadas), `scope` (escopo de um desafio) ou `planned` (ideias ainda não implementadas)
 - `technologies`: stack real (lista vazia = oculta)
 - `repositoryUrl` / `demoUrl`: botões aparecem somente quando preenchidos
-- `images`: galeria do card (recomendado: 3 telas em `public/projects/`, proporção 16:10), cada uma com `caption` (legenda curta) e `alt` (texto alternativo) em PT/EN; o status do projeto aparece sobre a imagem
+- `images`: galeria do card (recomendado: capa do projeto, se houver, seguida de 3 telas; em `public/projects/`, proporção 16:10), cada uma com `caption` (legenda curta) e `alt` (texto alternativo) em PT/EN; o status do projeto aparece sobre a imagem
 
 ## Publicação
 

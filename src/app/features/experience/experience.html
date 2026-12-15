@@ -26,7 +26,9 @@
           <div class="entry__body">
             <h3 class="entry__role">{{ item.role }}</h3>
             <p class="entry__company">{{ item.company }}</p>
-            <p class="entry__desc">{{ item.description }}</p>
+            @if (item.description) {
+              <p class="entry__desc">{{ item.description }}</p>
+            }
 
             @if (item.technologies.length) {
               <ul class="entry__tags" role="list" [attr.aria-label]="t.experience.technologies">

@@ -13,6 +13,8 @@ export interface Experience {
   start: YearMonth;
   /** `null` indica posição atual. */
   end: YearMonth | null;
-  description: Localized;
+  /** Opcional: sem descrição, o parágrafo não aparece. */
+  description?: Localized;
+  /** Vazia: a lista de tags não aparece. */
   technologies: LocalizableText[];
 }

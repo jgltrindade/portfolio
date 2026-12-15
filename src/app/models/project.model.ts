@@ -30,7 +30,7 @@ export interface ProjectImage {
 
 export interface Project {
   id: string;
-  /** Galeria do card (recomendado: 3 telas). Vazia: o card aparece sem a área de mídia. */
+  /** Galeria do card (recomendado: capa, se houver, e 3 telas). Vazia: o card aparece sem a área de mídia. */
   images: ProjectImage[];
   name: LocalizableText;
   /** Contexto opcional, como o cliente ou a empresa do desafio. */

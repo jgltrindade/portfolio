@@ -70,15 +70,26 @@ describe('App', () => {
     expect(compiled.textContent).toContain('MVP completed');
   });
 
-  it('should render five project cards with FornoHub last and no empty links', async () => {
+  it('should show the current job first, without description or technology tags', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const entry = (fixture.nativeElement as HTMLElement).querySelector('#experience .entry')!;
+    expect(entry.textContent).toContain('Primebras');
+    expect(entry.querySelector('.entry__period')?.textContent).toContain('Atual');
+    expect(entry.querySelector('.entry__desc')).toBeNull();
+    expect(entry.querySelector('.entry__tags')).toBeNull();
+  });
+
+  it('should render six project cards with NAD last and no empty links', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const cards = compiled.querySelectorAll('app-project-card');
-    expect(cards.length).toBe(5);
+    expect(cards.length).toBe(6);
     expect(cards[2].textContent).toContain('Altum Morada');
     expect(cards[3].textContent).toContain('VagaAqui');
     expect(cards[4].textContent).toContain('FornoHub');
+    expect(cards[5].textContent).toContain('NAD');
     compiled.querySelectorAll('a').forEach((link) => {
       expect(link.getAttribute('href')).toBeTruthy();
       if (link.getAttribute('target') === '_blank') {
@@ -106,47 +117,50 @@ describe('App', () => {
     const positions = () =>
       [...root.querySelectorAll('.carousel__slide')].map((s) => s.getAttribute('data-position'));
 
-    expect(positions()).toEqual(['active', 'next', 'hidden', 'hidden', 'prev']);
+    expect(positions()).toEqual(['active', 'next', 'hidden', 'hidden', 'hidden', 'prev']);
     const cards = root.querySelectorAll('app-project-card');
     expect(cards[0].hasAttribute('inert')).toBe(false);
     expect(cards[1].hasAttribute('inert')).toBe(true);
 
     root.querySelector<HTMLButtonElement>('.carousel__arrow--next')!.click();
     await fixture.whenStable();
-    expect(positions()).toEqual(['prev', 'active', 'next', 'hidden', 'hidden']);
+    expect(positions()).toEqual(['prev', 'active', 'next', 'hidden', 'hidden', 'hidden']);
     expect(root.querySelectorAll('.carousel__dot')[1].getAttribute('aria-current')).toBe('true');
 
     // Circular: voltar duas vezes a partir do segundo leva ao último.
     root.querySelector<HTMLButtonElement>('.carousel__arrow--prev')!.click();
     root.querySelector<HTMLButtonElement>('.carousel__arrow--prev')!.click();
     await fixture.whenStable();
-    expect(positions()).toEqual(['next', 'hidden', 'hidden', 'prev', 'active']);
+    expect(positions()).toEqual(['next', 'hidden', 'hidden', 'hidden', 'prev', 'active']);
   });
 
-  it('should show a 3-image gallery with alt text and captions on every project card', async () => {
+  it('should show a gallery with the cover first (when available) and 3 screenshots on every project card', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
     const galleries = [...root.querySelectorAll('app-project-gallery')];
-    expect(galleries.length).toBe(5);
-    galleries.forEach((g) => {
+    expect(galleries.length).toBe(6);
+    galleries.forEach((g, i) => {
       const images = [...g.querySelectorAll('img')];
-      expect(images.length).toBe(3);
+      // O Mercado no Controle (segundo card) ainda não tem capa.
+      const hasCover = i !== 1;
+      expect(images.length).toBe(hasCover ? 4 : 3);
+      expect(images[0].getAttribute('src')!.endsWith('-capa.webp')).toBe(hasCover);
       images.forEach((img) => expect(img.getAttribute('alt')).toBeTruthy());
     });
 
     const first = galleries[0];
     const caption = () => first.querySelector('.gallery__caption strong')!.textContent!.trim();
-    expect(caption()).toBe('Painel da clínica');
+    expect(caption()).toBe('Capa');
     first.querySelector<HTMLButtonElement>('.gallery__nav--next')!.click();
     await fixture.whenStable();
-    expect(caption()).toBe('Agenda semanal');
+    expect(caption()).toBe('Painel da clínica');
     expect(first.querySelectorAll('.gallery__dots button')[1].getAttribute('aria-current')).toBe('true');
 
     // Trocar de projeto devolve a galeria do card anterior à primeira imagem.
     root.querySelector<HTMLButtonElement>('.carousel__arrow--next')!.click();
     await fixture.whenStable();
-    expect(caption()).toBe('Painel da clínica');
+    expect(caption()).toBe('Capa');
   });
 
   it('should toggle project card details with an accessible button', async () => {
