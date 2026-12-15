@@ -30,6 +30,13 @@ export const profile: Profile = {
 
   // 'photo' ou 'typographic'. Também é possível comparar via URL: ?hero=typographic
   heroVariant: 'photo',
+
+  // Fundo de triângulos das seções Sobre, Projetos e Formação. Para trocar, use um destes nomes:
+  //   A 'arc' · B 'scatter' · C 'stream' · D 'sparks' · E 'mosaic'
+  //   F 'compass' · G 'constellation' · H 'echo' · I 'assembly' · 'none' (sem fundo)
+  // Também é possível comparar via URL: ?backdrop=E
+  sectionBackdrop: 'stream',
+
   photo: {
     // Caminho relativo a public/. WebP 960×1200 (4:5).
     src: 'images/joao-gabriel.webp',

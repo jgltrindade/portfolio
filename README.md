@@ -68,6 +68,25 @@ Como a foto aparece na variante `photo`:
 
 O enquadramento do rosto nos recortes circulares é controlado por `object-position: 50% 22%` em `hero.scss` e `header.scss`; ajuste se trocar a foto.
 
+### Fundo das seções
+
+As seções Sobre, Projetos e Formação têm um fundo animado de triângulos. Escolha o desenho em `portfolio-content.ts`, com `profile.sectionBackdrop`:
+
+| Letra | Valor | Desenho |
+|---|---|---|
+| A | `'arc'` | Arco: a moldura da foto ampliada, saindo da borda |
+| B | `'scatter'` | Soltos: espalhados pelos espaços vazios |
+| C | `'stream'` | Corrente: faixa diagonal atrás do conteúdo (**em uso**) |
+| D | `'sparks'` | Faíscas: sobem da linha que fecha a seção |
+| E | `'mosaic'` | Mosaico: malha preenchida que se desfaz |
+| F | `'compass'` | Bússola: apontam para o mouse |
+| G | `'constellation'` | Constelação: ligados por linhas |
+| H | `'echo'` | Eco: triângulos um dentro do outro |
+| I | `'assembly'` | Montagem: juntam-se conforme a rolagem |
+| – | `'none'` | Sem fundo |
+
+Para comparar sem alterar o código, use a URL (`/?backdrop=E` ou `/?backdrop=mosaic`) ou, em `npm start`, o seletor "Fundo" no canto da tela. Os desenhos ficam em `src/app/shared/components/section-backdrop/scenes.ts`.
+
 ### Projetos
 
 Cada projeto em `projects` aceita:

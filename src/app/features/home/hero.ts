@@ -17,13 +17,14 @@ import { LanguageService } from '../../core/services/language.service';
 import { profile } from '../../data/portfolio-content';
 import { HeroVariant } from '../../models/profile.model';
 import { Icon } from '../../shared/components/icon/icon';
+import { HeroFrame } from './hero-frame';
 import { HeroVariantSwitch } from './hero-variant-switch';
 
 /**
  * Hero com duas apresentações: com fotografia ou tipográfica.
  *
  * Com fotografia:
- * - telas a partir de 768px: retrato circular com anel e selo de disponibilidade;
+ * - telas a partir de 768px: retrato circular com anel, moldura de triângulos (HeroFrame) e selo de disponibilidade;
  * - telas menores: avatar circular junto ao nome.
  * Em ambos os casos, quando a foto sai da tela o cabeçalho passa a exibir o avatar (HeroPhotoService).
  *
@@ -31,7 +32,7 @@ import { HeroVariantSwitch } from './hero-variant-switch';
  */
 @Component({
   selector: 'app-hero',
-  imports: [NgTemplateOutlet, Icon, HeroVariantSwitch],
+  imports: [NgTemplateOutlet, Icon, HeroFrame, HeroVariantSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.html',
   // Malha de fundo do topo (styles.scss).
@@ -41,7 +42,7 @@ import { HeroVariantSwitch } from './hero-variant-switch';
 export class Hero {
   protected readonly i18n = inject(LanguageService);
   private readonly document = inject(DOCUMENT);
-  private readonly heroPhoto = inject(HeroPhotoService);
+  protected readonly heroPhoto = inject(HeroPhotoService);
 
   protected readonly profile = profile;
   protected readonly showVariantSwitch = isDevMode();

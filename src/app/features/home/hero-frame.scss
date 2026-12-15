@@ -1,0 +1,81 @@
+:host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+// A foto tem 360 das 500 unidades do desenho: o SVG passa 70/360 de cada lado dela.
+svg {
+  position: absolute;
+  top: -19.444%;
+  left: -19.444%;
+  width: 138.889%;
+  max-width: none; // anula o limite global de 100%
+  height: 138.889%;
+  overflow: visible;
+}
+
+.accent {
+  fill: var(--color-accent);
+}
+
+.mid {
+  fill: var(--color-accent-mid);
+}
+
+.fill {
+  fill: var(--color-accent-fill);
+}
+
+.outline {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.spin,
+.float {
+  transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spin {
+    animation: spin 110s linear infinite;
+  }
+
+  .spin--outer {
+    animation-duration: 170s;
+  }
+
+  // Escalar a partir do centro afasta os triângulos da foto na direção do raio (3 a 6 px).
+  .float {
+    animation: float 3.4s ease-in-out infinite alternate;
+  }
+
+  .spin--outer .float {
+    animation-name: float-outer;
+  }
+
+  :host(.is-paused) :is(.spin, .float) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  to {
+    transform: scale(1.024);
+  }
+}
+
+@keyframes float-outer {
+  to {
+    transform: scale(1.03);
+  }
+}

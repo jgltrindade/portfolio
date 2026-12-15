@@ -1,4 +1,5 @@
 import { Localized } from './localized.model';
+import { SectionBackdropVariant } from './section-backdrop.model';
 
 /** `typographic`: hero sem foto. `photo`: hero com fotografia profissional. */
 export type HeroVariant = 'typographic' | 'photo';
@@ -21,6 +22,8 @@ export interface Profile {
   githubUrl: string;
   availability: Availability;
   heroVariant: HeroVariant;
+  /** Fundo de triângulos das seções Sobre, Projetos e Formação. */
+  sectionBackdrop: SectionBackdropVariant;
   photo: {
     /** Caminho relativo a `public/`, ex.: `images/joao-gabriel.webp`. Vazio = sem foto. */
     src: string;

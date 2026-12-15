@@ -86,6 +86,8 @@
     <!-- Retrato circular das telas largas (a partir de 768px). -->
     <div class="hero__portrait">
       <figure #portrait class="hero__photo enter--zoom" style="--enter-delay: 0.15s">
+        <app-hero-frame [paused]="heroPhoto.showAvatarInHeader()" />
+
         @if (profile.photo.src) {
           <img
             [src]="profile.photo.src"

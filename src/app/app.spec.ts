@@ -70,6 +70,22 @@ describe('App', () => {
     expect(compiled.textContent).toContain('MVP completed');
   });
 
+  it('should frame the portrait with decorative triangles', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const frame = (fixture.nativeElement as HTMLElement).querySelector('.hero__photo app-hero-frame')!;
+    expect(frame.getAttribute('aria-hidden')).toBe('true');
+    expect(frame.querySelectorAll('path').length).toBe(104);
+  });
+
+  it('should decorate only the sections without the mesh background', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const backdrops = (fixture.nativeElement as HTMLElement).querySelectorAll('app-section-backdrop');
+    expect([...backdrops].map((element) => element.parentElement?.id)).toEqual(['about', 'projects', 'education']);
+    expect([...backdrops].every((element) => element.getAttribute('aria-hidden') === 'true')).toBe(true);
+  });
+
   it('should show the current job first, without description or technology tags', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

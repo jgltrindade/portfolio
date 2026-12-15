@@ -1,0 +1,177 @@
+.backdrop-host {
+  position: relative;
+  isolation: isolate;
+}
+
+app-section-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.sb-accent {
+  fill: var(--color-accent);
+}
+
+.sb-mid {
+  fill: var(--color-accent-mid);
+}
+
+.sb-fill {
+  fill: var(--color-accent-fill);
+}
+
+.sb-outline,
+.sb-ring,
+.sb-link {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.sb-ring {
+  stroke-width: 2;
+}
+
+.sb-link {
+  stroke-width: 1;
+}
+
+.sb-tinted {
+  fill: var(--color-accent-fill);
+  fill-opacity: 0.3;
+}
+
+.sb-needle {
+  opacity: 0.28;
+  transition:
+    transform 0.35s ease-out,
+    opacity 0.35s ease-out;
+}
+
+.sb-spin,
+.sb-breathe,
+.sb-twist {
+  transform-origin: 0 0;
+}
+
+.sb-tumble {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+// Parado, o Eco mantém a torção.
+.sb-twist {
+  transform: rotate(var(--b));
+}
+
+// --d: duração; --l: atraso (negativo, para os grupos começarem fora de compasso).
+@media (prefers-reduced-motion: no-preference) {
+  .sb-spin,
+  .sb-tumble {
+    animation: sb-spin var(--d) linear infinite;
+  }
+
+  .sb-reverse {
+    animation-direction: reverse;
+  }
+
+  .sb-breathe {
+    animation: sb-breathe var(--d) ease-in-out var(--l) infinite alternate;
+  }
+
+  .sb-float {
+    animation: sb-float var(--d) ease-in-out var(--l) infinite alternate;
+  }
+
+  .sb-glow {
+    animation: sb-glow var(--d) ease-in-out var(--l) infinite alternate;
+  }
+
+  .sb-rise {
+    animation: sb-rise var(--d) linear var(--l) infinite;
+  }
+
+  .sb-flow {
+    animation: sb-flow 120s linear infinite;
+  }
+
+  .sb-twist {
+    animation: sb-twist 14s ease-in-out infinite alternate;
+  }
+
+  app-section-backdrop.is-paused * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes sb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sb-breathe {
+  to {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes sb-float {
+  from {
+    transform: translateY(-7px);
+  }
+
+  to {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes sb-glow {
+  from {
+    opacity: 0.45;
+  }
+}
+
+@keyframes sb-rise {
+  0% {
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  55% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(var(--y));
+  }
+}
+
+@keyframes sb-flow {
+  to {
+    transform: translateX(var(--x));
+  }
+}
+
+@keyframes sb-twist {
+  from {
+    transform: rotate(var(--a));
+  }
+
+  to {
+    transform: rotate(var(--b));
+  }
+}
