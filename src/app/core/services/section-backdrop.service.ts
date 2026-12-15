@@ -4,7 +4,7 @@ import { SECTION_BACKDROPS, SectionBackdropVariant } from '../../models/section-
 
 /**
  * Fundo de triângulos ativo nas seções. O padrão vem de `profile.sectionBackdrop` e pode ser
- * sobrescrito pela URL, pelo nome ou pela letra (`?backdrop=mosaic` ou `?backdrop=E`).
+ * sobrescrito pela URL, pelo nome ou pela letra (`?backdrop=sparks` ou `?backdrop=D`).
  */
 @Injectable({ providedIn: 'root' })
 export class SectionBackdropService {

@@ -13,12 +13,49 @@ export function seededRandom(seed: number): () => number {
   };
 }
 
+export const clamp = (value: number): number => Math.min(1, Math.max(0, value));
+/** Suaviza o começo e o fim de um valor de 0 a 1. */
+export const ease = (value: number): number => value * value * (3 - 2 * value);
+
+/** 0 sobre o conteúdo e 1 a partir de `distance` pixels dele: os triângulos quase somem atrás do texto. */
+export function clearance(boxes: readonly Box[], x: number, y: number, distance: number): number {
+  let nearest = distance;
+  for (const [left, top, right, bottom] of boxes) {
+    const gap = Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom));
+    if (gap < nearest) nearest = gap;
+  }
+  return nearest / distance;
+}
+
+/** Lado dos quadros do mapa de folga e distância, em px, em que o desenho já aparece por inteiro. */
+const MAP_STEP = 10;
+const CLEARANCE = 40;
+
+/** `clearance` calculada uma vez para a seção toda: estes desenhos a consultam milhares de vezes por quadro. */
+export function clearanceMap(
+  width: number,
+  height: number,
+  boxes: readonly Box[],
+): (x: number, y: number) => number {
+  const columns = Math.ceil(width / MAP_STEP) + 1;
+  const rows = Math.ceil(height / MAP_STEP) + 1;
+  const map = new Float32Array(columns * rows);
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      map[row * columns + column] = clearance(boxes, column * MAP_STEP, row * MAP_STEP, CLEARANCE);
+    }
+  }
+  const cell = (value: number, last: number) =>
+    Math.min(last, Math.max(0, Math.round(value / MAP_STEP)));
+  return (x, y) => map[cell(y, rows - 1) * columns + cell(x, columns - 1)];
+}
+
 /** Um em cada quatro triângulos é vazado; os demais alternam os três tons do tema. */
-export function toneClass(index: number): string {
+function toneClass(index: number): string {
   return `sb-${index % 4 === 3 ? 'outline' : TONES[index % 3]}`;
 }
 
-export function trianglePath(x: number, y: number, radius: number, tilt: number): string {
+function trianglePath(x: number, y: number, radius: number, tilt: number): string {
   const points = [0, 1, 2].map((corner) => {
     const angle = tilt + (corner * TURN) / 3;
     return `${(x + radius * Math.cos(angle)).toFixed(1)} ${(y + radius * Math.sin(angle)).toFixed(1)}`;

@@ -1,14 +1,17 @@
 import { DOCUMENT, DestroyRef, Directive, ElementRef, afterRenderEffect, inject } from '@angular/core';
 import { MeshHoverService } from '../../../core/services/mesh-hover.service';
 import { MeshHoverVariant } from '../../../models/mesh-hover.model';
+import { CityEffect } from './city-effect';
 import { DetailEffect } from './detail-effect';
 import { FabricEffect } from './fabric-effect';
 import { FlipEffect } from './flip-effect';
 import { GlowEffect } from './glow-effect';
+import { LifeEffect } from './life-effect';
 import { MeshEffect, Point } from './mesh-effect';
 import { PulseEffect } from './pulse-effect';
 import { ReliefEffect } from './relief-effect';
 import { ShatterEffect } from './shatter-effect';
+import { SnakeEffect } from './snake-effect';
 import { followTouch } from './touch-pointer';
 import { WaveEffect } from './wave-effect';
 
@@ -22,6 +25,9 @@ const EFFECTS: Record<Exclude<MeshHoverVariant, 'none'>, (layer: HTMLElement) =>
   flip: (layer) => new FlipEffect(layer),
   shatter: (layer) => new ShatterEffect(layer),
   detail: (layer) => new DetailEffect(layer),
+  snake: (layer) => new SnakeEffect(layer),
+  life: (layer) => new LifeEffect(layer),
+  city: (layer) => new CityEffect(layer),
 };
 /** Maior intervalo entre quadros considerado, para o movimento não saltar depois de uma pausa. */
 const MAX_ELAPSED = 0.05;

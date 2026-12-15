@@ -1,8 +1,29 @@
 import { SECTION_BACKDROPS } from '../../../models/section-backdrop.model';
 import { Box } from './geometry';
-import { SCENES } from './scenes';
+import { Painter } from './painter';
+import { SCENES, Scene } from './scenes';
 
 const CONTENT: Box[] = [[100, 120, 700, 420]];
+
+/** Canvas de mentira que guarda os pontos traçados e as opacidades usadas. */
+function fakeCanvas() {
+  const points: [number, number][] = [];
+  const opacities: number[] = [];
+  const noop = () => undefined;
+  const context = {
+    canvas: document.createElement('canvas'),
+    fillStyle: '#000000',
+    lineTo: (x: number, y: number) => points.push([x, y]),
+    set globalAlpha(value: number) {
+      opacities.push(value);
+    },
+    ...{ beginPath: noop, closePath: noop, fill: noop, stroke: noop },
+    createRadialGradient: () => ({ addColorStop: noop }),
+    arc: noop,
+    ...{ save: noop, restore: noop, translate: noop, rotate: noop, scale: noop },
+  };
+  return { painter: new Painter(context as unknown as CanvasRenderingContext2D), points, opacities };
+}
 
 describe('section backdrop scenes', () => {
   for (const { id } of SECTION_BACKDROPS) {
@@ -11,13 +32,76 @@ describe('section backdrop scenes', () => {
     it(`should draw "${id}" in every section, on desktop and mobile`, () => {
       for (const slot of [0, 1, 2] as const) {
         for (const width of [1425, 375]) {
-          const { markup } = SCENES[id]({ width, height: 600, slot, content: () => CONTENT });
-          expect(markup).toContain('<path');
-          expect(markup).not.toMatch(/NaN|undefined|Infinity/);
+          const scene: Scene = SCENES[id]({ width, height: 600, slot, content: () => CONTENT });
+          if ('paint' in scene) {
+            const { painter, points, opacities } = fakeCanvas();
+            for (const time of [0, 20_000, 3_600_000]) scene.paint(painter, time);
+            expect(points.length).toBeGreaterThan(0);
+            expect(points.flat().every(Number.isFinite)).toBe(true);
+            expect(opacities.every((opacity) => opacity > 0 && opacity <= 1)).toBe(true);
+          } else {
+            expect(scene.markup).toContain('<path');
+            expect(scene.markup).not.toMatch(/NaN|undefined|Infinity/);
+          }
         }
       }
     });
   }
+
+  it('should send sparks from both the top and the bottom of the section', () => {
+    const { markup } = SCENES.sparks({ width: 1425, height: 600, slot: 0, content: () => CONTENT });
+    const travel = [...markup.matchAll(/--y:(-?\d+)px/g)].map(([, y]) => Number(y));
+    expect(travel.filter((y) => y > 0).length).toBe(9);
+    expect(travel.filter((y) => y < 0).length).toBe(9);
+    // Param antes do conteúdo, que vai de 120 a 420.
+    expect(Math.max(...travel)).toBeLessThan(120);
+    expect(600 + Math.min(...travel)).toBeGreaterThan(420);
+  });
+
+  it('should keep the tide below the content', () => {
+    const { painter, points } = fakeCanvas();
+    const { paint } = SCENES.tide({ width: 1425, height: 600, slot: 0, content: () => CONTENT });
+    for (let time = 0; time < 12_000; time += 500) paint(painter, time);
+    expect(points.some(([x, y]) => x > 100 && x < 700 && y < 420)).toBe(false);
+    expect(points.some(([x, y]) => x > 900 && y < 420)).toBe(true);
+  });
+
+  it('should keep the tumbling triangles on the section lines', () => {
+    const { painter, points } = fakeCanvas();
+    const { paint } = SCENES.tumble({ width: 1425, height: 600, slot: 0, content: () => CONTENT });
+    for (let time = 0; time < 12_000; time += 100) paint(painter, time);
+    expect(points.every(([, y]) => (y > -1 && y < 80) || (y > 520 && y < 601))).toBe(true);
+  });
+
+  it('should bring the whale in when the page opens and show it whole in the still frame', () => {
+    const { paint } = SCENES.whale({ width: 1425, height: 600, slot: 0, content: () => [] });
+    const visible = (time: number) => {
+      const { painter, points } = fakeCanvas();
+      paint(painter, time);
+      return points.filter(([x, y]) => x > 0 && x < 1425 && y > 0 && y < 600).length / points.length;
+    };
+    expect(visible(0)).toBeLessThan(0.7);
+    expect(visible(20_000)).toBeGreaterThan(0.95);
+  });
+
+  it('should bend the image of the triangles behind the black hole around it', () => {
+    const { painter, points } = fakeCanvas();
+    SCENES['black-hole']({ width: 1425, height: 600, slot: 0, content: () => [] }).paint(painter, 20_000);
+    const [x, y] = [1425 * 0.83, 600 * 0.48];
+    // Acima do centro só há a imagem curvada: nada dentro do anel.
+    expect(points.some(([px, py]) => Math.hypot(px - x, py - y) < 60 && py < y - 30)).toBe(false);
+    expect(points.some(([px, py]) => Math.abs(px - x) < 40 && py < y - 90)).toBe(true);
+  });
+
+  it('should nearly hide the jellyfish behind the content', () => {
+    const opacity = (content: Box[]) => {
+      const { painter, opacities } = fakeCanvas();
+      SCENES.jellyfish({ width: 1425, height: 600, slot: 0, content: () => content }).paint(painter, 20_000);
+      return Math.max(...opacities);
+    };
+    expect(opacity([])).toBeGreaterThan(0.8);
+    expect(opacity([[-100, -100, 1600, 800]])).toBeLessThan(0.1);
+  });
 
   it('should keep the scattered triangles away from the content', () => {
     const { markup } = SCENES.scatter({ width: 1425, height: 600, slot: 0, content: () => CONTENT });

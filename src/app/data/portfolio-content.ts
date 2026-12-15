@@ -32,15 +32,18 @@ export const profile: Profile = {
   heroVariant: 'photo',
 
   // Fundo de triângulos das seções Sobre, Projetos e Formação. Para trocar, use um destes nomes:
-  //   A 'arc' · B 'scatter' · C 'stream' · D 'sparks' · E 'mosaic'
-  //   F 'compass' · G 'constellation' · H 'echo' · I 'assembly' · 'none' (sem fundo)
+  //   A 'arc' · B 'scatter' · C 'stream' · D 'sparks' · E 'tide' · F 'flock'
+  //   G 'constellation' · H 'bunting' · I 'comets' · J 'helix' · K 'kaleidoscope' · L 'tumble'
+  //   M 'whale' · N 'black-hole' · O 'jellyfish' (ocupam a seção inteira)
+  //   'none' (sem fundo)
   // Também é possível comparar via URL: ?backdrop=E
   sectionBackdrop: 'stream',
 
   // Reação da malha ao mouse e, no celular, ao toque (topo, Experiência, Tecnologias e Contato):
   //   'glow' (luz) · 'lift' (os triângulos se elevam) · 'sink' (afundam) · 'wave' (onda) ·
   //   'fabric' (tecido elástico) · 'pulse' (sinais pelas linhas) · 'flip' (os triângulos viram) ·
-  //   'shatter' (a malha se solta em fragmentos) · 'detail' (triângulos menores) · 'none' (sem efeito)
+  //   'shatter' (a malha se solta em fragmentos) · 'detail' (triângulos menores) ·
+  //   'snake' (jogo da cobrinha) · 'life' (Jogo da Vida) · 'city' (prédios) · 'none' (sem efeito)
   // Também é possível comparar via URL: ?mesh=lift
   meshHover: 'sink',
 

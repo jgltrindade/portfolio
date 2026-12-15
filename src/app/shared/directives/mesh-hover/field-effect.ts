@@ -5,13 +5,12 @@ import { MeshGrid, MeshNode } from './mesh-grid';
 const LINE_OPACITY = 0.11;
 
 /**
- * Base dos efeitos que se espalham pela seção (onda, tecido, pulso e os de
- * tile-effect.ts): um canvas sobre a parte
- * visível da malha, em que só os triângulos afetados são redesenhados.
+ * Base dos efeitos que se espalham pela seção (onda, tecido, pulso, cidade e os de
+ * tile-effect.ts): um canvas sobre a parte visível da malha, em que só os triângulos afetados são redesenhados.
  */
 export abstract class FieldEffect implements MeshEffect {
   protected grid = new MeshGrid(0, 0);
-  protected colors = { ground: '', line: '', accent: '', fill: '' };
+  protected colors = { ground: '', line: '', accent: '', mid: '', fill: '' };
   protected dark = true;
   protected lineOpacity = LINE_OPACITY;
   private readonly canvas: HTMLCanvasElement;
@@ -36,6 +35,7 @@ export abstract class FieldEffect implements MeshEffect {
       ground: value('--color-bg'),
       line: value('--color-text'),
       accent: value('--color-accent'),
+      mid: value('--color-accent-mid'),
       fill: value('--color-accent-fill'),
     };
     this.dark = styles.colorScheme.includes('dark');

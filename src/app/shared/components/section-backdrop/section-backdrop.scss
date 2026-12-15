@@ -10,7 +10,10 @@ app-section-backdrop {
   overflow: hidden;
   pointer-events: none;
 
-  svg {
+  svg,
+  canvas {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
   }
@@ -45,32 +48,14 @@ app-section-backdrop {
   stroke-width: 1;
 }
 
-.sb-tinted {
-  fill: var(--color-accent-fill);
-  fill-opacity: 0.3;
-}
-
-.sb-needle {
-  opacity: 0.28;
-  transition:
-    transform 0.35s ease-out,
-    opacity 0.35s ease-out;
-}
-
 .sb-spin,
-.sb-breathe,
-.sb-twist {
+.sb-breathe {
   transform-origin: 0 0;
 }
 
 .sb-tumble {
   transform-box: fill-box;
   transform-origin: center;
-}
-
-// Parado, o Eco mantém a torção.
-.sb-twist {
-  transform: rotate(var(--b));
 }
 
 // --d: duração; --l: atraso (negativo, para os grupos começarem fora de compasso).
@@ -92,20 +77,12 @@ app-section-backdrop {
     animation: sb-float var(--d) ease-in-out var(--l) infinite alternate;
   }
 
-  .sb-glow {
-    animation: sb-glow var(--d) ease-in-out var(--l) infinite alternate;
-  }
-
-  .sb-rise {
-    animation: sb-rise var(--d) linear var(--l) infinite;
+  .sb-spark {
+    animation: sb-spark var(--d) linear var(--l) infinite;
   }
 
   .sb-flow {
     animation: sb-flow 120s linear infinite;
-  }
-
-  .sb-twist {
-    animation: sb-twist 14s ease-in-out infinite alternate;
   }
 
   app-section-backdrop.is-paused * {
@@ -135,13 +112,7 @@ app-section-backdrop {
   }
 }
 
-@keyframes sb-glow {
-  from {
-    opacity: 0.45;
-  }
-}
-
-@keyframes sb-rise {
+@keyframes sb-spark {
   0% {
     opacity: 0;
   }
@@ -163,15 +134,5 @@ app-section-backdrop {
 @keyframes sb-flow {
   to {
     transform: translateX(var(--x));
-  }
-}
-
-@keyframes sb-twist {
-  from {
-    transform: rotate(var(--a));
-  }
-
-  to {
-    transform: rotate(var(--b));
   }
 }

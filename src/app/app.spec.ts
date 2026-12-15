@@ -100,14 +100,14 @@ describe('App', () => {
     };
 
     await choose('style-mesh', 'fabric');
-    await choose('style-backdrop', 'mosaic');
+    await choose('style-backdrop', 'sparks');
     await choose('style-hero', 'typographic');
 
     expect(TestBed.inject(MeshHoverService).variant()).toBe('fabric');
-    expect(TestBed.inject(SectionBackdropService).variant()).toBe('mosaic');
+    expect(TestBed.inject(SectionBackdropService).variant()).toBe('sparks');
     expect(root.querySelector('.hero__photo')).toBeNull();
     const params = new URLSearchParams(location.search);
-    expect([params.get('mesh'), params.get('backdrop'), params.get('hero')]).toEqual(['fabric', 'mosaic', 'typographic']);
+    expect([params.get('mesh'), params.get('backdrop'), params.get('hero')]).toEqual(['fabric', 'sparks', 'typographic']);
     history.replaceState(null, '', location.pathname);
   });
 

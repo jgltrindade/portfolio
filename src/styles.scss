@@ -448,6 +448,19 @@ button {
     var(--mesh-w) var(--mesh-h);
 }
 
+/* Cobrinha, Vida e Cidade preenchem os triângulos: mais suaves atrás do texto das seções e no celular. */
+.mesh-hover--bold canvas {
+  opacity: 0.9;
+
+  .mesh-bg--section & {
+    opacity: 0.4;
+  }
+
+  @include below-md {
+    opacity: 0.4;
+  }
+}
+
 /* Topo: cobre também a faixa atrás do header; mais forte perto da foto, some nas bordas. */
 .mesh-bg--hero {
   --mesh-inset: calc(-1 * (var(--header-offset) + var(--header-h))) 0 0 0;

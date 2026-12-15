@@ -79,19 +79,25 @@ As seções Sobre, Projetos e Formação têm um fundo animado de triângulos. E
 | A | `'arc'` | Arco: a moldura da foto ampliada, saindo da borda |
 | B | `'scatter'` | Soltos: espalhados pelos espaços vazios |
 | C | `'stream'` | Corrente: faixa diagonal atrás do conteúdo (**em uso**) |
-| D | `'sparks'` | Faíscas: sobem da linha que fecha a seção |
-| E | `'mosaic'` | Mosaico: malha preenchida que se desfaz |
-| F | `'compass'` | Bússola: apontam para o mouse |
+| D | `'sparks'` | Faíscas: soltam-se das linhas que abrem e fecham a seção |
+| E | `'tide'` | Maré: fileiras na base que sobem e descem como ondas |
+| F | `'flock'` | Revoada: bandos em V que atravessam a seção |
 | G | `'constellation'` | Constelação: ligados por linhas |
-| H | `'echo'` | Eco: triângulos um dentro do outro |
-| I | `'assembly'` | Montagem: juntam-se conforme a rolagem |
+| H | `'bunting'` | Bandeirinhas: varais no alto da seção |
+| I | `'comets'` | Cometas: riscam a seção e deixam um rastro |
+| J | `'helix'` | Hélice: duas fileiras enroladas na margem |
+| K | `'kaleidoscope'` | Caleidoscópio: espelhados em 12 fatias |
+| L | `'tumble'` | Cambalhota: rolam pelas linhas que abrem e fecham a seção |
+| M | `'whale'` | Baleia: atravessa a seção com o filhote, no meio do plâncton |
+| N | `'black-hole'` | Buraco negro: um disco gira em volta dele e curva a imagem de quem passa por trás |
+| O | `'jellyfish'` | Águas-vivas: atravessam a seção pulsando e acendem os tentáculos |
 | – | `'none'` | Sem fundo |
 
-Para comparar sem alterar o código, use o painel de estilos (`/?dev=true`) ou a URL (`/?backdrop=E` ou `/?backdrop=mosaic`). Os desenhos ficam em `src/app/shared/components/section-backdrop/scenes.ts`.
+Para comparar sem alterar o código, use o painel de estilos (`/?dev=true`) ou a URL (`/?backdrop=D` ou `/?backdrop=sparks`). Os desenhos ficam em `src/app/shared/components/section-backdrop/`: de A a D e G em `scenes.ts` (SVG); M e N em `large-scenes.ts`, O em `jellyfish-scene.ts` e os demais em `canvas-scenes.ts` (canvas).
 
 ### Malha e mouse
 
-No topo, em Experiência, Tecnologias e Contato, a malha reage à passagem do mouse. Escolha o efeito com `profile.meshHover`: `'glow'` (luz nas linhas), `'lift'` (os triângulos se elevam), `'sink'` (os triângulos afundam), `'wave'` (ondas), `'fabric'` (tecido elástico), `'pulse'` (sinais que correm pelas linhas), `'flip'` (os triângulos viram), `'shatter'` (a malha se solta em fragmentos), `'detail'` (os triângulos se dividem em menores) ou `'none'`. Para comparar, use o painel de estilos (`/?dev=true`) ou a URL (ex.: `/?mesh=sink`). Os efeitos ficam em `src/app/shared/directives/mesh-hover/`.
+No topo, em Experiência, Tecnologias e Contato, a malha reage à passagem do mouse. Escolha o efeito com `profile.meshHover`: `'glow'` (luz nas linhas), `'lift'` (os triângulos se elevam), `'sink'` (os triângulos afundam), `'wave'` (ondas), `'fabric'` (tecido elástico), `'pulse'` (sinais que correm pelas linhas), `'flip'` (os triângulos viram), `'shatter'` (a malha se solta em fragmentos), `'detail'` (os triângulos se dividem em menores), `'snake'` (o jogo da cobrinha: persegue o mouse e come triângulos), `'life'` (o Jogo da Vida, semeado pelo mouse), `'city'` (prédios sobem em volta do mouse) ou `'none'`. Para comparar, use o painel de estilos (`/?dev=true`) ou a URL (ex.: `/?mesh=sink`). Os efeitos ficam em `src/app/shared/directives/mesh-hover/`.
 
 No celular, os mesmos efeitos respondem ao dedo e fazem uma passada única no topo ao abrir o site. Com "reduzir movimento" ativado no aparelho, só o toque vale. Os ajustes estão em `touch-pointer.ts`.
 

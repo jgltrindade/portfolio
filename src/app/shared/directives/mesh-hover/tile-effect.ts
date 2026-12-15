@@ -10,7 +10,7 @@ export interface Tile {
   seed: number;
 }
 
-/** Base dos efeitos que tratam cada triângulo da malha como uma peça (virada, fragmentos e detalhe). */
+/** Base dos efeitos que tratam cada triângulo da malha como uma peça (virada, fragmentos, detalhe e os de bold-tile-effect.ts). */
 export abstract class TileEffect extends FieldEffect {
   protected tiles: Tile[] = [];
 

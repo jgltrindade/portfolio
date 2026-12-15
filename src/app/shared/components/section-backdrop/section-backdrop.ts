@@ -13,9 +13,16 @@ import {
 } from '@angular/core';
 import { LanguageService } from '../../../core/services/language.service';
 import { SectionBackdropService } from '../../../core/services/section-backdrop.service';
+import { ThemeService } from '../../../core/services/theme.service';
 import { BackdropSlot } from '../../../models/section-backdrop.model';
+import type { Paint } from './canvas-scenes';
 import { measureContent } from './geometry';
-import type { Frame } from './scenes';
+import { Painter } from './painter';
+import type { Frame, Scene } from './scenes';
+
+/** Instante mostrado com "reduzir movimento", em milissegundos. */
+const STILL_TIME = 20_000;
+const MAX_PIXEL_RATIO = 2;
 
 /**
  * Fundo decorativo de triângulos das seções sem malha. Uso: primeiro filho de uma
@@ -31,7 +38,10 @@ import type { Frame } from './scenes';
   encapsulation: ViewEncapsulation.None,
   host: { 'aria-hidden': 'true', class: 'is-paused' },
   styleUrl: './section-backdrop.scss',
-  template: `<svg #svg focusable="false"></svg>`,
+  template: `
+    <svg #svg focusable="false"></svg>
+    <canvas #canvas width="0" height="0"></canvas>
+  `,
 })
 export class SectionBackdrop {
   readonly slot = input.required<BackdropSlot>();
@@ -40,15 +50,17 @@ export class SectionBackdrop {
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly backdrop = inject(SectionBackdropService);
   private readonly i18n = inject(LanguageService);
+  private readonly theme = inject(ThemeService).theme;
   private readonly svg = viewChild.required<ElementRef<SVGSVGElement>>('svg');
+  private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
 
   private drawTimer?: ReturnType<typeof setTimeout>;
   private drawId = 0;
   private frame?: Frame;
+  /** Presente só nos desenhos em canvas. */
+  private painter?: Painter;
   private frameId = 0;
   private visible = false;
-  private pointer: { x: number; y: number } | null = null;
-  private pointerListeners?: AbortController;
 
   constructor() {
     // Sem as APIs de medição (ex.: testes em jsdom) a seção fica apenas sem o fundo.
@@ -58,6 +70,11 @@ export class SectionBackdrop {
       this.backdrop.variant();
       this.i18n.lang();
       this.scheduleDraw();
+    });
+    afterRenderEffect(() => {
+      this.theme();
+      this.painter?.readTheme();
+      this.paintNow();
     });
 
     const resize = new ResizeObserver(() => this.scheduleDraw());
@@ -101,29 +118,53 @@ export class SectionBackdrop {
     if (!rect.width || !rect.height) return;
 
     this.clear();
-    const svg = this.svg().nativeElement;
-    const scene = scenes.SCENES[variant]({
+    const scene: Scene = scenes.SCENES[variant]({
       width: rect.width,
       height: rect.height,
       slot: this.slot(),
       content: () => measureContent(this.host.parentElement!, rect),
     });
-    svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
-    svg.innerHTML = scene.markup;
-    this.frame = scene.createFrame?.(svg);
-    if (!this.frame) return;
+    if ('paint' in scene) {
+      this.prepareCanvas(scene.paint, rect);
+    } else {
+      const svg = this.svg().nativeElement;
+      svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
+      svg.innerHTML = scene.markup;
+      this.frame = scene.createFrame?.(svg);
+    }
+    this.updateLoop();
+  }
 
-    if (variant === 'compass') this.trackPointer();
-    if (this.prefersReducedMotion()) this.runFrame(0);
-    else this.updateLoop();
+  private prepareCanvas(paint: Paint, { width, height }: DOMRect): void {
+    const canvas = this.canvas().nativeElement;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    const ratio = Math.min(MAX_PIXEL_RATIO, this.window!.devicePixelRatio);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.scale(ratio, ratio);
+    const painter = new Painter(context);
+    this.painter = painter;
+    this.frame = (time) => {
+      context.clearRect(0, 0, width, height);
+      paint(painter, time);
+    };
+    this.paintNow();
+  }
+
+  /** O canvas precisa de um quadro mesmo sem animação: ao ser criado e quando o tema muda. */
+  private paintNow(): void {
+    if (this.painter) this.frame?.(this.prefersReducedMotion() ? STILL_TIME : performance.now());
   }
 
   private clear(): void {
     cancelAnimationFrame(this.frameId);
     this.frameId = 0;
     this.frame = undefined;
-    this.pointerListeners?.abort();
+    this.painter = undefined;
     this.svg().nativeElement.replaceChildren();
+    const canvas = this.canvas().nativeElement;
+    canvas.width = canvas.height = 0; // apaga o desenho e libera a memória
   }
 
   private updateLoop(): void {
@@ -131,33 +172,10 @@ export class SectionBackdrop {
     this.frameId = 0;
     if (!this.visible || !this.frame || this.prefersReducedMotion()) return;
     const tick = (time: number) => {
-      this.runFrame(time);
+      this.frame?.(time);
       this.frameId = requestAnimationFrame(tick);
     };
     this.frameId = requestAnimationFrame(tick);
-  }
-
-  private runFrame(time: number): void {
-    this.frame?.({
-      time,
-      rect: this.host.getBoundingClientRect(),
-      viewportHeight: this.window!.innerHeight,
-      pointer: this.pointer,
-      reducedMotion: this.prefersReducedMotion(),
-    });
-  }
-
-  private trackPointer(): void {
-    this.pointerListeners = new AbortController();
-    const options = { signal: this.pointerListeners.signal, passive: true };
-    this.window!.addEventListener(
-      'pointermove',
-      (event) => {
-        if (event.pointerType === 'mouse') this.pointer = { x: event.clientX, y: event.clientY };
-      },
-      options,
-    );
-    this.host.ownerDocument.documentElement.addEventListener('pointerleave', () => (this.pointer = null), options);
   }
 
   private prefersReducedMotion(): boolean {

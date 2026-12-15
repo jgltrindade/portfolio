@@ -9,6 +9,9 @@ export const MESH_HOVERS = [
   { id: 'flip', name: { pt: 'Virada', en: 'Flip' } },
   { id: 'shatter', name: { pt: 'Fragmentos', en: 'Shards' } },
   { id: 'detail', name: { pt: 'Detalhe', en: 'Detail' } },
+  { id: 'snake', name: { pt: 'Cobrinha', en: 'Snake' } },
+  { id: 'life', name: { pt: 'Vida', en: 'Life' } },
+  { id: 'city', name: { pt: 'Cidade', en: 'City' } },
   { id: 'none', name: { pt: 'Sem efeito', en: 'No effect' } },
 ] as const;
 
