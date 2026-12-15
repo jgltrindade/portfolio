@@ -1,3 +1,5 @@
+import { RandomChoice } from './random-choice.model';
+
 /** Reação da malha de fundo à passagem do mouse ou, no celular, ao toque. */
 export const MESH_HOVERS = [
   { id: 'glow', name: { pt: 'Luz', en: 'Light' } },
@@ -16,3 +18,4 @@ export const MESH_HOVERS = [
 ] as const;
 
 export type MeshHoverVariant = (typeof MESH_HOVERS)[number]['id'];
+export type MeshHoverChoice = MeshHoverVariant | RandomChoice;

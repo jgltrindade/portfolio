@@ -104,11 +104,24 @@ describe('App', () => {
     await choose('style-hero', 'typographic');
 
     expect(TestBed.inject(MeshHoverService).variant()).toBe('fabric');
-    expect(TestBed.inject(SectionBackdropService).variant()).toBe('sparks');
+    expect(TestBed.inject(SectionBackdropService).variants()).toEqual(['sparks', 'sparks', 'sparks']);
     expect(root.querySelector('.hero__photo')).toBeNull();
     const params = new URLSearchParams(location.search);
     expect([params.get('mesh'), params.get('backdrop'), params.get('hero')]).toEqual(['fabric', 'sparks', 'typographic']);
     history.replaceState(null, '', location.pathname);
+  });
+
+  it('should draw the styles once per page load', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const mesh = TestBed.inject(MeshHoverService);
+    const backdrop = TestBed.inject(SectionBackdropService);
+    expect([mesh.choice(), backdrop.choice()]).toEqual(['random', 'random']);
+
+    const drawn = [mesh.variant(), backdrop.variants()];
+    TestBed.inject(LanguageService).set('en');
+    await fixture.whenStable();
+    expect([mesh.variant(), backdrop.variants()]).toEqual(drawn);
   });
 
   it('should decorate only the sections without the mesh background', async () => {

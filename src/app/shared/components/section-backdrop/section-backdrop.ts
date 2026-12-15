@@ -7,6 +7,7 @@ import {
   ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
+  computed,
   inject,
   input,
   viewChild,
@@ -26,7 +27,7 @@ const MAX_PIXEL_RATIO = 2;
 
 /**
  * Fundo decorativo de triângulos das seções sem malha. Uso: primeiro filho de uma
- * `<section class="section backdrop-host">`. O desenho vem de `profile.sectionBackdrop`.
+ * `<section class="section backdrop-host">`. O desenho vem do `SectionBackdropService`.
  *
  * Os desenhos (scenes.ts) são carregados sob demanda, refeitos quando a seção muda de tamanho
  * ou de idioma e pausados fora da tela.
@@ -49,6 +50,7 @@ export class SectionBackdrop {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly backdrop = inject(SectionBackdropService);
+  private readonly variant = computed(() => this.backdrop.variants()[this.slot()]);
   private readonly i18n = inject(LanguageService);
   private readonly theme = inject(ThemeService).theme;
   private readonly svg = viewChild.required<ElementRef<SVGSVGElement>>('svg');
@@ -67,7 +69,7 @@ export class SectionBackdrop {
     if (!this.window?.ResizeObserver || !this.window.IntersectionObserver) return;
 
     afterRenderEffect(() => {
-      this.backdrop.variant();
+      this.variant();
       this.i18n.lang();
       this.scheduleDraw();
     });
@@ -104,7 +106,7 @@ export class SectionBackdrop {
 
   private async draw(): Promise<void> {
     const id = ++this.drawId;
-    const variant = this.backdrop.variant();
+    const variant = this.variant();
     if (variant === 'none') {
       this.clear();
       return;

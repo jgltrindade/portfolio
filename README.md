@@ -72,13 +72,13 @@ O enquadramento do rosto nos recortes circulares é controlado por `object-posit
 
 ### Fundo das seções
 
-As seções Sobre, Projetos e Formação têm um fundo animado de triângulos. Escolha o desenho em `portfolio-content.ts`, com `profile.sectionBackdrop`:
+As seções Sobre, Projetos e Formação têm um fundo animado de triângulos. Por padrão (`profile.sectionBackdrop = 'random'`, em `portfolio-content.ts`), cada carregamento da página sorteia um fundo diferente para cada seção, com no máximo um dos gigantes (Baleia, Buraco negro ou Águas-vivas) por vez. Para usar sempre o mesmo em todas, troque `'random'` por um destes valores:
 
 | Letra | Valor | Desenho |
 |---|---|---|
 | A | `'arc'` | Arco: a moldura da foto ampliada, saindo da borda |
 | B | `'scatter'` | Soltos: espalhados pelos espaços vazios |
-| C | `'stream'` | Corrente: faixa diagonal atrás do conteúdo (**em uso**) |
+| C | `'stream'` | Corrente: faixa diagonal atrás do conteúdo |
 | D | `'sparks'` | Faíscas: soltam-se das linhas que abrem e fecham a seção |
 | E | `'tide'` | Maré: fileiras na base que sobem e descem como ondas |
 | F | `'flock'` | Revoada: bandos em V que atravessam a seção |
@@ -97,7 +97,7 @@ Para comparar sem alterar o código, use o painel de estilos (`/?dev=true`) ou a
 
 ### Malha e mouse
 
-No topo, em Experiência, Tecnologias e Contato, a malha reage à passagem do mouse. Escolha o efeito com `profile.meshHover`: `'glow'` (luz nas linhas), `'lift'` (os triângulos se elevam), `'sink'` (os triângulos afundam), `'wave'` (ondas), `'fabric'` (tecido elástico), `'pulse'` (sinais que correm pelas linhas), `'flip'` (os triângulos viram), `'shatter'` (a malha se solta em fragmentos), `'detail'` (os triângulos se dividem em menores), `'snake'` (o jogo da cobrinha: persegue o mouse e come triângulos), `'life'` (o Jogo da Vida, semeado pelo mouse), `'city'` (prédios sobem em volta do mouse) ou `'none'`. Para comparar, use o painel de estilos (`/?dev=true`) ou a URL (ex.: `/?mesh=sink`). Os efeitos ficam em `src/app/shared/directives/mesh-hover/`.
+No topo, em Experiência, Tecnologias e Contato, a malha reage à passagem do mouse. Por padrão (`profile.meshHover = 'random'`), cada carregamento da página sorteia um efeito, igual em todas essas seções. Para fixar um, use: `'glow'` (luz nas linhas), `'lift'` (os triângulos se elevam), `'sink'` (os triângulos afundam), `'wave'` (ondas), `'fabric'` (tecido elástico), `'pulse'` (sinais que correm pelas linhas), `'flip'` (os triângulos viram), `'shatter'` (a malha se solta em fragmentos), `'detail'` (os triângulos se dividem em menores), `'snake'` (o jogo da cobrinha: persegue o mouse e come triângulos), `'life'` (o Jogo da Vida, semeado pelo mouse), `'city'` (prédios sobem em volta do mouse) ou `'none'`. Para comparar, use o painel de estilos (`/?dev=true`) ou a URL (ex.: `/?mesh=sink`). Os efeitos ficam em `src/app/shared/directives/mesh-hover/`.
 
 No celular, os mesmos efeitos respondem ao dedo e fazem uma passada única no topo ao abrir o site. Com "reduzir movimento" ativado no aparelho, só o toque vale. Os ajustes estão em `touch-pointer.ts`.
 

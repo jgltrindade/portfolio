@@ -31,21 +31,23 @@ export const profile: Profile = {
   // 'photo' ou 'typographic'. Também é possível comparar via URL: ?hero=typographic
   heroVariant: 'photo',
 
-  // Fundo de triângulos das seções Sobre, Projetos e Formação. Para trocar, use um destes nomes:
+  // Fundo de triângulos das seções Sobre, Projetos e Formação. 'random' sorteia um diferente para
+  // cada seção a cada visita, com no máximo um entre M, N e O. Para fixar o mesmo em todas:
   //   A 'arc' · B 'scatter' · C 'stream' · D 'sparks' · E 'tide' · F 'flock'
   //   G 'constellation' · H 'bunting' · I 'comets' · J 'helix' · K 'kaleidoscope' · L 'tumble'
   //   M 'whale' · N 'black-hole' · O 'jellyfish' (ocupam a seção inteira)
   //   'none' (sem fundo)
   // Também é possível comparar via URL: ?backdrop=E
-  sectionBackdrop: 'stream',
+  sectionBackdrop: 'random',
 
-  // Reação da malha ao mouse e, no celular, ao toque (topo, Experiência, Tecnologias e Contato):
+  // Reação da malha ao mouse e, no celular, ao toque (topo, Experiência, Tecnologias e Contato).
+  // 'random' sorteia um efeito a cada visita, igual em todas as seções. Para fixar:
   //   'glow' (luz) · 'lift' (os triângulos se elevam) · 'sink' (afundam) · 'wave' (onda) ·
   //   'fabric' (tecido elástico) · 'pulse' (sinais pelas linhas) · 'flip' (os triângulos viram) ·
   //   'shatter' (a malha se solta em fragmentos) · 'detail' (triângulos menores) ·
   //   'snake' (jogo da cobrinha) · 'life' (Jogo da Vida) · 'city' (prédios) · 'none' (sem efeito)
   // Também é possível comparar via URL: ?mesh=lift
-  meshHover: 'sink',
+  meshHover: 'random',
 
   photo: {
     // Caminho relativo a public/. WebP 960×1200 (4:5).

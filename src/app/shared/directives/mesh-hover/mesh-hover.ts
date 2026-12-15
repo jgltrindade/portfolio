@@ -33,7 +33,7 @@ const EFFECTS: Record<Exclude<MeshHoverVariant, 'none'>, (layer: HTMLElement) =>
 const MAX_ELAPSED = 0.05;
 
 /**
- * Faz a malha de fundo (`.mesh-bg`) reagir ao mouse ou, no celular, ao toque, com o efeito de `profile.meshHover`.
+ * Faz a malha de fundo (`.mesh-bg`) reagir ao mouse ou, no celular, ao toque, com o efeito do `MeshHoverService`.
  *
  * Cria uma camada do tamanho da malha (`.mesh-hover`, em styles.scss) e redesenha só um trecho
  * em torno do ponto, apenas enquanto há movimento.

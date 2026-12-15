@@ -1,7 +1,7 @@
 import { HeroVariant } from './hero-variant.model';
 import { Localized } from './localized.model';
-import { MeshHoverVariant } from './mesh-hover.model';
-import { SectionBackdropVariant } from './section-backdrop.model';
+import { MeshHoverChoice } from './mesh-hover.model';
+import { SectionBackdropChoice } from './section-backdrop.model';
 
 /**
  * `open`: exibe "Aberto a novas oportunidades".
@@ -23,9 +23,9 @@ export interface Profile {
   /** Topo com a foto de perfil (`photo`) ou só com texto (`typographic`). */
   heroVariant: HeroVariant;
   /** Fundo de triângulos das seções Sobre, Projetos e Formação. */
-  sectionBackdrop: SectionBackdropVariant;
+  sectionBackdrop: SectionBackdropChoice;
   /** Reação da malha de fundo (topo, Experiência, Tecnologias e Contato) ao mouse. */
-  meshHover: MeshHoverVariant;
+  meshHover: MeshHoverChoice;
   photo: {
     /** Caminho relativo a `public/`, ex.: `images/joao-gabriel.webp`. Vazio = sem foto. */
     src: string;

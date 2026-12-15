@@ -1,3 +1,5 @@
+import { RandomChoice } from './random-choice.model';
+
 /** Fundo de triângulos das seções sem malha (Sobre, Projetos e Formação). */
 export const SECTION_BACKDROPS = [
   { id: 'arc', letter: 'A', name: { pt: 'Arco', en: 'Arc' } },
@@ -19,6 +21,17 @@ export const SECTION_BACKDROPS = [
 ] as const;
 
 export type SectionBackdropVariant = (typeof SECTION_BACKDROPS)[number]['id'];
+export type SectionBackdropChoice = SectionBackdropVariant | RandomChoice;
+
+/** Fundos que ocupam a seção inteira: o sorteio põe no máximo um deles na página. */
+export const GIANT_BACKDROPS: readonly SectionBackdropVariant[] = ['whale', 'black-hole', 'jellyfish'];
 
 /** Posição da seção na página: 0 = Sobre, 1 = Projetos, 2 = Formação. Varia o lado e o desenho. */
 export type BackdropSlot = 0 | 1 | 2;
+
+/** O fundo de cada seção, na ordem de `BackdropSlot`. */
+export type SectionBackdrops = readonly [
+  about: SectionBackdropVariant,
+  projects: SectionBackdropVariant,
+  education: SectionBackdropVariant,
+];

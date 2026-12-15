@@ -4,8 +4,9 @@ import { LanguageService } from '../../../core/services/language.service';
 import { MeshHoverService } from '../../../core/services/mesh-hover.service';
 import { SectionBackdropService } from '../../../core/services/section-backdrop.service';
 import { HERO_VARIANTS, HeroVariant } from '../../../models/hero-variant.model';
-import { MESH_HOVERS, MeshHoverVariant } from '../../../models/mesh-hover.model';
-import { SECTION_BACKDROPS, SectionBackdropVariant } from '../../../models/section-backdrop.model';
+import { MESH_HOVERS, MeshHoverChoice } from '../../../models/mesh-hover.model';
+import { RANDOM } from '../../../models/random-choice.model';
+import { SECTION_BACKDROPS, SectionBackdropChoice } from '../../../models/section-backdrop.model';
 
 /**
  * Painel para experimentar os estilos do site (malha, fundo e foto), exibido com `?dev=true` na URL
@@ -24,14 +25,14 @@ import { SECTION_BACKDROPS, SectionBackdropVariant } from '../../../models/secti
         <label for="style-mesh">{{ t.mesh }}</label>
         <select id="style-mesh" #mesh (change)="chooseMesh(mesh.value)">
           @for (option of meshOptions; track option.id) {
-            <option [value]="option.id" [selected]="option.id === meshHover.variant()">{{ option.name[lang] }}</option>
+            <option [value]="option.id" [selected]="option.id === meshHover.choice()">{{ option.name[lang] }}</option>
           }
         </select>
 
         <label for="style-backdrop">{{ t.backdrop }}</label>
         <select id="style-backdrop" #sections (change)="chooseBackdrop(sections.value)">
           @for (option of backdropOptions; track option.id) {
-            <option [value]="option.id" [selected]="option.id === backdrop.variant()">{{ option.name[lang] }}</option>
+            <option [value]="option.id" [selected]="option.id === backdrop.choice()">{{ option.name[lang] }}</option>
           }
         </select>
 
@@ -50,9 +51,9 @@ export class StylePanel {
   protected readonly i18n = inject(LanguageService);
 
   protected readonly meshHover = inject(MeshHoverService);
-  protected readonly meshOptions = MESH_HOVERS;
+  protected readonly meshOptions = [RANDOM, ...MESH_HOVERS];
   protected readonly backdrop = inject(SectionBackdropService);
-  protected readonly backdropOptions = SECTION_BACKDROPS;
+  protected readonly backdropOptions = [RANDOM, ...SECTION_BACKDROPS];
   protected readonly hero = inject(HeroVariantService);
   protected readonly heroOptions = HERO_VARIANTS;
 
@@ -60,12 +61,12 @@ export class StylePanel {
   protected readonly startsOpen = !!this.window?.matchMedia?.('(min-width: 48rem)').matches;
 
   protected chooseMesh(id: string): void {
-    this.meshHover.variant.set(id as MeshHoverVariant);
+    this.meshHover.choice.set(id as MeshHoverChoice);
     this.saveInUrl('mesh', id);
   }
 
   protected chooseBackdrop(id: string): void {
-    this.backdrop.variant.set(id as SectionBackdropVariant);
+    this.backdrop.choice.set(id as SectionBackdropChoice);
     this.saveInUrl('backdrop', id);
   }
 
