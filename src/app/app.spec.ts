@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { HeroPhotoService } from './core/services/hero-photo.service';
 import { LanguageService } from './core/services/language.service';
+import { MeshHoverService } from './core/services/mesh-hover.service';
+import { SectionBackdropService } from './core/services/section-backdrop.service';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -76,6 +78,29 @@ describe('App', () => {
     const frame = (fixture.nativeElement as HTMLElement).querySelector('.hero__photo app-hero-frame')!;
     expect(frame.getAttribute('aria-hidden')).toBe('true');
     expect(frame.querySelectorAll('path').length).toBe(104);
+  });
+
+  it('should let the visitor choose the styles and keep them in the URL', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const choose = async (id: string, value: string) => {
+      const select = root.querySelector<HTMLSelectElement>(`app-style-panel #${id}`)!;
+      select.value = value;
+      select.dispatchEvent(new Event('change'));
+      await fixture.whenStable();
+    };
+
+    await choose('style-mesh', 'fabric');
+    await choose('style-backdrop', 'mosaic');
+    await choose('style-hero', 'typographic');
+
+    expect(TestBed.inject(MeshHoverService).variant()).toBe('fabric');
+    expect(TestBed.inject(SectionBackdropService).variant()).toBe('mosaic');
+    expect(root.querySelector('.hero__photo')).toBeNull();
+    const params = new URLSearchParams(location.search);
+    expect([params.get('mesh'), params.get('backdrop'), params.get('hero')]).toEqual(['fabric', 'mosaic', 'typographic']);
+    history.replaceState(null, '', location.pathname);
   });
 
   it('should decorate only the sections without the mesh background', async () => {

@@ -7,19 +7,16 @@ import {
   computed,
   effect,
   inject,
-  isDevMode,
-  signal,
   viewChild,
 } from '@angular/core';
 import { HEADER_BOTTOM_PX } from '../../core/layout';
 import { HeroPhotoService } from '../../core/services/hero-photo.service';
+import { HeroVariantService } from '../../core/services/hero-variant.service';
 import { LanguageService } from '../../core/services/language.service';
 import { profile } from '../../data/portfolio-content';
-import { HeroVariant } from '../../models/profile.model';
 import { Icon } from '../../shared/components/icon/icon';
 import { MeshHover } from '../../shared/directives/mesh-hover/mesh-hover';
 import { HeroFrame } from './hero-frame';
-import { HeroVariantSwitch } from './hero-variant-switch';
 
 /**
  * Hero com duas apresentações: com fotografia ou tipográfica.
@@ -29,11 +26,11 @@ import { HeroVariantSwitch } from './hero-variant-switch';
  * - telas menores: avatar circular junto ao nome.
  * Em ambos os casos, quando a foto sai da tela o cabeçalho passa a exibir o avatar (HeroPhotoService).
  *
- * A variante vem de `profile.heroVariant` e pode ser sobrescrita pela URL (`?hero=photo` ou `?hero=typographic`).
+ * A variante vem de `profile.heroVariant` ou da URL (HeroVariantService).
  */
 @Component({
   selector: 'app-hero',
-  imports: [NgTemplateOutlet, Icon, HeroFrame, HeroVariantSwitch],
+  imports: [NgTemplateOutlet, Icon, HeroFrame],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.html',
   // Malha de fundo do topo (styles.scss).
@@ -47,8 +44,7 @@ export class Hero {
   protected readonly heroPhoto = inject(HeroPhotoService);
 
   protected readonly profile = profile;
-  protected readonly showVariantSwitch = isDevMode();
-  protected readonly variant = signal<HeroVariant>(this.initialVariant());
+  private readonly variant = inject(HeroVariantService).variant;
   protected readonly hasPhoto = computed(() => this.variant() === 'photo');
   /** Texto do estado de disponibilidade; vazio quando `availability` é 'hidden'. */
   protected readonly availabilityLabel = computed(() => {
@@ -88,10 +84,5 @@ export class Hero {
         this.heroPhoto.setVisible(true);
       });
     });
-  }
-
-  private initialVariant(): HeroVariant {
-    const param = new URLSearchParams(this.document.location?.search ?? '').get('hero');
-    return param === 'photo' || param === 'typographic' ? param : profile.heroVariant;
   }
 }

@@ -42,9 +42,6 @@ const PT = {
     },
     photoPlaceholder: 'Espaço para fotografia profissional',
     photoPlaceholderHint: 'Defina profile.photo.src em portfolio-content.ts',
-    variantSwitch: 'Variante do hero (somente em desenvolvimento)',
-    variantTypographic: 'Tipográfica',
-    variantPhoto: 'Com foto',
   },
   about: {
     label: 'Sobre',
@@ -125,6 +122,12 @@ const PT = {
     builtWith: 'Desenvolvido com Angular.',
     backToTop: 'Voltar ao topo',
   },
+  stylePanel: {
+    title: 'Estilos',
+    mesh: 'Malha',
+    backdrop: 'Fundo',
+    hero: 'Foto de perfil',
+  },
 };
 
 export type UiText = typeof PT;
@@ -171,9 +174,6 @@ const EN: UiText = {
     },
     photoPlaceholder: 'Space for a professional photo',
     photoPlaceholderHint: 'Set profile.photo.src in portfolio-content.ts',
-    variantSwitch: 'Hero variant (development only)',
-    variantTypographic: 'Typographic',
-    variantPhoto: 'With photo',
   },
   about: {
     label: 'About',
@@ -253,6 +253,12 @@ const EN: UiText = {
   footer: {
     builtWith: 'Built with Angular.',
     backToTop: 'Back to top',
+  },
+  stylePanel: {
+    title: 'Styles',
+    mesh: 'Mesh',
+    backdrop: 'Background',
+    hero: 'Profile photo',
   },
 };
 

@@ -38,7 +38,9 @@ export const profile: Profile = {
   sectionBackdrop: 'stream',
 
   // Reação da malha ao mouse (topo, Experiência, Tecnologias e Contato):
-  //   'glow' (luz) · 'lift' (os triângulos se elevam) · 'sink' (afundam) · 'none' (sem efeito)
+  //   'glow' (luz) · 'lift' (os triângulos se elevam) · 'sink' (afundam) · 'wave' (onda) ·
+  //   'fabric' (tecido elástico) · 'pulse' (sinais pelas linhas) · 'flip' (os triângulos viram) ·
+  //   'shatter' (a malha se solta em fragmentos) · 'detail' (triângulos menores) · 'none' (sem efeito)
   // Também é possível comparar via URL: ?mesh=lift
   meshHover: 'sink',
 

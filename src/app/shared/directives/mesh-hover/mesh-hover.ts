@@ -1,8 +1,29 @@
 import { DOCUMENT, DestroyRef, Directive, ElementRef, afterRenderEffect, inject } from '@angular/core';
 import { MeshHoverService } from '../../../core/services/mesh-hover.service';
+import { MeshHoverVariant } from '../../../models/mesh-hover.model';
+import { DetailEffect } from './detail-effect';
+import { FabricEffect } from './fabric-effect';
+import { FlipEffect } from './flip-effect';
 import { GlowEffect } from './glow-effect';
 import { MeshEffect, Point } from './mesh-effect';
+import { PulseEffect } from './pulse-effect';
 import { ReliefEffect } from './relief-effect';
+import { ShatterEffect } from './shatter-effect';
+import { WaveEffect } from './wave-effect';
+
+const EFFECTS: Record<Exclude<MeshHoverVariant, 'none'>, (layer: HTMLElement) => MeshEffect> = {
+  glow: (layer) => new GlowEffect(layer),
+  lift: (layer) => new ReliefEffect(layer, 'lift'),
+  sink: (layer) => new ReliefEffect(layer, 'sink'),
+  wave: (layer) => new WaveEffect(layer),
+  fabric: (layer) => new FabricEffect(layer),
+  pulse: (layer) => new PulseEffect(layer),
+  flip: (layer) => new FlipEffect(layer),
+  shatter: (layer) => new ShatterEffect(layer),
+  detail: (layer) => new DetailEffect(layer),
+};
+/** Maior intervalo entre quadros considerado, para o movimento não saltar depois de uma pausa. */
+const MAX_ELAPSED = 0.05;
 
 /**
  * Faz a malha de fundo (`.mesh-bg`) reagir ao mouse, com o efeito de `profile.meshHover`.
@@ -22,6 +43,8 @@ export class MeshHover {
   /** Mouse na janela; `null` fora da seção. */
   private pointer: Point | null = null;
   private frameId = 0;
+  /** Momento do último quadro; 0 quando a animação está parada. */
+  private lastFrame = 0;
   private listeners?: AbortController;
 
   constructor() {
@@ -36,20 +59,29 @@ export class MeshHover {
   }
 
   private listen(): void {
-    if (this.settings.variant() === 'none') return;
+    const variant = this.settings.variant();
+    if (variant === 'none') return;
     this.listeners = new AbortController();
     const options = { signal: this.listeners.signal, passive: true };
-    this.host.addEventListener('pointermove', (event) => this.onMove(event), options);
+    this.host.addEventListener('pointermove', (event) => this.onMove(event, variant), options);
+    this.host.addEventListener('pointerdown', (event) => this.onPress(event), options);
     this.host.addEventListener('pointerleave', () => this.onLeave(), options);
     // Ao rolar, a seção se move sob o mouse parado.
     this.window!.addEventListener('scroll', () => this.pointer && this.requestFrame(), options);
   }
 
-  private onMove(event: PointerEvent): void {
+  private onMove(event: PointerEvent, variant: keyof typeof EFFECTS): void {
     if (event.pointerType !== 'mouse') return;
-    this.effect ??= this.createEffect();
+    this.effect ??= this.createEffect(variant);
     if (!this.pointer) this.effect.enter();
     this.pointer = { x: event.clientX, y: event.clientY };
+    this.requestFrame();
+  }
+
+  private onPress(event: PointerEvent): void {
+    if (event.pointerType !== 'mouse' || !this.layer || !this.effect?.press) return;
+    const { left, top } = this.layer.getBoundingClientRect();
+    this.effect.press({ x: event.clientX - left, y: event.clientY - top });
     this.requestFrame();
   }
 
@@ -58,28 +90,30 @@ export class MeshHover {
     this.requestFrame();
   }
 
-  private createEffect(): MeshEffect {
+  private createEffect(variant: keyof typeof EFFECTS): MeshEffect {
     this.layer = this.document.createElement('div');
     this.layer.className = 'mesh-hover';
     this.layer.setAttribute('aria-hidden', 'true');
     this.host.prepend(this.layer);
-    const variant = this.settings.variant();
-    return variant === 'lift' || variant === 'sink'
-      ? new ReliefEffect(this.layer, variant)
-      : new GlowEffect(this.layer);
+    return EFFECTS[variant](this.layer);
   }
 
   private requestFrame(): void {
-    this.frameId ||= requestAnimationFrame(() => {
+    this.frameId ||= requestAnimationFrame((now) => {
       this.frameId = 0;
       if (!this.effect || !this.layer) return;
       const { left, top, width, height } = this.layer.getBoundingClientRect();
+      const viewTop = Math.min(height, Math.max(0, -top));
+      const viewBottom = Math.max(viewTop, Math.min(height, this.window!.innerHeight - top));
       const moving = this.effect.draw({
         pointer: this.pointer && { x: this.pointer.x - left, y: this.pointer.y - top },
         width,
         height,
+        view: { top: viewTop, height: viewBottom - viewTop },
+        elapsed: this.lastFrame ? Math.min(MAX_ELAPSED, (now - this.lastFrame) / 1000) : 1 / 60,
         reducedMotion: this.window!.matchMedia('(prefers-reduced-motion: reduce)').matches,
       });
+      this.lastFrame = moving ? now : 0;
       if (moving) this.requestFrame();
     });
   }
@@ -88,6 +122,7 @@ export class MeshHover {
     this.listeners?.abort();
     cancelAnimationFrame(this.frameId);
     this.frameId = 0;
+    this.lastFrame = 0;
     this.pointer = null;
     this.layer?.remove();
     this.layer = undefined;

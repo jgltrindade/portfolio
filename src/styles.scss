@@ -408,8 +408,8 @@ button {
   position: absolute;
   top: 0;
   left: 0;
-  width: var(--patch-size);
-  height: var(--patch-size);
+  width: var(--patch-w, var(--patch-size));
+  height: var(--patch-h, var(--patch-size));
   transform: translate(var(--patch-x), var(--patch-y));
 }
 
@@ -441,7 +441,7 @@ button {
   }
 }
 
-/* Elevar e afundar: desenhados em canvas (relief-effect.ts), com o esmaecimento da seção. */
+/* Demais efeitos: desenhados em canvas (relief-effect.ts e field-effect.ts), com o esmaecimento da seção. */
 .mesh-hover canvas {
   max-width: none;
   mask: var(--mesh-fade, linear-gradient(#000, #000)) no-repeat calc(-1 * var(--patch-x)) calc(-1 * var(--patch-y)) /

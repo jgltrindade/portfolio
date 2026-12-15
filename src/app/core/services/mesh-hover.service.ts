@@ -4,7 +4,7 @@ import { MESH_HOVERS, MeshHoverVariant } from '../../models/mesh-hover.model';
 
 /**
  * Efeito do mouse sobre a malha. O padrão vem de `profile.meshHover` e pode ser
- * sobrescrito pela URL (`?mesh=glow`, `?mesh=lift` ou `?mesh=sink`).
+ * sobrescrito pela URL (ex.: `?mesh=fabric`).
  */
 @Injectable({ providedIn: 'root' })
 export class MeshHoverService {

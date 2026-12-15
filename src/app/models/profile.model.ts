@@ -1,9 +1,7 @@
+import { HeroVariant } from './hero-variant.model';
 import { Localized } from './localized.model';
 import { MeshHoverVariant } from './mesh-hover.model';
 import { SectionBackdropVariant } from './section-backdrop.model';
-
-/** `typographic`: hero sem foto. `photo`: hero com fotografia profissional. */
-export type HeroVariant = 'typographic' | 'photo';
 
 /**
  * `open`: exibe "Aberto a novas oportunidades".
@@ -22,6 +20,7 @@ export interface Profile {
   linkedinUrl: string;
   githubUrl: string;
   availability: Availability;
+  /** Topo com a foto de perfil (`photo`) ou só com texto (`typographic`). */
   heroVariant: HeroVariant;
   /** Fundo de triângulos das seções Sobre, Projetos e Formação. */
   sectionBackdrop: SectionBackdropVariant;

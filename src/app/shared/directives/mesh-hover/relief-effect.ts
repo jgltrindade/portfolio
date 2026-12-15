@@ -1,8 +1,5 @@
 import { MeshEffect, MeshFrame, Point, placePatch } from './mesh-effect';
-
-/** Geometria de --mesh-pattern (styles.scss). */
-const SIDE = 40;
-const ROW = 34.64;
+import { ROW, SIDE } from './mesh-grid';
 
 /** Lado do canvas, em px: cobre o alcance do mouse e os triângulos que ainda estão voltando ao lugar. */
 const SIZE = 640;

@@ -8,6 +8,10 @@ export interface MeshFrame {
   pointer: Point | null;
   width: number;
   height: number;
+  /** Parte da malha visível na janela, na vertical. */
+  view: { top: number; height: number };
+  /** Tempo desde o quadro anterior, em segundos. */
+  elapsed: number;
   reducedMotion: boolean;
 }
 
@@ -15,6 +19,8 @@ export interface MeshFrame {
 export interface MeshEffect {
   /** Chamado quando o mouse entra na seção. */
   enter(): void;
+  /** Chamado quando o mouse é pressionado na seção. */
+  press?(point: Point): void;
   /** Desenha um quadro. Retorna `true` enquanto ainda houver movimento a concluir. */
   draw(frame: MeshFrame): boolean;
 }

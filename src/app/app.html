@@ -13,6 +13,7 @@
 
 <app-footer />
 
-@if (showBackdropSwitch) {
-  <app-section-backdrop-switch />
+<!-- Carregado só quando pedido: não pesa para os visitantes. -->
+@defer (when showStylePanel) {
+  <app-style-panel />
 }

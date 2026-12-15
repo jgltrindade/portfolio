@@ -1,15 +1,15 @@
 /** Fundo de triângulos das seções sem malha (Sobre, Projetos e Formação). */
 export const SECTION_BACKDROPS = [
-  { id: 'arc', letter: 'A', name: 'Arco' },
-  { id: 'scatter', letter: 'B', name: 'Soltos' },
-  { id: 'stream', letter: 'C', name: 'Corrente' },
-  { id: 'sparks', letter: 'D', name: 'Faíscas' },
-  { id: 'mosaic', letter: 'E', name: 'Mosaico' },
-  { id: 'compass', letter: 'F', name: 'Bússola' },
-  { id: 'constellation', letter: 'G', name: 'Constelação' },
-  { id: 'echo', letter: 'H', name: 'Eco' },
-  { id: 'assembly', letter: 'I', name: 'Montagem' },
-  { id: 'none', letter: '0', name: 'Sem fundo' },
+  { id: 'arc', letter: 'A', name: { pt: 'Arco', en: 'Arc' } },
+  { id: 'scatter', letter: 'B', name: { pt: 'Soltos', en: 'Scattered' } },
+  { id: 'stream', letter: 'C', name: { pt: 'Corrente', en: 'Stream' } },
+  { id: 'sparks', letter: 'D', name: { pt: 'Faíscas', en: 'Sparks' } },
+  { id: 'mosaic', letter: 'E', name: { pt: 'Mosaico', en: 'Mosaic' } },
+  { id: 'compass', letter: 'F', name: { pt: 'Bússola', en: 'Compass' } },
+  { id: 'constellation', letter: 'G', name: { pt: 'Constelação', en: 'Constellation' } },
+  { id: 'echo', letter: 'H', name: { pt: 'Eco', en: 'Echo' } },
+  { id: 'assembly', letter: 'I', name: { pt: 'Montagem', en: 'Assembly' } },
+  { id: 'none', letter: '0', name: { pt: 'Sem fundo', en: 'No background' } },
 ] as const;
 
 export type SectionBackdropVariant = (typeof SECTION_BACKDROPS)[number]['id'];

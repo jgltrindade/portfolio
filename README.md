@@ -25,7 +25,9 @@ npm install
 npm start          # http://localhost:4200
 ```
 
-Em modo de desenvolvimento aparece, no canto inferior direito, um alternador **Hero: Tipográfica / Com foto** para comparar as duas apresentações. Ele não aparece no build de produção.
+### Painel de estilos
+
+Com `?dev=true` na URL (ex.: `https://jgltrindade.github.io/portfolio/?dev=true`) aparece, no canto inferior esquerdo, um painel para escolher a malha, o fundo das seções e o topo com ou sem foto de perfil. Em `npm start` ele aparece sempre. As escolhas ficam na URL, valem ao recarregar e podem ser compartilhadas; o padrão do site continua sendo o de `portfolio-content.ts`.
 
 ## Testes e build
 
@@ -58,7 +60,7 @@ Regras de integridade: campos vazios (`''` ou `[]`) são **ocultados** no site. 
 2. Em `portfolio-content.ts`, defina `profile.photo.src = 'images/sua-foto.webp'`.
 3. Escolha a variante padrão com `profile.heroVariant = 'photo'` ou `'typographic'`.
 
-Para comparar sem alterar o código, use a URL: `/?hero=photo` ou `/?hero=typographic`.
+Para comparar sem alterar o código, use o painel de estilos (`/?dev=true`) ou a URL: `/?hero=photo` ou `/?hero=typographic`.
 
 Como a foto aparece na variante `photo`:
 
@@ -85,11 +87,11 @@ As seções Sobre, Projetos e Formação têm um fundo animado de triângulos. E
 | I | `'assembly'` | Montagem: juntam-se conforme a rolagem |
 | – | `'none'` | Sem fundo |
 
-Para comparar sem alterar o código, use a URL (`/?backdrop=E` ou `/?backdrop=mosaic`) ou, em `npm start`, o seletor "Fundo" no canto da tela. Os desenhos ficam em `src/app/shared/components/section-backdrop/scenes.ts`.
+Para comparar sem alterar o código, use o painel de estilos (`/?dev=true`) ou a URL (`/?backdrop=E` ou `/?backdrop=mosaic`). Os desenhos ficam em `src/app/shared/components/section-backdrop/scenes.ts`.
 
 ### Malha e mouse
 
-No topo, em Experiência, Tecnologias e Contato, a malha reage à passagem do mouse. Escolha o efeito com `profile.meshHover`: `'glow'` (luz nas linhas), `'lift'` (os triângulos se elevam), `'sink'` (os triângulos afundam) ou `'none'`. Para comparar, use a URL (ex.: `/?mesh=sink`) ou, em `npm start`, o seletor "Malha". Os efeitos ficam em `src/app/shared/directives/mesh-hover/`.
+No topo, em Experiência, Tecnologias e Contato, a malha reage à passagem do mouse. Escolha o efeito com `profile.meshHover`: `'glow'` (luz nas linhas), `'lift'` (os triângulos se elevam), `'sink'` (os triângulos afundam), `'wave'` (ondas), `'fabric'` (tecido elástico), `'pulse'` (sinais que correm pelas linhas), `'flip'` (os triângulos viram), `'shatter'` (a malha se solta em fragmentos), `'detail'` (os triângulos se dividem em menores) ou `'none'`. Para comparar, use o painel de estilos (`/?dev=true`) ou a URL (ex.: `/?mesh=sink`). Os efeitos ficam em `src/app/shared/directives/mesh-hover/`.
 
 ### Projetos
 
