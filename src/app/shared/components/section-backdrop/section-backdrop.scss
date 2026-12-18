@@ -32,7 +32,6 @@ app-section-backdrop {
 }
 
 .sb-outline,
-.sb-ring,
 .sb-link {
   fill: none;
   stroke: var(--color-accent);
@@ -40,17 +39,8 @@ app-section-backdrop {
   stroke-linejoin: round;
 }
 
-.sb-ring {
-  stroke-width: 2;
-}
-
 .sb-link {
   stroke-width: 1;
-}
-
-.sb-spin,
-.sb-breathe {
-  transform-origin: 0 0;
 }
 
 .sb-tumble {
@@ -60,17 +50,12 @@ app-section-backdrop {
 
 // --d: duração; --l: atraso (negativo, para os grupos começarem fora de compasso).
 @media (prefers-reduced-motion: no-preference) {
-  .sb-spin,
   .sb-tumble {
     animation: sb-spin var(--d) linear infinite;
   }
 
   .sb-reverse {
     animation-direction: reverse;
-  }
-
-  .sb-breathe {
-    animation: sb-breathe var(--d) ease-in-out var(--l) infinite alternate;
   }
 
   .sb-float {
@@ -93,12 +78,6 @@ app-section-backdrop {
 @keyframes sb-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes sb-breathe {
-  to {
-    transform: scale(1.02);
   }
 }
 

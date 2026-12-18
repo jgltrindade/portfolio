@@ -76,17 +76,17 @@ As seções Sobre, Projetos e Formação têm um fundo animado de triângulos. P
 
 | Letra | Valor | Desenho |
 |---|---|---|
-| A | `'arc'` | Arco: a moldura da foto ampliada, saindo da borda |
+| A | `'arc'` | Arco: a moldura da foto ampliada, com anéis e satélites, saindo da borda |
 | B | `'scatter'` | Soltos: espalhados pelos espaços vazios |
 | C | `'stream'` | Corrente: faixa diagonal atrás do conteúdo |
 | D | `'sparks'` | Faíscas: soltam-se das linhas que abrem e fecham a seção |
-| E | `'tide'` | Maré: fileiras na base que sobem e descem como ondas |
+| E | `'tide'` | Maré: fileiras na base (e no topo das seções altas) que sobem e descem como ondas |
 | F | `'flock'` | Revoada: bandos em V que atravessam a seção |
 | G | `'constellation'` | Constelação: ligados por linhas |
-| H | `'bunting'` | Bandeirinhas: varais no alto da seção |
+| H | `'bunting'` | Bandeirinhas: varais no alto da seção (e na base das altas) e confetes caindo |
 | I | `'comets'` | Cometas: riscam a seção e deixam um rastro |
-| J | `'helix'` | Hélice: duas fileiras enroladas na margem |
-| K | `'kaleidoscope'` | Caleidoscópio: espelhados em 12 fatias |
+| J | `'helix'` | Hélice: duas fileiras enroladas na margem, um pouco inclinadas |
+| K | `'kaleidoscope'` | Caleidoscópio: espelhados em 12 fatias; dois nas seções altas |
 | L | `'tumble'` | Cambalhota: rolam pelas linhas que abrem e fecham a seção |
 | M | `'whale'` | Baleia: atravessa a seção com o filhote, no meio do plâncton |
 | N | `'black-hole'` | Buraco negro: um disco gira em volta dele e curva a imagem de quem passa por trás |

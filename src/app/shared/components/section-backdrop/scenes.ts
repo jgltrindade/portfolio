@@ -1,8 +1,9 @@
 import { SectionBackdropVariant } from '../../../models/section-backdrop.model';
-import { Paint, bunting, comets, flock, helix, kaleidoscope, tide, tumble } from './canvas-scenes';
+import { Paint, bunting, comets, flock, helix, tide, tumble } from './canvas-scenes';
 import { TURN, animatedGroup, isFree, seededRandom, triangle } from './geometry';
 import { jellyfish } from './jellyfish-scene';
 import { blackHole, whale } from './large-scenes';
+import { arc, kaleidoscope } from './orbit-scenes';
 import { SceneContext, isCompact, seedFor } from './scene-context';
 
 /** Atualiza o desenho para o instante dado, em milissegundos. */
@@ -24,61 +25,6 @@ export interface CanvasScene {
 export type Scene = SvgScene | CanvasScene;
 
 const emptyGroups = (count: number): string[] => Array<string>(count).fill('');
-
-/* A · Arco: a moldura da foto, ampliada, saindo da borda da seção. */
-
-function arcAt(x: number, y: number, radius: number, reverse: boolean, seed: number, scale = 1): string {
-  const random = seededRandom(seed);
-  const groupCount = 6;
-  const rings = [emptyGroups(groupCount), emptyGroups(groupCount)];
-  const ratio = radius / 180;
-
-  const addBand = (ring: number, density: number, near: number, far: number, minSize: number, maxSize: number) => {
-    const count = Math.round(density * ratio);
-    for (let i = 0; i < count; i++) {
-      const angle = ((i + random() * 0.7) / count) * TURN;
-      const spread = random();
-      const distance = radius + near + spread * (far - near);
-      const size = (minSize + random() * (maxSize - minSize)) * 0.58;
-      const group = (i * 5 + Math.floor(i / groupCount)) % groupCount;
-      rings[ring][group] += triangle(
-        distance * Math.cos(angle),
-        distance * Math.sin(angle),
-        size,
-        random() * TURN,
-        i,
-        1 - spread * 0.45,
-      );
-    }
-  };
-  addBand(0, 46, 20, 34, 14, 26);
-  addBand(1, 34, 42, 66, 8, 17);
-  addBand(1, 24, 74, 104, 4, 9);
-
-  const spin = `sb-spin${reverse ? ' sb-reverse' : ''}`;
-  const [inner, outer] = rings.map((groups) =>
-    groups.map((shards, j) => animatedGroup('sb-breathe', 3.6 + j * 0.37, -j * 1.3, shards)).join(''),
-  );
-  return (
-    `<g transform="translate(${x} ${y}) scale(${scale})" opacity=".8"><circle class="sb-ring" r="${radius}"/>` +
-    `<g class="${spin}" style="--d:200s">${inner}</g><g class="${spin}" style="--d:300s">${outer}</g></g>`
-  );
-}
-
-function arc(context: SceneContext): SvgScene {
-  const { width, height, slot } = context;
-  if (isCompact(context)) return { markup: arcAt(width - 4, -18, 120, slot === 1, seedFor(slot), 0.55) };
-
-  const radius = Math.min(300, width * 0.21);
-  switch (slot) {
-    case 0:
-      return { markup: arcAt(width + radius * 0.34, height * 0.5, radius, false, 77) };
-    case 1:
-      return { markup: arcAt(width - radius * 0.35, 90, radius, true, 31) };
-    case 2:
-      return { markup: arcAt(width - radius * 0.5, -30, radius * 0.72, true, 91) };
-  }
-}
 
 /* B · Soltos: triângulos espalhados apenas onde não há conteúdo. */
 
@@ -261,7 +207,7 @@ const onCanvas =
   (context: SceneContext): CanvasScene => ({ paint: createPaint(context) });
 
 export const SCENES = {
-  arc,
+  arc: onCanvas(arc),
   scatter,
   stream,
   sparks,
