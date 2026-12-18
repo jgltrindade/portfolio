@@ -60,6 +60,7 @@ details[open] summary::after {
 
 /* A seta nativa fica colada na borda; esta fica a 1rem dela, dentro da pílula. */
 .select {
+  --select-ink: var(--color-text);
   position: relative;
   display: grid;
 
@@ -70,21 +71,25 @@ details[open] summary::after {
     right: 1rem;
     width: 0.45rem;
     height: 0.45rem;
-    border: solid var(--color-accent-contrast);
+    border: solid var(--select-ink);
     border-width: 0 1.5px 1.5px 0;
     transform: translateY(-70%) rotate(45deg);
     pointer-events: none;
   }
 }
 
+/*
+ * Sem a lista personalizável (Firefox, Safari e Chrome/Edge mais antigos), a lista aberta é a do sistema e
+ * usa o fundo do próprio seletor: por isso ele fica nas cores do tema, e o realce ao passar o mouse é o do sistema.
+ */
 select {
   appearance: none;
   min-height: 2.5rem;
   padding: 0 2.5rem 0 1rem;
-  border: 0;
+  border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius-pill);
-  background: var(--color-accent-fill);
-  color: var(--color-accent-contrast);
+  background: var(--color-surface-alt);
+  color: var(--select-ink);
   font: inherit;
   cursor: pointer;
 
@@ -94,21 +99,22 @@ select {
   }
 }
 
-/* Lista aberta: nos navegadores sem a lista personalizável abaixo, cores do tema com o realce do sistema. */
-option {
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-
 @supports (appearance: base-select) {
   select,
   select::picker(select) {
     appearance: base-select;
   }
 
+  /* Com a lista personalizável, o seletor é a pílula da cor de destaque e a lista é desenhada aqui. */
+  .select {
+    --select-ink: var(--color-accent-contrast);
+  }
+
   select {
     display: flex;
     align-items: center;
+    border-color: transparent;
+    background: var(--color-accent-fill);
   }
 
   select::picker-icon {
