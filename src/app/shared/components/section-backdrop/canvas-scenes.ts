@@ -149,15 +149,15 @@ export function bunting(context: SceneContext): Paint {
         { from: [width * 0.34, -12], to: [width + 20, 74], sag: 48, opacity: 0.8 },
       ];
   if (height > TALL_TIDE) {
-    // Mais dois varais perto da base, cruzados como os do topo.
+    // Mais dois varais perto da base, presos nas duas laterais e cruzados no meio.
     const base = height - (compact ? 64 : 104);
     ropes.push(
       compact
-        ? { from: [-10, base + 8], to: [width * 0.6, base - 16], sag: 20, opacity: 0.75 }
-        : { from: [-20, base - 36], to: [width * 0.56, base + 12], sag: 46, opacity: 0.8 },
+        ? { from: [-10, base - 14], to: [width + 14, base + 10], sag: 22, opacity: 0.75 }
+        : { from: [-20, base - 50], to: [width + 20, base + 10], sag: 60, opacity: 0.8 },
       compact
-        ? { from: [width * 0.38, base - 20], to: [width + 14, base + 6], sag: 24, opacity: 0.75 }
-        : { from: [width * 0.44, base + 22], to: [width + 20, base - 48], sag: 50, opacity: 0.8 },
+        ? { from: [-10, base + 12], to: [width + 14, base - 16], sag: 26, opacity: 0.75 }
+        : { from: [-20, base + 14], to: [width + 20, base - 56], sag: 64, opacity: 0.8 },
     );
   }
 

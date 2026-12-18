@@ -103,6 +103,17 @@ describe('section backdrop scenes', () => {
     expect(opacity([[-100, -100, 1600, 800]])).toBeLessThan(0.1);
   });
 
+  it('should pile the snow up on top of the content as time goes by', () => {
+    const pile = (time: number) => {
+      const { painter, points } = fakeCanvas();
+      SCENES.christmas({ width: 1425, height: 600, slot: 0, content: () => CONTENT }).paint(painter, time);
+      // Logo acima da borda de cima do conteúdo, que vai de 100 a 700.
+      return points.filter(([x, y]) => x > 120 && x < 680 && y > 100 && y < 120).length;
+    };
+    expect(pile(0)).toBeGreaterThan(0);
+    expect(pile(60_000)).toBeGreaterThan(pile(0) * 1.5);
+  });
+
   it('should keep the scattered triangles away from the content', () => {
     const { markup } = SCENES.scatter({ width: 1425, height: 600, slot: 0, content: () => CONTENT });
     const points = [...markup.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(([, x, y]) => [Number(x), Number(y)]);

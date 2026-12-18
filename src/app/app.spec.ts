@@ -133,6 +133,19 @@ describe('App', () => {
     expect([mesh.variant(), backdrop.variants()]).toEqual(drawn);
   });
 
+  it('should always show Christmas in one section in December, and never in other months', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      vi.setSystemTime(new Date(2026, 11, 24));
+      expect(TestBed.inject(SectionBackdropService).variants().filter((id) => id === 'christmas').length).toBe(1);
+      TestBed.resetTestingModule();
+      vi.setSystemTime(new Date(2026, 10, 24));
+      expect(TestBed.inject(SectionBackdropService).variants()).not.toContain('christmas');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('should decorate only the sections without the mesh background', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

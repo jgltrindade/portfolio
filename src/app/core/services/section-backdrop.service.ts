@@ -9,7 +9,7 @@ import {
   SectionBackdropChoices,
   SectionBackdrops,
 } from '../../models/section-backdrop.model';
-import { drawBackdrops, shuffledBackdrops } from './style-draw';
+import { christmasSlot, drawBackdrops, shuffledBackdrops } from './style-draw';
 
 /**
  * Fundo de triângulos de cada seção: fixo ou sorteado. O padrão vem de `profile.sectionBackdrop` e
@@ -21,6 +21,8 @@ export class SectionBackdropService {
   private readonly document = inject(DOCUMENT);
   /** Sorteada uma vez por carregamento: trocar uma seção não embaralha as outras. */
   private readonly order = shuffledBackdrops();
+  /** Em dezembro, a seção que sempre recebe o Natal. */
+  private readonly christmas = christmasSlot();
 
   readonly choices = signal<SectionBackdropChoices>(this.initialChoices());
 
@@ -28,6 +30,7 @@ export class SectionBackdropService {
     drawBackdrops(
       this.choices().map((choice) => (choice === RANDOM.id ? null : choice)),
       this.order,
+      this.christmas,
     ),
   );
 
