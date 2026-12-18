@@ -29,6 +29,16 @@ export const GIANT_BACKDROPS: readonly SectionBackdropVariant[] = ['whale', 'bla
 /** Posição da seção na página: 0 = Sobre, 1 = Projetos, 2 = Formação. Varia o lado e o desenho. */
 export type BackdropSlot = 0 | 1 | 2;
 
+/** As seções com fundo, na ordem de `BackdropSlot`; também o sufixo do parâmetro na URL (`?backdrop-about=`). */
+export const BACKDROP_SECTIONS = ['about', 'projects', 'education'] as const;
+
+/** A escolha de cada seção, fixa ou aleatória, na ordem de `BackdropSlot`. */
+export type SectionBackdropChoices = readonly [
+  about: SectionBackdropChoice,
+  projects: SectionBackdropChoice,
+  education: SectionBackdropChoice,
+];
+
 /** O fundo de cada seção, na ordem de `BackdropSlot`. */
 export type SectionBackdrops = readonly [
   about: SectionBackdropVariant,

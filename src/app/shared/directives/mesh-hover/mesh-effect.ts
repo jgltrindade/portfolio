@@ -19,6 +19,8 @@ export interface MeshFrame {
 export interface MeshEffect {
   /** Chamado quando o mouse entra na seção. */
   enter(): void;
+  /** Relê as cores do tema; chamado também quando o tema muda no meio de uma animação. */
+  readTheme?(): void;
   /** Chamado quando o mouse é pressionado na seção. */
   press?(point: Point): void;
   /** Desenha um quadro. Retorna `true` enquanto ainda houver movimento a concluir. */

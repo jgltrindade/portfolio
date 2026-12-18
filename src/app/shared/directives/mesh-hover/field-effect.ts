@@ -29,6 +29,10 @@ export abstract class FieldEffect implements MeshEffect {
   protected abstract clear(): void;
 
   enter(): void {
+    this.readTheme();
+  }
+
+  readTheme(): void {
     const styles = getComputedStyle(this.layer);
     const value = (name: string) => styles.getPropertyValue(name).trim();
     this.colors = {

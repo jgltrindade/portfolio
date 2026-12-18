@@ -126,6 +126,7 @@ const PT = {
     title: 'Estilos',
     mesh: 'Malha',
     backdrop: 'Fundo',
+    sections: { about: 'Sobre', projects: 'Projetos', education: 'Formação' },
     hero: 'Foto de perfil',
   },
 };
@@ -258,6 +259,7 @@ const EN: UiText = {
     title: 'Styles',
     mesh: 'Mesh',
     backdrop: 'Background',
+    sections: { about: 'About', projects: 'Projects', education: 'Education' },
     hero: 'Profile photo',
   },
 };

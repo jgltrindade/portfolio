@@ -6,11 +6,16 @@ import { SectionBackdropService } from '../../../core/services/section-backdrop.
 import { HERO_VARIANTS, HeroVariant } from '../../../models/hero-variant.model';
 import { MESH_HOVERS, MeshHoverChoice } from '../../../models/mesh-hover.model';
 import { RANDOM } from '../../../models/random-choice.model';
-import { SECTION_BACKDROPS, SectionBackdropChoice } from '../../../models/section-backdrop.model';
+import {
+  BACKDROP_SECTIONS,
+  BackdropSlot,
+  SECTION_BACKDROPS,
+  SectionBackdropChoice,
+} from '../../../models/section-backdrop.model';
 
 /**
- * Painel para experimentar os estilos do site (malha, fundo e foto), exibido com `?dev=true` na URL
- * e em `ng serve`. As escolhas vão para a URL: valem ao recarregar e podem ser compartilhadas.
+ * Painel para experimentar os estilos do site (malha, fundo de cada seção e foto), exibido com
+ * `?dev=true` na URL e em `ng serve`. As escolhas vão para a URL: valem ao recarregar e podem ser compartilhadas.
  */
 @Component({
   selector: 'app-style-panel',
@@ -23,25 +28,43 @@ import { SECTION_BACKDROPS, SectionBackdropChoice } from '../../../models/sectio
       <summary>{{ t.title }}</summary>
       <div class="options">
         <label for="style-mesh">{{ t.mesh }}</label>
-        <select id="style-mesh" #mesh (change)="chooseMesh(mesh.value)">
-          @for (option of meshOptions; track option.id) {
-            <option [value]="option.id" [selected]="option.id === meshHover.choice()">{{ option.name[lang] }}</option>
-          }
-        </select>
+        <span class="select">
+          <select id="style-mesh" #mesh (change)="chooseMesh(mesh.value)">
+            @for (option of meshOptions; track option.id) {
+              <option [value]="option.id" [selected]="option.id === meshHover.choice()">{{ option.name[lang] }}</option>
+            }
+          </select>
+        </span>
 
-        <label for="style-backdrop">{{ t.backdrop }}</label>
-        <select id="style-backdrop" #sections (change)="chooseBackdrop(sections.value)">
-          @for (option of backdropOptions; track option.id) {
-            <option [value]="option.id" [selected]="option.id === backdrop.choice()">{{ option.name[lang] }}</option>
-          }
-        </select>
+        <p class="group" id="style-backdrop">{{ t.backdrop }}</p>
+        @for (section of sections; track section; let slot = $index) {
+          <label class="sub" [id]="'style-backdrop-' + section + '-label'" [for]="'style-backdrop-' + section">
+            {{ t.sections[section] }}
+          </label>
+          <span class="select">
+            <select
+              #backdropSelect
+              [id]="'style-backdrop-' + section"
+              [attr.aria-labelledby]="'style-backdrop style-backdrop-' + section + '-label'"
+              (change)="chooseBackdrop($any(slot), backdropSelect.value)"
+            >
+              @for (option of backdropOptions; track option.id) {
+                <option [value]="option.id" [selected]="option.id === backdrop.choices()[slot]">
+                  {{ option.name[lang] }}
+                </option>
+              }
+            </select>
+          </span>
+        }
 
         <label for="style-hero">{{ t.hero }}</label>
-        <select id="style-hero" #photo (change)="chooseHero(photo.value)">
-          @for (option of heroOptions; track option.id) {
-            <option [value]="option.id" [selected]="option.id === hero.variant()">{{ option.name[lang] }}</option>
-          }
-        </select>
+        <span class="select">
+          <select id="style-hero" #photo (change)="chooseHero(photo.value)">
+            @for (option of heroOptions; track option.id) {
+              <option [value]="option.id" [selected]="option.id === hero.variant()">{{ option.name[lang] }}</option>
+            }
+          </select>
+        </span>
       </div>
     </details>
   `,
@@ -54,6 +77,7 @@ export class StylePanel {
   protected readonly meshOptions = [RANDOM, ...MESH_HOVERS];
   protected readonly backdrop = inject(SectionBackdropService);
   protected readonly backdropOptions = [RANDOM, ...SECTION_BACKDROPS];
+  protected readonly sections = BACKDROP_SECTIONS;
   protected readonly hero = inject(HeroVariantService);
   protected readonly heroOptions = HERO_VARIANTS;
 
@@ -65,9 +89,9 @@ export class StylePanel {
     this.saveInUrl('mesh', id);
   }
 
-  protected chooseBackdrop(id: string): void {
-    this.backdrop.choice.set(id as SectionBackdropChoice);
-    this.saveInUrl('backdrop', id);
+  protected chooseBackdrop(slot: BackdropSlot, id: string): void {
+    this.backdrop.choose(slot, id as SectionBackdropChoice);
+    this.saveInUrl(`backdrop-${BACKDROP_SECTIONS[slot]}`, id);
   }
 
   protected chooseHero(id: string): void {

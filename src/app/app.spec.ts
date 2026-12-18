@@ -100,14 +100,23 @@ describe('App', () => {
     };
 
     await choose('style-mesh', 'fabric');
-    await choose('style-backdrop', 'sparks');
+    await choose('style-backdrop-about', 'sparks');
+    await choose('style-backdrop-education', 'whale');
     await choose('style-hero', 'typographic');
 
     expect(TestBed.inject(MeshHoverService).variant()).toBe('fabric');
-    expect(TestBed.inject(SectionBackdropService).variants()).toEqual(['sparks', 'sparks', 'sparks']);
+    const [about, projects, education] = TestBed.inject(SectionBackdropService).variants();
+    expect([about, education]).toEqual(['sparks', 'whale']);
+    expect(['sparks', 'whale', 'black-hole', 'jellyfish', 'none']).not.toContain(projects);
     expect(root.querySelector('.hero__photo')).toBeNull();
     const params = new URLSearchParams(location.search);
-    expect([params.get('mesh'), params.get('backdrop'), params.get('hero')]).toEqual(['fabric', 'sparks', 'typographic']);
+    expect(['mesh', 'backdrop-about', 'backdrop-projects', 'backdrop-education', 'hero'].map((name) => params.get(name))).toEqual([
+      'fabric',
+      'sparks',
+      null,
+      'whale',
+      'typographic',
+    ]);
     history.replaceState(null, '', location.pathname);
   });
 
@@ -116,7 +125,7 @@ describe('App', () => {
     await fixture.whenStable();
     const mesh = TestBed.inject(MeshHoverService);
     const backdrop = TestBed.inject(SectionBackdropService);
-    expect([mesh.choice(), backdrop.choice()]).toEqual(['random', 'random']);
+    expect([mesh.choice(), ...backdrop.choices()]).toEqual(['random', 'random', 'random', 'random']);
 
     const drawn = [mesh.variant(), backdrop.variants()];
     TestBed.inject(LanguageService).set('en');

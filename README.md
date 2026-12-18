@@ -93,7 +93,7 @@ As seções Sobre, Projetos e Formação têm um fundo animado de triângulos. P
 | O | `'jellyfish'` | Águas-vivas: atravessam a seção pulsando e acendem os tentáculos |
 | – | `'none'` | Sem fundo |
 
-Para comparar sem alterar o código, use o painel de estilos (`/?dev=true`) ou a URL (`/?backdrop=D` ou `/?backdrop=sparks`). Os desenhos ficam em `src/app/shared/components/section-backdrop/`: de A a D e G em `scenes.ts` (SVG); M e N em `large-scenes.ts`, O em `jellyfish-scene.ts` e os demais em `canvas-scenes.ts` (canvas).
+Para comparar sem alterar o código, use o painel de estilos (`/?dev=true`) ou a URL: `/?backdrop=D` (ou `/?backdrop=sparks`) muda todas as seções, e `/?backdrop-about=`, `/?backdrop-projects=` e `/?backdrop-education=` mudam uma só; as demais continuam sorteadas. Os desenhos ficam em `src/app/shared/components/section-backdrop/`: de A a D e G em `scenes.ts` (SVG); M e N em `large-scenes.ts`, O em `jellyfish-scene.ts` e os demais em `canvas-scenes.ts` (canvas).
 
 ### Malha e mouse
 

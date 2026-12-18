@@ -1,30 +1,55 @@
 import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 import { profile } from '../../data/portfolio-content';
 import { RANDOM } from '../../models/random-choice.model';
-import { SECTION_BACKDROPS, SectionBackdropChoice, SectionBackdrops } from '../../models/section-backdrop.model';
-import { drawBackdrops } from './style-draw';
+import {
+  BACKDROP_SECTIONS,
+  BackdropSlot,
+  SECTION_BACKDROPS,
+  SectionBackdropChoice,
+  SectionBackdropChoices,
+  SectionBackdrops,
+} from '../../models/section-backdrop.model';
+import { drawBackdrops, shuffledBackdrops } from './style-draw';
 
 /**
- * Fundo de triângulos ativo nas seções: sorteado, um para cada seção, ou o mesmo em todas.
- * O padrão vem de `profile.sectionBackdrop` e pode ser sobrescrito pela URL, pelo nome ou
- * pela letra (`?backdrop=sparks` ou `?backdrop=D`).
+ * Fundo de triângulos de cada seção: fixo ou sorteado. O padrão vem de `profile.sectionBackdrop` e
+ * pode ser sobrescrito pela URL, pelo nome ou pela letra: `?backdrop=sparks` (ou `?backdrop=D`) vale
+ * para todas as seções, e `?backdrop-about=`, `?backdrop-projects=` e `?backdrop-education=` para uma só.
  */
 @Injectable({ providedIn: 'root' })
 export class SectionBackdropService {
   private readonly document = inject(DOCUMENT);
+  /** Sorteada uma vez por carregamento: trocar uma seção não embaralha as outras. */
+  private readonly order = shuffledBackdrops();
 
-  readonly choice = signal<SectionBackdropChoice>(this.initialChoice());
+  readonly choices = signal<SectionBackdropChoices>(this.initialChoices());
 
-  /** O computed guarda o resultado: só há novo sorteio quando a página recarrega ou a escolha muda. */
-  readonly variants = computed<SectionBackdrops>(() => {
-    const choice = this.choice();
-    return choice === 'random' ? drawBackdrops() : [choice, choice, choice];
-  });
+  readonly variants = computed<SectionBackdrops>(() =>
+    drawBackdrops(
+      this.choices().map((choice) => (choice === RANDOM.id ? null : choice)),
+      this.order,
+    ),
+  );
 
-  private initialChoice(): SectionBackdropChoice {
-    const param = new URLSearchParams(this.document.location?.search ?? '').get('backdrop');
-    if (param === RANDOM.id) return param;
-    const match = SECTION_BACKDROPS.find(({ id, letter }) => id === param || letter === param?.toUpperCase());
-    return match?.id ?? profile.sectionBackdrop;
+  choose(slot: BackdropSlot, choice: SectionBackdropChoice): void {
+    this.choices.update((current) => {
+      const next: [SectionBackdropChoice, SectionBackdropChoice, SectionBackdropChoice] = [...current];
+      next[slot] = choice;
+      return next;
+    });
   }
+
+  private initialChoices(): SectionBackdropChoices {
+    const params = new URLSearchParams(this.document.location?.search ?? '');
+    const all = parse(params.get('backdrop')) ?? profile.sectionBackdrop;
+    const [about, projects, education] = BACKDROP_SECTIONS.map(
+      (section) => parse(params.get(`backdrop-${section}`)) ?? all,
+    );
+    return [about, projects, education];
+  }
+}
+
+function parse(param: string | null): SectionBackdropChoice | undefined {
+  if (param === RANDOM.id) return param;
+  return SECTION_BACKDROPS.find(({ id, letter }) => id === param || letter === param?.toUpperCase())?.id;
 }

@@ -1,5 +1,6 @@
 import { DOCUMENT, DestroyRef, Directive, ElementRef, afterRenderEffect, inject } from '@angular/core';
 import { MeshHoverService } from '../../../core/services/mesh-hover.service';
+import { ThemeService } from '../../../core/services/theme.service';
 import { MeshHoverVariant } from '../../../models/mesh-hover.model';
 import { CityEffect } from './city-effect';
 import { DetailEffect } from './detail-effect';
@@ -44,6 +45,7 @@ export class MeshHover {
   private readonly document = inject(DOCUMENT);
   private readonly window = this.document.defaultView;
   private readonly settings = inject(MeshHoverService);
+  private readonly theme = inject(ThemeService).theme;
 
   private layer?: HTMLElement;
   private effect?: MeshEffect;
@@ -61,6 +63,13 @@ export class MeshHover {
       this.settings.variant();
       this.reset();
       this.listen();
+    });
+    // Uma animação em andamento passa a usar as cores do tema novo.
+    afterRenderEffect(() => {
+      this.theme();
+      if (!this.effect?.readTheme) return;
+      this.effect.readTheme();
+      this.requestFrame();
     });
     inject(DestroyRef).onDestroy(() => this.reset());
   }

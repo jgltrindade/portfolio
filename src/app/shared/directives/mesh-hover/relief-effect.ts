@@ -83,6 +83,10 @@ export class ReliefEffect implements MeshEffect {
   }
 
   enter(): void {
+    this.readTheme();
+  }
+
+  readTheme(): void {
     const styles = getComputedStyle(this.layer);
     const color = (name: string) => styles.getPropertyValue(name).trim();
     this.colors = {
