@@ -91,10 +91,14 @@ As seções Sobre, Projetos e Formação têm um fundo animado de triângulos. P
 | M | `'whale'` | Baleia: atravessa a seção com o filhote, no meio do plâncton |
 | N | `'black-hole'` | Buraco negro: um disco gira em volta dele e curva a imagem de quem passa por trás |
 | O | `'jellyfish'` | Águas-vivas: atravessam a seção pulsando e acendem os tentáculos |
-| P | `'christmas'` | Natal: pinheiro com pisca-pisca e neve que se acumula em cima do conteúdo. Fica fora do sorteio comum: em dezembro, sempre aparece em uma das seções sorteadas; no resto do ano, só se for escolhido |
+| P | `'christmas'` | Natal: pinheiro com pisca-pisca e neve que se acumula em cima do conteúdo |
+| Q | `'gift'` | Natal: a seção vira um presente, com papel estampado, fita que se desenrola a partir de um laço de origami e um brilho que corre pela fita |
+| R | `'baubles'` | Natal: bolas espelhadas que descem penduradas por fios nas margens, giram e refletem a luz |
 | – | `'none'` | Sem fundo |
 
-Para comparar sem alterar o código, use o painel de estilos (`/?dev=true`) ou a URL: `/?backdrop=D` (ou `/?backdrop=sparks`) muda todas as seções, e `/?backdrop-about=`, `/?backdrop-projects=` e `/?backdrop-education=` mudam uma só; as demais continuam sorteadas. Os desenhos ficam em `src/app/shared/components/section-backdrop/`: B, C, D e G em `scenes.ts` (SVG); A e K em `orbit-scenes.ts`, M e N em `large-scenes.ts`, O em `jellyfish-scene.ts`, P em `christmas-scene.ts` e os demais em `canvas-scenes.ts` (canvas).
+Os fundos de Natal (P, Q e R) ficam fora do sorteio comum. Em dezembro, um deles, também sorteado, sempre aparece em uma das seções sorteadas, e nunca há mais de um na página; no resto do ano, só aparecem se forem escolhidos.
+
+Para comparar sem alterar o código, use o painel de estilos (`/?dev=true`) ou a URL: `/?backdrop=D` (ou `/?backdrop=sparks`) muda todas as seções, e `/?backdrop-about=`, `/?backdrop-projects=` e `/?backdrop-education=` mudam uma só; as demais continuam sorteadas. Os desenhos ficam em `src/app/shared/components/section-backdrop/`: B, C, D e G em `scenes.ts` (SVG); A e K em `orbit-scenes.ts`, M e N em `large-scenes.ts`, O em `jellyfish-scene.ts`, P em `christmas-scene.ts`, Q e R em `holiday-scenes.ts` e os demais em `canvas-scenes.ts` (canvas).
 
 ### Malha e mouse
 

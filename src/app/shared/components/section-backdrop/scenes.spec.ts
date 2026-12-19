@@ -8,21 +8,27 @@ const CONTENT: Box[] = [[100, 120, 700, 420]];
 /** Canvas de mentira que guarda os pontos traçados e as opacidades usadas. */
 function fakeCanvas() {
   const points: [number, number][] = [];
+  /** Quantos pontos tem cada forma traçada. */
+  const paths: number[] = [];
   const opacities: number[] = [];
   const noop = () => undefined;
   const context = {
     canvas: document.createElement('canvas'),
     fillStyle: '#000000',
-    lineTo: (x: number, y: number) => points.push([x, y]),
+    lineTo: (x: number, y: number) => {
+      points.push([x, y]);
+      paths[paths.length - 1]++;
+    },
+    beginPath: () => paths.push(0),
     set globalAlpha(value: number) {
       opacities.push(value);
     },
-    ...{ beginPath: noop, closePath: noop, fill: noop, stroke: noop },
+    ...{ closePath: noop, fill: noop, stroke: noop },
     createRadialGradient: () => ({ addColorStop: noop }),
     arc: noop,
     ...{ save: noop, restore: noop, translate: noop, rotate: noop, scale: noop },
   };
-  return { painter: new Painter(context as unknown as CanvasRenderingContext2D), points, opacities };
+  return { painter: new Painter(context as unknown as CanvasRenderingContext2D), points, paths, opacities };
 }
 
 describe('section backdrop scenes', () => {
@@ -112,6 +118,29 @@ describe('section backdrop scenes', () => {
     };
     expect(pile(0)).toBeGreaterThan(0);
     expect(pile(60_000)).toBeGreaterThan(pile(0) * 1.5);
+  });
+
+  it('should draw the Christmas backdrops only with triangles', () => {
+    for (const id of ['christmas', 'gift', 'baubles'] as const) {
+      for (const width of [1425, 375]) {
+        const { painter, paths } = fakeCanvas();
+        SCENES[id]({ width, height: 1200, slot: 1, content: () => CONTENT }).paint(painter, 20_000);
+        expect(paths.length).toBeGreaterThan(0);
+        expect(paths.every((count) => count === 3)).toBe(true);
+      }
+    }
+  });
+
+  it('should unroll the gift ribbon and drop the baubles, both off the content', () => {
+    for (const id of ['gift', 'baubles'] as const) {
+      const draw = (time: number) => {
+        const { painter, points } = fakeCanvas();
+        SCENES[id]({ width: 1425, height: 600, slot: 0, content: () => CONTENT }).paint(painter, time);
+        return points;
+      };
+      expect(draw(20_000).length).toBeGreaterThan(draw(300).length);
+      expect(draw(20_000).some(([x, y]) => x > 110 && x < 690 && y > 130 && y < 410)).toBe(false);
+    }
   });
 
   it('should keep the scattered triangles away from the content', () => {

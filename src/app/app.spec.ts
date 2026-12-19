@@ -4,6 +4,7 @@ import { HeroPhotoService } from './core/services/hero-photo.service';
 import { LanguageService } from './core/services/language.service';
 import { MeshHoverService } from './core/services/mesh-hover.service';
 import { SectionBackdropService } from './core/services/section-backdrop.service';
+import { isChristmasBackdrop } from './models/section-backdrop.model';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -137,10 +138,10 @@ describe('App', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     try {
       vi.setSystemTime(new Date(2026, 11, 24));
-      expect(TestBed.inject(SectionBackdropService).variants().filter((id) => id === 'christmas').length).toBe(1);
+      expect(TestBed.inject(SectionBackdropService).variants().filter(isChristmasBackdrop).length).toBe(1);
       TestBed.resetTestingModule();
       vi.setSystemTime(new Date(2026, 10, 24));
-      expect(TestBed.inject(SectionBackdropService).variants()).not.toContain('christmas');
+      expect(TestBed.inject(SectionBackdropService).variants().some(isChristmasBackdrop)).toBe(false);
     } finally {
       vi.useRealTimers();
     }

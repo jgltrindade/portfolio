@@ -17,7 +17,9 @@ export const SECTION_BACKDROPS = [
   { id: 'whale', letter: 'M', name: { pt: 'Baleia', en: 'Whale' } },
   { id: 'black-hole', letter: 'N', name: { pt: 'Buraco negro', en: 'Black hole' } },
   { id: 'jellyfish', letter: 'O', name: { pt: 'Águas-vivas', en: 'Jellyfish' } },
-  { id: 'christmas', letter: 'P', name: { pt: 'Natal', en: 'Christmas' } },
+  { id: 'christmas', letter: 'P', name: { pt: 'Natal: pinheiro', en: 'Christmas: tree' } },
+  { id: 'gift', letter: 'Q', name: { pt: 'Natal: presente', en: 'Christmas: gift' } },
+  { id: 'baubles', letter: 'R', name: { pt: 'Natal: enfeites', en: 'Christmas: baubles' } },
   { id: 'none', letter: '0', name: { pt: 'Sem fundo', en: 'No background' } },
 ] as const;
 
@@ -28,10 +30,13 @@ export type SectionBackdropChoice = SectionBackdropVariant | RandomChoice;
 export const GIANT_BACKDROPS: readonly SectionBackdropVariant[] = ['whale', 'black-hole', 'jellyfish'];
 
 /**
- * Fundo natalino: fica fora do sorteio comum. Em dezembro, o sorteio sempre o põe em uma das seções;
- * no resto do ano, só aparece se for escolhido (painel de estilos ou URL).
+ * Fundos natalinos: ficam fora do sorteio comum. Em dezembro, o sorteio sempre põe um deles, também
+ * sorteado, em uma das seções, e nunca mais de um na página; no resto do ano, só aparecem se forem
+ * escolhidos (painel de estilos ou URL).
  */
-export const CHRISTMAS_BACKDROP = 'christmas' satisfies SectionBackdropVariant;
+export const CHRISTMAS_BACKDROPS: readonly SectionBackdropVariant[] = ['christmas', 'gift', 'baubles'];
+export const isChristmasBackdrop = (id: SectionBackdropVariant | null): boolean =>
+  id !== null && CHRISTMAS_BACKDROPS.includes(id);
 export const isChristmasSeason = (today: Date): boolean => today.getMonth() === 11;
 
 /** Posição da seção na página: 0 = Sobre, 1 = Projetos, 2 = Formação. Varia o lado e o desenho. */

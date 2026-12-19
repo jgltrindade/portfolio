@@ -36,7 +36,8 @@ export const profile: Profile = {
   //   A 'arc' · B 'scatter' · C 'stream' · D 'sparks' · E 'tide' · F 'flock'
   //   G 'constellation' · H 'bunting' · I 'comets' · J 'helix' · K 'kaleidoscope' · L 'tumble'
   //   M 'whale' · N 'black-hole' · O 'jellyfish' (ocupam a seção inteira)
-  //   P 'christmas' (fora do sorteio comum: em dezembro, sempre aparece em uma das seções sorteadas)
+  //   P 'christmas' · Q 'gift' · R 'baubles' (Natal: fora do sorteio comum; em dezembro, um deles,
+  //   também sorteado, sempre aparece em uma das seções sorteadas)
   //   'none' (sem fundo)
   // Também é possível comparar via URL: ?backdrop=E
   sectionBackdrop: 'random',

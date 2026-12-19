@@ -1,6 +1,7 @@
 import { SectionBackdropVariant } from '../../../models/section-backdrop.model';
 import { Paint, bunting, comets, flock, helix, tide, tumble } from './canvas-scenes';
 import { christmas } from './christmas-scene';
+import { baubles, gift } from './holiday-scenes';
 import { TURN, animatedGroup, isFree, seededRandom, triangle } from './geometry';
 import { jellyfish } from './jellyfish-scene';
 import { blackHole, whale } from './large-scenes';
@@ -18,7 +19,7 @@ export interface SvgScene {
   createFrame?: (svg: SVGSVGElement) => Frame;
 }
 
-/** Desenho em canvas: muitas formas que mudam a cada quadro (canvas-scenes.ts, large-scenes.ts e jellyfish-scene.ts). */
+/** Desenho em canvas: muitas formas que mudam a cada quadro (canvas-scenes.ts e os demais arquivos *-scene(s).ts). */
 export interface CanvasScene {
   paint: Paint;
 }
@@ -224,4 +225,6 @@ export const SCENES = {
   'black-hole': onCanvas(blackHole),
   jellyfish: onCanvas(jellyfish),
   christmas: onCanvas(christmas),
+  gift: onCanvas(gift),
+  baubles: onCanvas(baubles),
 } satisfies Record<Exclude<SectionBackdropVariant, 'none'>, (context: SceneContext) => Scene>;

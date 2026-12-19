@@ -1,11 +1,12 @@
 import { MESH_HOVERS, MeshHoverVariant } from '../../models/mesh-hover.model';
 import {
   BackdropSlot,
-  CHRISTMAS_BACKDROP,
+  CHRISTMAS_BACKDROPS,
   GIANT_BACKDROPS,
   SECTION_BACKDROPS,
   SectionBackdropVariant,
   SectionBackdrops,
+  isChristmasBackdrop,
   isChristmasSeason,
 } from '../../models/section-backdrop.model';
 
@@ -19,14 +20,24 @@ function shuffle<T>(items: readonly T[]): T[] {
   return result;
 }
 
-/** Os fundos do sorteio comum, em ordem aleatória. O Natal fica de fora: entra só por `christmasSlot`. */
+/** Os fundos do sorteio comum, em ordem aleatória. Os de Natal ficam de fora: entram só por `drawChristmas`. */
 export function shuffledBackdrops(): SectionBackdropVariant[] {
-  return shuffle(SECTION_BACKDROPS.map(({ id }) => id).filter((id) => id !== 'none' && id !== CHRISTMAS_BACKDROP));
+  return shuffle(SECTION_BACKDROPS.map(({ id }) => id).filter((id) => id !== 'none' && !isChristmasBackdrop(id)));
 }
 
-/** Em dezembro, a seção sorteada para o Natal; `null` no resto do ano. */
-export function christmasSlot(today = new Date()): BackdropSlot | null {
-  return isChristmasSeason(today) ? (Math.floor(Math.random() * 3) as BackdropSlot) : null;
+/** O fundo de Natal da visita e a seção dele. */
+export interface ChristmasDraw {
+  slot: BackdropSlot;
+  variant: SectionBackdropVariant;
+}
+
+/** Em dezembro, sorteia um dos fundos de Natal e a seção que o recebe; `null` no resto do ano. */
+export function drawChristmas(today = new Date()): ChristmasDraw | null {
+  if (!isChristmasSeason(today)) return null;
+  return {
+    slot: Math.floor(Math.random() * 3) as BackdropSlot,
+    variant: shuffle(CHRISTMAS_BACKDROPS)[0],
+  };
 }
 
 /**
@@ -34,17 +45,18 @@ export function christmasSlot(today = new Date()): BackdropSlot | null {
  * fundo que já está na página, e um dos gigantes só entra se ainda não houver nenhum.
  * Com a mesma `order`, trocar o fundo de uma seção só muda outra se as duas passarem a coincidir.
  *
- * Com `christmas`, o Natal entra nessa seção (ou na próxima sem fundo fixo), a não ser que já esteja na página.
+ * Com `christmas`, o fundo de Natal sorteado entra nessa seção (ou na próxima sem fundo fixo), a não
+ * ser que a página já tenha um fundo de Natal escolhido.
  */
 export function drawBackdrops(
   fixed: readonly (SectionBackdropVariant | null)[] = [null, null, null],
   order: readonly SectionBackdropVariant[] = shuffledBackdrops(),
-  christmas: BackdropSlot | null = christmasSlot(),
+  christmas: ChristmasDraw | null = drawChristmas(),
 ): SectionBackdrops {
   const slots = [...fixed];
-  if (christmas !== null && !slots.includes(CHRISTMAS_BACKDROP)) {
-    const free = [0, 1, 2].map((step) => (christmas + step) % 3).find((slot) => slots[slot] === null);
-    if (free !== undefined) slots[free] = CHRISTMAS_BACKDROP;
+  if (christmas !== null && !slots.some(isChristmasBackdrop)) {
+    const free = [0, 1, 2].map((step) => (christmas.slot + step) % 3).find((slot) => slots[slot] === null);
+    if (free !== undefined) slots[free] = christmas.variant;
   }
   const used = new Set(slots.filter((id) => id !== null));
   const isGiant = (id: SectionBackdropVariant) => GIANT_BACKDROPS.includes(id);
