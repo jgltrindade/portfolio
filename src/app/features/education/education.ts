@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { education, spokenLanguages } from '../../data/portfolio-content';
 import { SectionBackdrop } from '../../shared/components/section-backdrop/section-backdrop';
+import { SectionCrest } from '../../shared/components/section-crest/section-crest';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-education',
-  imports: [SectionBackdrop, SectionHeading, Reveal],
+  imports: [SectionBackdrop, SectionCrest, SectionHeading, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     @use 'mixins' as *;
@@ -60,6 +61,7 @@ import { Reveal } from '../../shared/directives/reveal';
     @let t = i18n.t();
     @let lang = i18n.lang();
     <section id="education" class="section backdrop-host" aria-labelledby="education-title">
+      <app-section-crest [seed]="5" />
       <app-section-backdrop [slot]="2" />
       <div class="container">
         <app-section-heading

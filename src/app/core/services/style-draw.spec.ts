@@ -65,10 +65,10 @@ describe('style draw', () => {
     const gift = { slot: 0, variant: 'gift' } as const;
     expect(drawBackdrops(['arc', null, 'sparks'], shuffledBackdrops(), gift)[1]).toBe('gift');
     expect(christmasCount(drawBackdrops(['arc', 'tide', 'sparks'], shuffledBackdrops(), gift))).toBe(0);
-    expect(drawBackdrops([null, 'baubles', null], shuffledBackdrops(), gift)).toEqual([
-      expect.not.stringMatching(/^(christmas|gift|baubles)$/),
-      'baubles',
-      expect.not.stringMatching(/^(christmas|gift|baubles)$/),
+    expect(drawBackdrops([null, 'sleigh', null], shuffledBackdrops(), gift)).toEqual([
+      expect.not.stringMatching(/^(christmas|gift|sleigh)$/),
+      'sleigh',
+      expect.not.stringMatching(/^(christmas|gift|sleigh)$/),
     ]);
     expect(drawOutOfSeason(['christmas', null, null])[0]).toBe('christmas');
     expect(christmasCount(drawOutOfSeason(['gift', null, null]))).toBe(1);

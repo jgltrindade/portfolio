@@ -121,7 +121,7 @@ describe('section backdrop scenes', () => {
   });
 
   it('should draw the Christmas backdrops only with triangles', () => {
-    for (const id of ['christmas', 'gift', 'baubles'] as const) {
+    for (const id of ['christmas', 'gift', 'sleigh'] as const) {
       for (const width of [1425, 375]) {
         const { painter, paths } = fakeCanvas();
         SCENES[id]({ width, height: 1200, slot: 1, content: () => CONTENT }).paint(painter, 20_000);
@@ -131,16 +131,23 @@ describe('section backdrop scenes', () => {
     }
   });
 
-  it('should unroll the gift ribbon and drop the baubles, both off the content', () => {
-    for (const id of ['gift', 'baubles'] as const) {
-      const draw = (time: number) => {
-        const { painter, points } = fakeCanvas();
-        SCENES[id]({ width: 1425, height: 600, slot: 0, content: () => CONTENT }).paint(painter, time);
-        return points;
-      };
-      expect(draw(20_000).length).toBeGreaterThan(draw(300).length);
-      expect(draw(20_000).some(([x, y]) => x > 110 && x < 690 && y > 130 && y < 410)).toBe(false);
-    }
+  it('should drop the little gifts on the floor of the gift backdrop', () => {
+    const onFloor = (time: number) => {
+      const { painter, points } = fakeCanvas();
+      SCENES.gift({ width: 1425, height: 600, slot: 0, content: () => CONTENT }).paint(painter, time);
+      return points.filter(([, y]) => y > 480).length;
+    };
+    expect(onFloor(300)).toBe(0);
+    expect(onFloor(20_000)).toBeGreaterThan(200);
+  });
+
+  it('should fly the sleigh across the section, in the middle of it on the still frame', () => {
+    const middle = (time: number) => {
+      const { painter, points } = fakeCanvas();
+      SCENES.sleigh({ width: 1425, height: 600, slot: 0, content: () => CONTENT }).paint(painter, time);
+      return points.filter(([x]) => x > 450 && x < 750).length;
+    };
+    expect(middle(20_000)).toBeGreaterThan(middle(26_000) + 200);
   });
 
   it('should keep the scattered triangles away from the content', () => {

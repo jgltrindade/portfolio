@@ -253,6 +253,10 @@ button {
 .section {
   padding-block: var(--space-section);
   border-top: var(--border-width) solid var(--color-border);
+  position: relative;
+  isolation: isolate;
+  background: var(--color-bg); /* cobre a seção anterior, que afunda por trás */
+  transition: background-color var(--dur) var(--ease);
 }
 
 .visually-hidden {
@@ -509,6 +513,56 @@ button {
   from {
     opacity: 0;
     transform: scale(0.94);
+  }
+}
+
+/* Transição entre as seções: a que sai afunda e escurece por trás da seguinte, que sobe com uma crista
+   de triângulos (app-section-crest). Acompanha a rolagem; sem suporte, fica só a crista. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section,
+    app-hero {
+      view-timeline: --section block;
+
+      > .container {
+        transform-origin: 50% calc(100% - 45vh);
+        animation: section-sink linear both;
+        animation-timeline: --section;
+        animation-range: exit 45% exit 100%;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: var(--mesh-inset, 0);
+        z-index: 1;
+        background: var(--color-mesh-pit);
+        pointer-events: none;
+        animation: section-dim linear both;
+        animation-timeline: --section;
+        animation-range: exit 40% exit 90%;
+      }
+
+      &.is-measuring > .container {
+        animation: none;
+      }
+    }
+  }
+}
+
+@keyframes section-sink {
+  to {
+    transform: translateY(10vh) scale(0.9);
+  }
+}
+
+@keyframes section-dim {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.8;
   }
 }
 

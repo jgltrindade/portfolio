@@ -2,13 +2,14 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { profile } from '../../data/portfolio-content';
 import { Icon } from '../../shared/components/icon/icon';
+import { SectionCrest } from '../../shared/components/section-crest/section-crest';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { MeshHover } from '../../shared/directives/mesh-hover/mesh-hover';
 import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-contact',
-  imports: [SectionHeading, Icon, MeshHover, Reveal],
+  imports: [SectionCrest, SectionHeading, Icon, MeshHover, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     @use 'mixins' as *;
@@ -78,6 +79,7 @@ import { Reveal } from '../../shared/directives/reveal';
   template: `
     @let t = i18n.t();
     <section id="contact" appMeshHover class="section mesh-bg mesh-bg--section" aria-labelledby="contact-title">
+      <app-section-crest [seed]="6" />
       <div class="container contact">
         <div>
           <app-section-heading

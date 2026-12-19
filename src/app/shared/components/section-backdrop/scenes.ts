@@ -1,7 +1,7 @@
 import { SectionBackdropVariant } from '../../../models/section-backdrop.model';
 import { Paint, bunting, comets, flock, helix, tide, tumble } from './canvas-scenes';
 import { christmas } from './christmas-scene';
-import { baubles, gift } from './holiday-scenes';
+import { gift, sleigh } from './holiday-scenes';
 import { TURN, animatedGroup, isFree, seededRandom, triangle } from './geometry';
 import { jellyfish } from './jellyfish-scene';
 import { blackHole, whale } from './large-scenes';
@@ -226,5 +226,5 @@ export const SCENES = {
   jellyfish: onCanvas(jellyfish),
   christmas: onCanvas(christmas),
   gift: onCanvas(gift),
-  baubles: onCanvas(baubles),
+  sleigh: onCanvas(sleigh),
 } satisfies Record<Exclude<SectionBackdropVariant, 'none'>, (context: SceneContext) => Scene>;

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { skills } from '../../data/portfolio-content';
+import { SectionCrest } from '../../shared/components/section-crest/section-crest';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { SkillTag } from '../../shared/components/skill-tag/skill-tag';
 import { TechIcon } from '../../shared/components/tech-icon/tech-icon';
@@ -9,7 +10,7 @@ import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-skills',
-  imports: [SectionHeading, SkillTag, TechIcon, MeshHover, Reveal],
+  imports: [SectionCrest, SectionHeading, SkillTag, TechIcon, MeshHover, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     @use 'mixins' as *;
@@ -66,6 +67,7 @@ import { Reveal } from '../../shared/directives/reveal';
   template: `
     @let t = i18n.t();
     <section id="skills" appMeshHover class="section mesh-bg mesh-bg--section" aria-labelledby="skills-title">
+      <app-section-crest [seed]="4" />
       <div class="container">
         <app-section-heading
           appReveal

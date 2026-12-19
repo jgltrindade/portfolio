@@ -11,6 +11,10 @@ const TONE_LEVELS = [1, 0.5, 0];
 /** Pincel dos fundos em canvas: triângulos nas cores do tema, em pixels da seção. */
 export class Painter {
   private tones: Rgb[] = [];
+  private background: Rgb = [0, 0, 0];
+  private pit: Rgb = [0, 0, 0];
+  /** Quanto o chão escurece, de 0 a 1, com a mesma sombra que escurece a seção que sai (--color-mesh-pit). */
+  groundShade = 0;
 
   constructor(readonly context: CanvasRenderingContext2D) {
     this.readTheme();
@@ -19,12 +23,15 @@ export class Painter {
   /** Chamado também quando o tema muda: o canvas não acompanha as variáveis do CSS. */
   readTheme(): void {
     const style = getComputedStyle(this.context.canvas);
-    this.tones = TONE_TOKENS.map((token) => {
+    const rgb = (token: string): Rgb => {
       // O canvas devolve qualquer cor opaca no formato #rrggbb.
       this.context.fillStyle = style.getPropertyValue(token).trim();
       const hex = String(this.context.fillStyle);
       return [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16)) as Rgb;
-    });
+    };
+    this.background = rgb('--color-bg');
+    this.pit = rgb('--color-mesh-pit');
+    this.tones = TONE_TOKENS.map(rgb);
   }
 
   /** Triângulo equilátero. Um em cada quatro é vazado; `flatten` estreita a forma, como se ela girasse. */
@@ -51,6 +58,18 @@ export class Painter {
     this.trace(points, true);
     this.context.globalAlpha = opacity;
     this.context.fillStyle = this.tone(level);
+    this.context.fill();
+  }
+
+  /** Cobre o que está atrás com a cor do fundo da página, escurecida por `groundShade`. */
+  ground(points: readonly Vertex[]): void {
+    this.trace(points, true);
+    this.context.globalAlpha = 1;
+    const shade = this.groundShade;
+    const [red, green, blue] = this.background.map((value, i) =>
+      Math.round(value + (this.pit[i] - value) * shade),
+    );
+    this.context.fillStyle = `rgb(${red} ${green} ${blue})`;
     this.context.fill();
   }
 

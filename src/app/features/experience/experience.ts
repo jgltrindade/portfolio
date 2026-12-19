@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { LanguageService } from '../../core/services/language.service';
 import { experiences } from '../../data/portfolio-content';
 import { resolveText } from '../../models/localized.model';
+import { SectionCrest } from '../../shared/components/section-crest/section-crest';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { SkillTag } from '../../shared/components/skill-tag/skill-tag';
 import { MeshHover } from '../../shared/directives/mesh-hover/mesh-hover';
@@ -10,7 +11,7 @@ import { formatYearMonth, isoYearMonth } from '../../shared/utils/period';
 
 @Component({
   selector: 'app-experience',
-  imports: [SectionHeading, SkillTag, MeshHover, Reveal],
+  imports: [SectionCrest, SectionHeading, SkillTag, MeshHover, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './experience.html',
   styleUrl: './experience.scss',

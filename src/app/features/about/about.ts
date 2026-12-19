@@ -3,12 +3,13 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { profile, spokenLanguages } from '../../data/portfolio-content';
 import { SectionBackdrop } from '../../shared/components/section-backdrop/section-backdrop';
+import { SectionCrest } from '../../shared/components/section-crest/section-crest';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-about',
-  imports: [SectionBackdrop, SectionHeading, LowerCasePipe, Reveal],
+  imports: [SectionBackdrop, SectionCrest, SectionHeading, LowerCasePipe, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     @use 'mixins' as *;
@@ -54,6 +55,7 @@ import { Reveal } from '../../shared/directives/reveal';
     @let t = i18n.t();
     @let lang = i18n.lang();
     <section id="about" class="section backdrop-host" aria-labelledby="about-title">
+      <app-section-crest [seed]="1" />
       <app-section-backdrop [slot]="0" />
       <div class="container about">
         <div>

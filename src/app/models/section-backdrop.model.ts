@@ -19,7 +19,7 @@ export const SECTION_BACKDROPS = [
   { id: 'jellyfish', letter: 'O', name: { pt: 'Águas-vivas', en: 'Jellyfish' } },
   { id: 'christmas', letter: 'P', name: { pt: 'Natal: pinheiro', en: 'Christmas: tree' } },
   { id: 'gift', letter: 'Q', name: { pt: 'Natal: presente', en: 'Christmas: gift' } },
-  { id: 'baubles', letter: 'R', name: { pt: 'Natal: enfeites', en: 'Christmas: baubles' } },
+  { id: 'sleigh', letter: 'R', name: { pt: 'Natal: trenó', en: 'Christmas: sleigh' } },
   { id: 'none', letter: '0', name: { pt: 'Sem fundo', en: 'No background' } },
 ] as const;
 
@@ -34,7 +34,7 @@ export const GIANT_BACKDROPS: readonly SectionBackdropVariant[] = ['whale', 'bla
  * sorteado, em uma das seções, e nunca mais de um na página; no resto do ano, só aparecem se forem
  * escolhidos (painel de estilos ou URL).
  */
-export const CHRISTMAS_BACKDROPS: readonly SectionBackdropVariant[] = ['christmas', 'gift', 'baubles'];
+export const CHRISTMAS_BACKDROPS: readonly SectionBackdropVariant[] = ['christmas', 'gift', 'sleigh'];
 export const isChristmasBackdrop = (id: SectionBackdropVariant | null): boolean =>
   id !== null && CHRISTMAS_BACKDROPS.includes(id);
 export const isChristmasSeason = (today: Date): boolean => today.getMonth() === 11;

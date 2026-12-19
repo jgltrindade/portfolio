@@ -89,8 +89,12 @@ export function isFree(boxes: readonly Box[], x: number, y: number, margin: numb
   );
 }
 
-/** Mede textos, cards, botões e imagens da seção, já na posição final da animação de surgimento. */
+/**
+ * Mede textos, cards, botões e imagens da seção, já na posição final da animação de surgimento e sem o
+ * deslocamento da transição entre as seções (`.is-measuring`, em styles.scss).
+ */
 export function measureContent(section: Element, origin: DOMRect): Box[] {
+  section.classList.add('is-measuring');
   const offsets = new Map<Element, DOMMatrix>();
   const toBox = (rect: DOMRect, element: Element): Box => {
     const reveal = element.closest('.reveal');
@@ -117,5 +121,6 @@ export function measureContent(section: Element, origin: DOMRect): Box[] {
     const rect = element.getBoundingClientRect();
     if (rect.width) boxes.push(toBox(rect, element));
   }
+  section.classList.remove('is-measuring');
   return boxes;
 }

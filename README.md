@@ -92,13 +92,17 @@ As seções Sobre, Projetos e Formação têm um fundo animado de triângulos. P
 | N | `'black-hole'` | Buraco negro: um disco gira em volta dele e curva a imagem de quem passa por trás |
 | O | `'jellyfish'` | Águas-vivas: atravessam a seção pulsando e acendem os tentáculos |
 | P | `'christmas'` | Natal: pinheiro com pisca-pisca e neve que se acumula em cima do conteúdo |
-| Q | `'gift'` | Natal: a seção vira um presente, com papel estampado, fita que se desenrola a partir de um laço de origami e um brilho que corre pela fita |
-| R | `'baubles'` | Natal: bolas espelhadas que descem penduradas por fios nas margens, giram e refletem a luz |
+| Q | `'gift'` | Natal: a seção vira um presente, com fita, laço e presentinhos que caem no chão e abrem a tampa soltando triângulos |
+| R | `'sleigh'` | Natal: as renas, com a do nariz que brilha na ponta, puxam o trenó do Papai Noel pela seção e deixam um rastro de pó de estrela |
 | – | `'none'` | Sem fundo |
 
 Os fundos de Natal (P, Q e R) ficam fora do sorteio comum. Em dezembro, um deles, também sorteado, sempre aparece em uma das seções sorteadas, e nunca há mais de um na página; no resto do ano, só aparecem se forem escolhidos.
 
 Para comparar sem alterar o código, use o painel de estilos (`/?dev=true`) ou a URL: `/?backdrop=D` (ou `/?backdrop=sparks`) muda todas as seções, e `/?backdrop-about=`, `/?backdrop-projects=` e `/?backdrop-education=` mudam uma só; as demais continuam sorteadas. Os desenhos ficam em `src/app/shared/components/section-backdrop/`: B, C, D e G em `scenes.ts` (SVG); A e K em `orbit-scenes.ts`, M e N em `large-scenes.ts`, O em `jellyfish-scene.ts`, P em `christmas-scene.ts`, Q e R em `holiday-scenes.ts` e os demais em `canvas-scenes.ts` (canvas).
+
+### Transição entre as seções
+
+Ao rolar, a seção que sai afunda e escurece, e a seguinte passa por cima dela. Na divisa, uma crista de triângulos cresce junto com a rolagem, sempre para dentro da seção com malha: sobe sobre a seção anterior quando ela tem malha, e desce do topo da seguinte quando a malha é dela. A crista fica em `src/app/shared/components/section-crest/` (`<app-section-crest [seed]="n" />`, em que `n` muda o relevo); o resto, em `src/styles.scss` (`section-sink` e `section-dim`, com animações de rolagem do CSS: nos navegadores sem suporte, fica só a crista). Com "reduzir movimento" ativado, a transição não aparece.
 
 ### Malha e mouse
 
