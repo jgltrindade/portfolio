@@ -69,7 +69,19 @@ export const experiences: Experience[] = [
     role: { pt: 'Analista de Desenvolvimento de Produtos Jr.', en: 'Junior Product Development Analyst' },
     start: { year: 2026, month: 12 },
     end: null,
-    technologies: [],
+    description: {
+      pt: 'Programação e testes de fechaduras inteligentes no ambiente de desenvolvimento da Tuya, com TypeScript, React e desenvolvimento assistido por IA. Gestão de TI no ambiente Microsoft.',
+      en: 'Program and test smart locks in the Tuya development environment, using TypeScript, React and AI-assisted development. Manage IT in the Microsoft environment.',
+    },
+    technologies: [
+      'TypeScript',
+      'React',
+      'Tuya',
+      { pt: 'Desenvolvimento assistido por IA', en: 'AI-assisted development' },
+      { pt: 'Testes de produto', en: 'Product testing' },
+      { pt: 'Gestão de TI', en: 'IT management' },
+      'Microsoft',
+    ],
   },
   {
     id: 'sensus',

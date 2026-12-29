@@ -155,14 +155,14 @@ describe('App', () => {
     expect([...backdrops].every((element) => element.getAttribute('aria-hidden') === 'true')).toBe(true);
   });
 
-  it('should show the current job first, without description or technology tags', async () => {
+  it('should show the current job first, with its description and technology tags', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const entry = (fixture.nativeElement as HTMLElement).querySelector('#experience .entry')!;
     expect(entry.textContent).toContain('Primebras');
     expect(entry.querySelector('.entry__period')?.textContent).toContain('Atual');
-    expect(entry.querySelector('.entry__desc')).toBeNull();
-    expect(entry.querySelector('.entry__tags')).toBeNull();
+    expect(entry.querySelector('.entry__desc')?.textContent).toContain('Tuya');
+    expect(entry.querySelectorAll('.entry__tags li').length).toBe(7);
   });
 
   it('should render six project cards with NAD last and no empty links', async () => {
