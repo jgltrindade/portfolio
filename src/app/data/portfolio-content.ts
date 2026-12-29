@@ -529,6 +529,90 @@ export const projects: Project[] = [
     demoUrl: 'https://jgltrindade.github.io/FornoHub/',
   },
   {
+    id: 'irrigaton',
+    // Capa e capturas: docs/portfolio/galeria do repositório, tiradas da demonstração (dados fictícios).
+    images: [
+      {
+        src: 'projects/irrigaton-capa.webp',
+        caption: { pt: 'Capa', en: 'Cover' },
+        alt: {
+          pt: 'Capa do IrrigaTON: cubos de terra com plantações, um deles sendo regado, ao lado do nome do projeto',
+          en: 'IrrigaTON cover: soil cubes with crops, one of them being watered, next to the project name',
+        },
+      },
+      {
+        src: 'projects/irrigaton-1.webp',
+        caption: { pt: 'Solos da fazenda', en: 'Farm plots' },
+        alt: {
+          pt: 'Painel do IrrigaTON com os solos das estufas, dois deles sendo regados, e a lista do que precisa de atenção',
+          en: 'IrrigaTON dashboard with the greenhouse plots, two of them being watered, and the list of what needs attention',
+        },
+      },
+      {
+        src: 'projects/irrigaton-2.webp',
+        caption: { pt: 'Página de um solo', en: 'Plot page' },
+        alt: {
+          pt: 'Estufa do tomate sendo regada no IrrigaTON, com os gráficos de umidade e de pH dos últimos 30 minutos',
+          en: 'Tomato greenhouse being watered in IrrigaTON, with moisture and pH charts for the last 30 minutes',
+        },
+      },
+      {
+        src: 'projects/irrigaton-3.webp',
+        caption: { pt: 'Consumo de água', en: 'Water usage' },
+        alt: {
+          pt: 'Painel do IrrigaTON com o consumo de água por dia e por setor ao lado dos solos',
+          en: 'IrrigaTON dashboard with water usage by day and by sector next to the plots',
+        },
+      },
+    ],
+    name: 'IrrigaTON',
+    category: {
+      pt: 'Irrigação inteligente / IoT',
+      en: 'Smart irrigation / IoT',
+    },
+    // README do repositório: todos os itens do Status concluídos, com sensores e irrigadores simulados.
+    // A demonstração no GitHub Pages usa uma fazenda simulada no navegador no lugar da API.
+    status: 'mvp-completed',
+    description: {
+      pt: 'Sistema de irrigação para uma fazenda: sensores de umidade e de pH, simulados, enviam leituras por MQTT, e a API cruza a umidade de cada solo com a previsão do tempo para decidir quando e quanto regar. O painel mostra tudo em tempo real.',
+      en: 'An irrigation system for a farm: simulated moisture and pH sensors send readings over MQTT, and the API combines each plot’s moisture with the weather forecast to decide when and how much to water. The dashboard shows everything in real time.',
+    },
+    highlights: [
+      {
+        // Funcionalidades conferidas no README do repositório.
+        kind: 'implemented',
+        items: {
+          pt: [
+            'Rega automática pela umidade média do solo e pela previsão de chuva (Open-Meteo), com limite diário por solo',
+            'Comandos de rega por MQTT, com confirmação do aparelho',
+            'Painel em tempo real com Server-Sent Events, histórico de umidade e de pH e consumo de água por solo e setor',
+            'Limites de umidade e de pH próprios de cada solo, com culturas prontas, e regas agendadas por solo ou setor',
+            'Broker com uma senha por aparelho, que só publica nos próprios tópicos, e testes automatizados nos pull requests',
+          ],
+          en: [
+            'Automatic watering based on average soil moisture and the rain forecast (Open-Meteo), with a daily limit per plot',
+            'Watering commands over MQTT, confirmed by the device',
+            'Real-time dashboard with Server-Sent Events, moisture and pH history, and water usage by plot and sector',
+            'Moisture and pH limits for each plot, with crop presets, and scheduled watering by plot or sector',
+            'Broker with one password per device, which can only publish to its own topics, and automated tests on pull requests',
+          ],
+        },
+      },
+    ],
+    technologies: [
+      'C# / .NET 10',
+      'ASP.NET Core',
+      'EF Core',
+      'MySQL',
+      'MQTT (Mosquitto)',
+      'Angular',
+      'Docker',
+      'xUnit',
+    ],
+    repositoryUrl: 'https://github.com/jgltrindade/irrigaTON',
+    demoUrl: 'https://jgltrindade.github.io/irrigaTON/',
+  },
+  {
     id: 'nad',
     // Capa: portfolio/00-capa.jpg. Capturas: portfolio/capturas/desktop-01-inicio, 02-oficina e 03-pranchas.
     images: [

@@ -63,7 +63,7 @@ const PT = {
     label: 'Projetos',
     title: 'Projetos em destaque.',
     intro:
-      'Seis projetos, do problema à aplicação funcionando. Cada card indica o estado real do projeto.',
+      'Sete projetos, do problema à aplicação funcionando. Cada card indica o estado real do projeto.',
     stack: 'Stack',
     repository: 'Repositório',
     demo: 'Ver aplicação',
@@ -196,7 +196,7 @@ const EN: UiText = {
     label: 'Projects',
     title: 'Featured projects.',
     intro:
-      'Six projects, from the problem to a working application. Each card shows the actual state of the project.',
+      'Seven projects, from the problem to a working application. Each card shows the actual state of the project.',
     stack: 'Stack',
     repository: 'Repository',
     demo: 'View app',

@@ -165,16 +165,17 @@ describe('App', () => {
     expect(entry.querySelectorAll('.entry__tags li').length).toBe(7);
   });
 
-  it('should render six project cards with NAD last and no empty links', async () => {
+  it('should render seven project cards with NAD last and no empty links', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const cards = compiled.querySelectorAll('app-project-card');
-    expect(cards.length).toBe(6);
+    expect(cards.length).toBe(7);
     expect(cards[2].textContent).toContain('Altum Morada');
     expect(cards[3].textContent).toContain('VagaAqui');
     expect(cards[4].textContent).toContain('FornoHub');
-    expect(cards[5].textContent).toContain('NAD');
+    expect(cards[5].textContent).toContain('IrrigaTON');
+    expect(cards[6].textContent).toContain('NAD');
     compiled.querySelectorAll('a').forEach((link) => {
       expect(link.getAttribute('href')).toBeTruthy();
       if (link.getAttribute('target') === '_blank') {
@@ -202,21 +203,21 @@ describe('App', () => {
     const positions = () =>
       [...root.querySelectorAll('.carousel__slide')].map((s) => s.getAttribute('data-position'));
 
-    expect(positions()).toEqual(['active', 'next', 'hidden', 'hidden', 'hidden', 'prev']);
+    expect(positions()).toEqual(['active', 'next', 'hidden', 'hidden', 'hidden', 'hidden', 'prev']);
     const cards = root.querySelectorAll('app-project-card');
     expect(cards[0].hasAttribute('inert')).toBe(false);
     expect(cards[1].hasAttribute('inert')).toBe(true);
 
     root.querySelector<HTMLButtonElement>('.carousel__arrow--next')!.click();
     await fixture.whenStable();
-    expect(positions()).toEqual(['prev', 'active', 'next', 'hidden', 'hidden', 'hidden']);
+    expect(positions()).toEqual(['prev', 'active', 'next', 'hidden', 'hidden', 'hidden', 'hidden']);
     expect(root.querySelectorAll('.carousel__dot')[1].getAttribute('aria-current')).toBe('true');
 
     // Circular: voltar duas vezes a partir do segundo leva ao último.
     root.querySelector<HTMLButtonElement>('.carousel__arrow--prev')!.click();
     root.querySelector<HTMLButtonElement>('.carousel__arrow--prev')!.click();
     await fixture.whenStable();
-    expect(positions()).toEqual(['next', 'hidden', 'hidden', 'hidden', 'prev', 'active']);
+    expect(positions()).toEqual(['next', 'hidden', 'hidden', 'hidden', 'hidden', 'prev', 'active']);
   });
 
   it('should let the links of the active project card open', async () => {
@@ -254,7 +255,7 @@ describe('App', () => {
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
     const galleries = [...root.querySelectorAll('app-project-gallery')];
-    expect(galleries.length).toBe(6);
+    expect(galleries.length).toBe(7);
     galleries.forEach((g, i) => {
       const images = [...g.querySelectorAll('img')];
       // O Mercado no Controle (segundo card) ainda não tem capa.
