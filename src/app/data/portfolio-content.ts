@@ -558,10 +558,10 @@ export const projects: Project[] = [
       },
       {
         src: 'projects/irrigaton-3.webp',
-        caption: { pt: 'Consumo de água', en: 'Water usage' },
+        caption: { pt: 'No celular', en: 'On mobile' },
         alt: {
-          pt: 'Painel do IrrigaTON com o consumo de água por dia e por setor ao lado dos solos',
-          en: 'IrrigaTON dashboard with water usage by day and by sector next to the plots',
+          pt: 'IrrigaTON em três telas de celular: os avisos da fazenda, a página inicial com os solos e a previsão de chuva',
+          en: 'IrrigaTON on three phone screens: the farm alerts, the home page with the plots, and the rain forecast',
         },
       },
     ],
