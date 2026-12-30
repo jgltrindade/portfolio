@@ -1,0 +1,75 @@
+@use 'mixins' as *;
+@use './triangle' as *;
+
+:host {
+  display: block;
+}
+
+.gallery {
+  @include md {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+}
+
+.gallery__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+
+  @include md {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+}
+
+.gallery__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--card-pad);
+  color: var(--color-muted);
+  font: 400 var(--fs-xs) / 1 var(--font-mono);
+
+  @include md {
+    min-height: 2.25rem;
+  }
+}
+
+.gallery__nav {
+  display: flex;
+  margin-right: -0.7rem;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-border-strong);
+    cursor: pointer;
+
+    &::before {
+      @include triangle(0.75rem);
+    }
+
+    &[aria-current] {
+      color: var(--color-accent);
+    }
+  }
+
+  @include md {
+    margin-right: -0.5rem;
+
+    button {
+      width: 1.75rem;
+      height: 2.25rem;
+    }
+  }
+}

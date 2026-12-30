@@ -84,6 +84,14 @@ const PT = {
       next: 'Próximo projeto',
       goTo: 'Ir para o projeto',
     },
+    blinds: {
+      label: 'Projetos',
+      intro: 'Sete projetos, do problema à aplicação funcionando.',
+      choose: 'Escolher projeto',
+      content: 'Conteúdo do projeto',
+      summary: 'Resumo',
+      highlights: 'O que foi feito',
+    },
     collapse: 'Ocultar detalhes',
     status: {
       planning: 'Em planejamento',
@@ -216,6 +224,14 @@ const EN: UiText = {
       prev: 'Previous project',
       next: 'Next project',
       goTo: 'Go to project',
+    },
+    blinds: {
+      label: 'Projects',
+      intro: 'Seven projects, from the problem to a working application.',
+      choose: 'Choose a project',
+      content: 'Project content',
+      summary: 'Summary',
+      highlights: 'What was done',
     },
     collapse: 'Hide details',
     status: {

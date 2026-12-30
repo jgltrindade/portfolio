@@ -1,0 +1,9 @@
+/// Marcador em forma de triângulo, para ::before.
+@mixin triangle($size: 0.55rem) {
+  content: '';
+  flex: none;
+  width: $size;
+  height: calc(#{$size} * 0.87);
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}

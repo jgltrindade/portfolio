@@ -29,6 +29,10 @@ npm start          # http://localhost:4200
 
 Com `?dev=true` na URL (ex.: `https://jgltrindade.github.io/portfolio/?dev=true`) aparece, no canto inferior esquerdo, um painel para escolher a malha, o fundo das seções e o topo com ou sem foto de perfil. Em `npm start` ele aparece sempre. As escolhas ficam na URL, valem ao recarregar e podem ser compartilhadas; o padrão do site continua sendo o de `portfolio-content.ts`.
 
+### Persianas (nova seção de projetos, em teste)
+
+Com `?projetos=persianas` na URL (ex.: `http://localhost:4200/?projetos=persianas#projects`), a seção de projetos troca o carrossel pelas Persianas: um projeto aberto e uma lâmina para cada um dos outros. Sem o parâmetro, o site continua com o carrossel e nem baixa o código novo. Fica em `src/app/features/projects/blinds/`.
+
 ## Testes e build
 
 ```bash

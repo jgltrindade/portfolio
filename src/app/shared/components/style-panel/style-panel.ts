@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
+import { isBlindsPreview } from '../../../core/blinds-preview';
 import { HeroVariantService } from '../../../core/services/hero-variant.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { MeshHoverService } from '../../../core/services/mesh-hover.service';
@@ -21,6 +22,7 @@ import {
   selector: 'app-style-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './style-panel.scss',
+  host: { '[class.is-raised]': 'raised' },
   template: `
     @let t = i18n.t().stylePanel;
     @let lang = i18n.lang();
@@ -72,6 +74,8 @@ import {
 export class StylePanel {
   private readonly window = inject(DOCUMENT).defaultView;
   protected readonly i18n = inject(LanguageService);
+  /** Acima da serra das Persianas, que no celular fica presa à base da tela. */
+  protected readonly raised = isBlindsPreview(inject(DOCUMENT));
 
   protected readonly meshHover = inject(MeshHoverService);
   protected readonly meshOptions = [RANDOM, ...MESH_HOVERS];
@@ -81,8 +85,8 @@ export class StylePanel {
   protected readonly hero = inject(HeroVariantService);
   protected readonly heroOptions = HERO_VARIANTS;
 
-  /** No celular começa recolhido, para não cobrir o conteúdo. */
-  protected readonly startsOpen = !!this.window?.matchMedia?.('(min-width: 48rem)').matches;
+  /** No celular e com as Persianas começa recolhido, para não cobrir o conteúdo. */
+  protected readonly startsOpen = !this.raised && !!this.window?.matchMedia?.('(min-width: 48rem)').matches;
 
   protected chooseMesh(id: string): void {
     this.meshHover.choice.set(id as MeshHoverChoice);

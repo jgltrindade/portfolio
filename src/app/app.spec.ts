@@ -296,4 +296,76 @@ describe('App', () => {
     expect(card.classList.contains('is-expanded')).toBe(true);
     expect(button.textContent).toContain('Ocultar detalhes');
   });
+
+  describe('with ?projetos=persianas', () => {
+    beforeEach(() => history.replaceState(null, '', '?projetos=persianas'));
+    afterEach(() => history.replaceState(null, '', location.pathname));
+
+    const render = async () => {
+      const fixture = TestBed.createComponent(App);
+      await fixture.whenStable();
+      await vi.waitUntil(() => {
+        fixture.detectChanges();
+        return fixture.nativeElement.querySelector('app-project-blinds .blade');
+      });
+      await fixture.whenStable();
+      const root = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('#projects')!;
+      const blades = [...root.querySelectorAll<HTMLButtonElement>('.blade')];
+      const title = () => root.querySelector('app-blind-card.is-active h3')!.textContent!.trim();
+      return { fixture, root, blades, title };
+    };
+
+    it('should replace the carousel with one open project and a blade per project', async () => {
+      const { root, blades, title } = await render();
+      expect(root.querySelector('app-project-carousel')).toBeNull();
+      expect(blades.map((b) => b.textContent!.trim())).toEqual([
+        'PsicoSaaS',
+        'Mercado no Controle',
+        'Altum Morada',
+        'VagaAqui',
+        'FornoHub',
+        'IrrigaTON',
+        'NAD',
+      ]);
+      expect(title()).toBe('PsicoSaaS');
+      expect(blades[0].getAttribute('aria-current')).toBe('true');
+    });
+
+    it('should open a project from its blade and with the arrow keys', async () => {
+      const { fixture, root, blades, title } = await render();
+      blades[4].click();
+      await fixture.whenStable();
+      expect(title()).toBe('FornoHub');
+      expect(root.querySelector('.blinds > [aria-live]')!.textContent).toContain('5 de 7: FornoHub');
+
+      const press = async (key: string) => {
+        root.querySelector('.blinds')!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+        await fixture.whenStable();
+      };
+      await press('ArrowRight');
+      await press('ArrowRight');
+      await press('ArrowRight'); // já é o último
+      expect(title()).toBe('NAD');
+      await press('ArrowLeft');
+      expect(title()).toBe('IrrigaTON');
+    });
+
+    it('should show the links before the summary and what was done in tabs', async () => {
+      const { fixture, root } = await render();
+      const card = root.querySelector('app-blind-card.is-active')!;
+      const links = card.querySelector('.card__links')!;
+      const tabs = card.querySelectorAll<HTMLButtonElement>('.card__tabs button');
+      expect(links.compareDocumentPosition(tabs[0])).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+      card.querySelectorAll('a').forEach((link) => {
+        expect(link.getAttribute('href')).toBeTruthy();
+        expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      });
+
+      tabs[1].click();
+      await fixture.whenStable();
+      expect(tabs[1].getAttribute('aria-pressed')).toBe('true');
+      expect(card.querySelector('.card')!.getAttribute('data-tab')).toBe('highlights');
+      expect(card.querySelectorAll('.card__highlights li').length).toBeGreaterThan(0);
+    });
+  });
 });
