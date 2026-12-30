@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
-import { isBlindsPreview } from '../../core/blinds-preview';
+import { readProjectsLayout } from '../../core/projects-layout';
 import { LanguageService } from '../../core/services/language.service';
 import { projects } from '../../data/portfolio-content';
 import { SectionBackdrop } from '../../shared/components/section-backdrop/section-backdrop';
@@ -7,11 +7,22 @@ import { SectionCrest } from '../../shared/components/section-crest/section-cres
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { Reveal } from '../../shared/directives/reveal';
 import { ProjectBlinds } from './blinds/project-blinds';
+import { ProjectDeck } from './deck/project-deck';
 import { ProjectCarousel } from './project-carousel';
+import { ProjectTuner } from './tuner/project-tuner';
 
 @Component({
   selector: 'app-projects',
-  imports: [SectionBackdrop, SectionCrest, SectionHeading, ProjectBlinds, ProjectCarousel, Reveal],
+  imports: [
+    SectionBackdrop,
+    SectionCrest,
+    SectionHeading,
+    ProjectBlinds,
+    ProjectCarousel,
+    ProjectDeck,
+    ProjectTuner,
+    Reveal,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     // Os cards laterais do carrossel passam um pouco das margens do conteúdo: sem rolagem lateral.
@@ -27,7 +38,7 @@ import { ProjectCarousel } from './project-carousel';
       }
     }
 
-    .blinds-placeholder {
+    .placeholder {
       min-height: 45rem;
     }
   `,
@@ -36,7 +47,7 @@ import { ProjectCarousel } from './project-carousel';
     <section
       id="projects"
       class="section backdrop-host"
-      [class.has-blinds]="blinds"
+      [class.has-blinds]="layout === 'blinds'"
       aria-labelledby="projects-title"
     >
       <app-section-crest [seed]="3" />
@@ -49,18 +60,35 @@ import { ProjectCarousel } from './project-carousel';
           [title]="t.projects.title"
           headingId="projects-title"
         >
-          {{ blinds ? t.projects.blinds.intro : t.projects.intro }}
+          {{ layout === 'carousel' ? t.projects.intro : t.projects.preview.intro }}
         </app-section-heading>
 
-        @if (blinds) {
-          <!-- Em teste: carregado só por quem abre com ?projetos=persianas. -->
-          @defer (on immediate) {
-            <app-project-blinds [projects]="projects" />
-          } @placeholder {
-            <div class="blinds-placeholder"></div>
+        <!-- Em teste: cada versão é carregada só por quem abre com ?projetos=nome (core/projects-layout.ts). -->
+        @switch (layout) {
+          @case ('blinds') {
+            @defer (on immediate) {
+              <app-project-blinds [projects]="projects" />
+            } @placeholder {
+              <div class="placeholder"></div>
+            }
           }
-        } @else {
-          <app-project-carousel [projects]="projects" [appReveal]="1" />
+          @case ('deck') {
+            @defer (on immediate) {
+              <app-project-deck [projects]="projects" />
+            } @placeholder {
+              <div class="placeholder"></div>
+            }
+          }
+          @case ('tuner') {
+            @defer (on immediate) {
+              <app-project-tuner [projects]="projects" />
+            } @placeholder {
+              <div class="placeholder"></div>
+            }
+          }
+          @default {
+            <app-project-carousel [projects]="projects" [appReveal]="1" />
+          }
         }
       </div>
     </section>
@@ -70,5 +98,5 @@ export class Projects {
   protected readonly i18n = inject(LanguageService);
   protected readonly projects = projects;
 
-  protected readonly blinds = isBlindsPreview(inject(DOCUMENT));
+  protected readonly layout = readProjectsLayout(inject(DOCUMENT));
 }

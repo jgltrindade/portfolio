@@ -84,13 +84,16 @@ const PT = {
       next: 'Próximo projeto',
       goTo: 'Ir para o projeto',
     },
-    blinds: {
+    // Persianas, Baralho e Sintonia: versões em teste desta seção.
+    preview: {
       label: 'Projetos',
       intro: 'Sete projetos, do problema à aplicação funcionando.',
       choose: 'Escolher projeto',
       content: 'Conteúdo do projeto',
       summary: 'Resumo',
       highlights: 'O que foi feito',
+      showScreens: 'Ver as telas',
+      showCover: 'Ver a capa',
     },
     collapse: 'Ocultar detalhes',
     status: {
@@ -225,13 +228,15 @@ const EN: UiText = {
       next: 'Next project',
       goTo: 'Go to project',
     },
-    blinds: {
+    preview: {
       label: 'Projects',
       intro: 'Seven projects, from the problem to a working application.',
       choose: 'Choose a project',
       content: 'Project content',
       summary: 'Summary',
       highlights: 'What was done',
+      showScreens: 'View screens',
+      showCover: 'View cover',
     },
     collapse: 'Hide details',
     status: {

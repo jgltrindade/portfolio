@@ -1,0 +1,128 @@
+@use 'mixins' as *;
+@use 'triangle' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+// Transparente, e não `visibility: hidden`: a Sintonia mede o texto das fichas escondidas.
+:host(:not(.is-active)) {
+  opacity: 0;
+}
+
+h3 {
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+}
+
+.category {
+  margin-top: var(--space-1);
+  color: var(--color-accent);
+  font-size: var(--fs-sm);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-4);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+
+  @include md {
+    gap: 0 var(--space-5);
+  }
+
+  button {
+    min-height: 2.75rem;
+    margin-bottom: calc(-1 * var(--border-width));
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--color-muted);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-text);
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--color-accent);
+      color: var(--color-text);
+    }
+  }
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  color: var(--color-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+
+  &::before {
+    @include triangle;
+    color: var(--color-accent);
+  }
+}
+
+.panes {
+  display: grid;
+  margin-top: var(--space-4);
+
+  > * {
+    display: grid;
+    grid-area: 1 / 1;
+    align-content: start;
+    min-width: 0;
+  }
+}
+
+:host([data-tab='summary']) .highlights,
+:host([data-tab='highlights']) .summary {
+  visibility: hidden;
+}
+
+.summary {
+  gap: var(--space-4);
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.highlights {
+  gap: 0.5rem;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+
+  li {
+    display: flex;
+    gap: 0.7rem;
+
+    &::before {
+      @include triangle(0.5rem);
+      margin-top: 0.45em;
+      color: var(--color-accent);
+    }
+  }
+}

@@ -1,0 +1,51 @@
+@let p = project();
+@let t = i18n.t();
+@let lang = i18n.lang();
+@let b = t.projects.preview;
+
+<h3 #heading [id]="headingId()" tabindex="-1">{{ i18n.text(p.name) }}</h3>
+<p class="category">{{ p.category[lang] }}</p>
+
+<div class="links">
+  @if (p.demoUrl) {
+    <a class="btn btn--primary btn--small" [href]="p.demoUrl" target="_blank" rel="noopener noreferrer">
+      {{ t.projects.demo }}
+      <span class="visually-hidden">{{ t.a11y.opensInNewTab }}</span>
+      <app-icon name="external" />
+    </a>
+  }
+  @if (p.repositoryUrl) {
+    <a class="btn btn--small" [href]="p.repositoryUrl" target="_blank" rel="noopener noreferrer">
+      <app-icon name="github" />
+      {{ t.projects.repository }}
+      <span class="visually-hidden">{{ t.a11y.opensInNewTab }}</span>
+    </a>
+  }
+</div>
+
+<div class="tabs" role="group" [attr.aria-label]="b.content">
+  <button type="button" [attr.aria-pressed]="tab() === 'summary'" (click)="tab.set('summary')">{{ b.summary }}</button>
+  <button type="button" [attr.aria-pressed]="tab() === 'highlights'" (click)="tab.set('highlights')">
+    {{ b.highlights }}
+  </button>
+  <p class="status">{{ t.projects.status[p.status] }}</p>
+</div>
+
+<!-- As duas abas ocupam o mesmo espaço: a altura não muda ao trocar. -->
+<div class="panes">
+  <div class="summary">
+    <p>{{ p.description[lang] }}</p>
+    <ul class="tags" role="list" [attr.aria-label]="t.projects.stack">
+      @for (tech of p.technologies; track tech) {
+        <li><app-skill-tag>{{ tech }}</app-skill-tag></li>
+      }
+    </ul>
+  </div>
+  <ul class="highlights" role="list">
+    @for (group of p.highlights; track group.kind) {
+      @for (item of group.items[lang]; track item) {
+        <li>{{ item }}</li>
+      }
+    }
+  </ul>
+</div>

@@ -421,4 +421,137 @@ describe('App', () => {
       expect(card.querySelectorAll('.card__highlights li').length).toBeGreaterThan(0);
     });
   });
+
+  describe.each([
+    { layout: 'baralho', selector: 'app-project-deck' },
+    { layout: 'sintonia', selector: 'app-project-tuner' },
+  ])('with ?projetos=$layout', ({ layout, selector }) => {
+    beforeEach(() => history.replaceState(null, '', `?projetos=${layout}`));
+    afterEach(() => history.replaceState(null, '', location.pathname));
+
+    const render = async () => {
+      const fixture = TestBed.createComponent(App);
+      await fixture.whenStable();
+      await vi.waitUntil(() => {
+        fixture.detectChanges();
+        return fixture.nativeElement.querySelector(`${selector} app-project-nav`);
+      });
+      await fixture.whenStable();
+      const root = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('#projects')!;
+      const sheets = [...root.querySelectorAll<HTMLElement>('app-project-sheet')];
+      const title = () => root.querySelector('app-project-sheet.is-active h3')!.textContent!.trim();
+      const click = async (element: Element | null) => {
+        (element as HTMLElement).click();
+        await fixture.whenStable();
+      };
+      const mark = (index: number) => root.querySelectorAll('app-project-nav .marks button')[index];
+      return { fixture, root, sheets, title, click, mark };
+    };
+
+    it('should replace the carousel with a sheet per project, one at a time', async () => {
+      const { root, sheets, title, mark } = await render();
+      expect(root.querySelector('app-project-carousel')).toBeNull();
+      expect(sheets.map((sheet) => sheet.querySelector('h3')!.textContent!.trim())).toEqual([
+        'PsicoSaaS',
+        'Mercado no Controle',
+        'Altum Morada',
+        'VagaAqui',
+        'FornoHub',
+        'IrrigaTON',
+        'NAD',
+      ]);
+      expect(title()).toBe('PsicoSaaS');
+      expect(sheets.filter((sheet) => !sheet.hasAttribute('inert')).length).toBe(1);
+      expect(mark(0).getAttribute('aria-current')).toBe('true');
+    });
+
+    it('should go around the projects with the arrows, the marks and the keyboard', async () => {
+      const { fixture, root, title, click, mark } = await render();
+      await click(root.querySelector('app-project-nav .arrow'));
+      expect(title()).toBe('NAD');
+      await click(root.querySelector('app-project-nav .arrow:last-child'));
+      expect(title()).toBe('PsicoSaaS');
+      await click(mark(4));
+      expect(title()).toBe('FornoHub');
+      expect(mark(4).getAttribute('aria-current')).toBe('true');
+      expect(root.querySelector(`${selector} [aria-live="polite"].visually-hidden`)!.textContent).toContain(
+        '5 de 7: FornoHub',
+      );
+
+      root.querySelector(selector)!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+      await fixture.whenStable();
+      expect(title()).toBe('IrrigaTON');
+    });
+
+    it('should show the links before the summary and what was done in tabs', async () => {
+      const { root, sheets, click, mark } = await render();
+      const links = sheets[0].querySelector('.links')!;
+      const tabs = sheets[0].querySelectorAll('.tabs button');
+      expect(links.compareDocumentPosition(tabs[0])).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+      root.querySelectorAll('app-project-sheet a').forEach((link) => {
+        expect(link.getAttribute('href')).toBeTruthy();
+        expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      });
+
+      await click(tabs[1]);
+      expect(sheets[0].getAttribute('data-tab')).toBe('highlights');
+      expect(sheets[0].querySelectorAll('.highlights li').length).toBeGreaterThan(0);
+      // Ao voltar ao projeto, a ficha recomeça pelo resumo.
+      await click(mark(1));
+      await click(mark(0));
+      expect(sheets[0].getAttribute('data-tab')).toBe('summary');
+    });
+
+    it('should move the focus to the new project when its sheet had it', async () => {
+      const { fixture, root, sheets } = await render();
+      document.body.append(fixture.nativeElement);
+      const link = sheets[0].querySelector('a')!;
+      link.focus();
+      link.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(root.querySelector('#project-mercado-no-controle'));
+    });
+  });
+
+  describe('deck of projects', () => {
+    beforeEach(() => history.replaceState(null, '', '?projetos=baralho'));
+    afterEach(() => history.replaceState(null, '', location.pathname));
+
+    it('should turn the top card over to show the other screens', async () => {
+      const fixture = TestBed.createComponent(App);
+      await vi.waitUntil(() => {
+        fixture.detectChanges();
+        return fixture.nativeElement.querySelector('app-project-deck .is-top');
+      });
+      const root = (fixture.nativeElement as HTMLElement).querySelector('app-project-deck')!;
+      const top = () => root.querySelector('.card.is-top')!;
+      const button = root.querySelector<HTMLButtonElement>('.deck__controls > .btn')!;
+      expect(button.textContent!.trim()).toBe('Ver as telas');
+      expect(root.querySelectorAll('.card:not([inert])').length).toBe(1);
+
+      button.click();
+      await fixture.whenStable();
+      expect(button.textContent!.trim()).toBe('Ver a capa');
+      expect(top().classList.contains('is-flipped')).toBe(true);
+      expect(top().querySelector('.card__front')!.getAttribute('aria-hidden')).toBe('true');
+      expect(top().querySelectorAll('.card__back:not([aria-hidden]) img').length).toBe(3);
+
+      // O próximo projeto começa pela capa.
+      root.querySelector<HTMLButtonElement>('app-project-nav .arrow:last-child')!.click();
+      await fixture.whenStable();
+      expect(root.querySelector('.is-flipped')).toBeNull();
+      expect(top().querySelector('.card__front')!.getAttribute('aria-hidden')).toBeNull();
+    });
+  });
+
+  it('should keep the carousel for an unknown value of ?projetos', async () => {
+    history.replaceState(null, '', '?projetos=constructor');
+    try {
+      const fixture = TestBed.createComponent(App);
+      await fixture.whenStable();
+      expect(fixture.nativeElement.querySelector('app-project-carousel')).not.toBeNull();
+    } finally {
+      history.replaceState(null, '', location.pathname);
+    }
+  });
 });

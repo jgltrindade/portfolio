@@ -29,9 +29,17 @@ npm start          # http://localhost:4200
 
 Com `?dev=true` na URL (ex.: `https://jgltrindade.github.io/portfolio/?dev=true`) aparece, no canto inferior esquerdo, um painel para escolher a malha, o fundo das seções e o topo com ou sem foto de perfil. Em `npm start` ele aparece sempre. As escolhas ficam na URL, valem ao recarregar e podem ser compartilhadas; o padrão do site continua sendo o de `portfolio-content.ts`.
 
-### Persianas (nova seção de projetos, em teste)
+### Novas seções de projetos (em teste)
 
-Com `?projetos=persianas` na URL (ex.: `http://localhost:4200/?projetos=persianas#projects`), a seção de projetos troca o carrossel pelas Persianas: um projeto aberto e uma lâmina para cada um dos outros. As imagens do projeto aberto trocam sozinhas a cada 5 s (pausam com o mouse em cima). Sem o parâmetro, o site continua com o carrossel e nem baixa o código novo. Fica em `src/app/features/projects/blinds/`.
+O parâmetro `projetos` na URL troca o carrossel por uma das versões em teste (ex.: `http://localhost:4200/?projetos=baralho#projects`):
+
+| Valor | Versão | Pasta em `src/app/features/projects/` |
+| --- | --- | --- |
+| `persianas` | Um projeto aberto e uma lâmina para cada um dos outros. | `blinds/` |
+| `baralho` | Um monte de cartas: a de cima é jogada para o lado e, virada, mostra as outras telas do projeto. | `deck/` |
+| `sintonia` | Um rádio em que cada projeto é uma estação. Fora dela, a tela e o texto viram chiado de triângulos. | `tuner/` |
+
+Nas Persianas e na Sintonia, as imagens do projeto trocam sozinhas a cada 5 s (pausam com o mouse em cima). O Baralho e a Sintonia dividem as peças de `shared/`. Sem o parâmetro, o site continua com o carrossel e nem baixa o código das outras versões. Os nomes ficam em `src/app/core/projects-layout.ts`.
 
 ## Testes e build
 

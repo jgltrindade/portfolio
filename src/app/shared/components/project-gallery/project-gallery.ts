@@ -10,6 +10,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   signal,
 } from '@angular/core';
 import { LanguageService } from '../../../core/services/language.service';
@@ -113,7 +114,8 @@ export class ProjectGallery {
   /** Troca a imagem sozinha a cada 5 s. */
   readonly autoplay = input(false, { transform: booleanAttribute });
 
-  protected readonly index = signal(0);
+  /** Imagem na tela. Volta à primeira quando a galeria passa a mostrar outro projeto. */
+  readonly index = linkedSignal({ source: this.images, computation: () => 0 });
   protected readonly hovered = signal(false);
   protected readonly focused = signal(false);
   private readonly onScreen = signal(false);

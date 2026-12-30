@@ -1,5 +1,5 @@
 @use 'mixins' as *;
-@use './triangle' as *;
+@use 'triangle' as *;
 
 :host {
   display: block;

@@ -1,0 +1,64 @@
+@use 'mixins' as *;
+@use 'triangle' as *;
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+button {
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  padding: 0;
+  cursor: pointer;
+}
+
+.arrow {
+  width: 2.75rem;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+}
+
+.marks {
+  display: flex;
+
+  button {
+    // Encolhe quando há muitos projetos, para caber em uma linha no celular.
+    width: clamp(1.15rem, 0.6rem + 3.6vw, 1.5rem);
+    border: 0;
+    background: none;
+    color: var(--color-border-strong);
+
+    @include md {
+      width: 1.9rem;
+    }
+
+    &::before {
+      @include triangle(0.75rem);
+      transition: transform 0.3s var(--ease);
+    }
+
+    &:hover {
+      color: var(--color-text);
+    }
+
+    &[aria-current] {
+      color: var(--color-accent);
+
+      &::before {
+        transform: scale(1.35);
+      }
+    }
+  }
+}

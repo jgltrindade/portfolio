@@ -68,7 +68,7 @@ const PHONE_TIPS: TipsStyle = {
     '(keydown.arrowright)': 'go(active() + 1)',
   },
   template: `
-    @let b = i18n.t().projects.blinds;
+    @let b = i18n.t().projects.preview;
     <div
       class="blinds"
       role="region"
