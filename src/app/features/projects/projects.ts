@@ -61,6 +61,9 @@ import { ProjectTuner } from './tuner/project-tuner';
           headingId="projects-title"
         >
           {{ layout() === 'carrossel' ? t.projects.intro : t.projects.preview.intro }}
+          @if (layout() === 'persianas') {
+            {{ t.projects.preview.blindsHint }}
+          }
         </app-section-heading>
 
         <!-- Em teste: cada versão é carregada só quando é escolhida (ProjectsLayoutService). -->

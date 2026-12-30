@@ -30,7 +30,8 @@ const AUTOPLAY_MS = 5000;
  * Com `autoplay`, a imagem do projeto ativo troca sozinha enquanto está na tela. Espera com o mouse em cima
  * ou o foco do teclado dentro, e não roda para quem prefere menos movimento.
  *
- * A classe `is-fill` no elemento encaixa a galeria em um card sem padding, com a altura que ele definir.
+ * Classes no elemento: `is-fill` encaixa a galeria em um card sem padding, com a altura que ele definir;
+ * `is-clean` deixa só os indicadores e as setas (a legenda continua para leitores de tela).
  */
 @Component({
   selector: 'app-project-gallery',

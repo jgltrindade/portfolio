@@ -3,15 +3,24 @@
 // Espaço dos triângulos acima da serra no celular: mantenha igual a PHONE_TIPS.headroom.
 $phone-headroom: 24px;
 
+// Cores das lâminas: uma versão para cada tema. O canvas (blind-tips.ts) lê o preenchimento.
 :host {
+  --blade-fill: #47202d;
+  --blade-ink: #f3dfe3;
   display: block;
+}
+
+:host-context([data-theme='light']) {
+  --blade-fill: #ead3d8;
+  --blade-ink: #5e1427;
 }
 
 .blinds {
   --blade-w: 3.2rem;
   --blade-gap: 0.5rem;
-  --image-h: 19rem;
-  --image-h-short: 10.75rem;
+  // Maior que o espaço: a imagem encolhe até sobrar só o do texto.
+  --image-h: 27rem;
+  --image-h-short: 14.5rem;
   --card-pad: 1rem;
   --step: calc(var(--blade-w) + var(--blade-gap));
 
@@ -26,10 +35,13 @@ $phone-headroom: 24px;
     height: 50.5rem;
   }
 
+  @include lg {
+    --image-h-short: 17rem;
+  }
+
   @media (min-width: 68.75rem) {
     --blade-w: 4.6rem;
-    --image-h: 22.75rem;
-    --image-h-short: 14.75rem;
+    --image-h-short: 20.25rem;
   }
 }
 
@@ -179,7 +191,7 @@ $phone-headroom: 24px;
   padding: 0;
   border: 0;
   background: none;
-  color: #fff;
+  color: var(--blade-ink);
   cursor: pointer;
   pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
@@ -215,12 +227,21 @@ $phone-headroom: 24px;
     }
   }
 
+  &.is-active {
+    color: var(--color-accent-contrast);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-accent-contrast);
+    }
+  }
+
   &:focus-visible {
     outline: 0;
 
     .blade__name {
       text-decoration: underline;
-      text-underline-offset: 0.25em;
     }
   }
 
@@ -234,18 +255,16 @@ $phone-headroom: 24px;
 
 .blade__name {
   position: absolute;
-  bottom: 0.5rem;
+  bottom: 0.6rem;
   left: 50%;
-  max-height: 4.4rem;
+  max-height: 4.6rem;
   transform: translateX(-50%) rotate(180deg);
   writing-mode: vertical-rl;
-  font-size: 0.7rem;
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.15;
   text-align: left;
-  text-shadow:
-    0 0 3px rgb(35 8 15 / 0.95),
-    0 0 6px rgb(35 8 15 / 0.8);
+  transition: color 0.3s;
 
   @include md {
     bottom: 1.25rem;

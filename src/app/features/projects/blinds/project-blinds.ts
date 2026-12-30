@@ -17,6 +17,7 @@ import {
 } from '@angular/core';
 import { HEADER_BOTTOM_PX } from '../../../core/layout';
 import { LanguageService } from '../../../core/services/language.service';
+import { ThemeService } from '../../../core/services/theme.service';
 import { Project } from '../../../models/project.model';
 import { BlindCard } from './blind-card';
 import { BladeState, BlindTips, TipsStyle } from './blind-tips';
@@ -28,25 +29,9 @@ const MANY_PROJECTS = 8;
 /** Mesmo limite do mixin `below-md`. */
 const PHONE_QUERY = '(max-width: 47.98rem)';
 
-const DESKTOP_TIPS: TipsStyle = {
-  rows: 6,
-  headroom: 46,
-  colorShade: [
-    [0, 'rgb(35 8 15 / 0.92)'],
-    [1, 'rgb(35 8 15 / 0.25)'],
-  ],
-};
+const DESKTOP_TIPS: TipsStyle = { rows: 4, headroom: 46 };
 // Celular: a lâmina é baixa e o nome ocupa quase toda ela.
-const PHONE_TIPS: TipsStyle = {
-  rows: 4,
-  headroom: 24,
-  colorShade: [
-    [0, 'rgb(35 8 15 / 0.95)'],
-    [0.45, 'rgb(35 8 15 / 0.95)'],
-    [0.72, 'rgb(35 8 15 / 0.7)'],
-    [1, 'rgb(35 8 15 / 0)'],
-  ],
-};
+const PHONE_TIPS: TipsStyle = { rows: 2, headroom: 24 };
 
 /**
  * Persianas: o projeto aberto e, ao redor dele, uma lâmina para cada um dos outros, com a ponta se desfazendo
@@ -127,6 +112,7 @@ const PHONE_TIPS: TipsStyle = {
 })
 export class ProjectBlinds {
   protected readonly i18n = inject(LanguageService);
+  private readonly theme = inject(ThemeService).theme;
   protected readonly manyProjects = MANY_PROJECTS;
 
   readonly projects = input.required<Project[]>();
@@ -187,7 +173,8 @@ export class ProjectBlinds {
   protected heightOf(index: number): number {
     const distance = Math.abs(index - this.active());
     if (!distance) return 100;
-    return this.phone() ? Math.max(86, 98 - distance * 3) : Math.max(46, 97 - distance * 9);
+    // No celular, todas iguais: os nomes ficam alinhados e a escolhida se destaca.
+    return this.phone() ? 90 : Math.max(52, 94 - distance * 7);
   }
 
   protected onHover(index: number, event: PointerEvent): void {
@@ -247,6 +234,10 @@ export class ProjectBlinds {
       this.active();
       untracked(() => this.tips?.update(this.bladeStates()));
     });
+    afterRenderEffect(() => {
+      this.theme();
+      this.tips?.readColors();
+    });
     inject(DestroyRef).onDestroy(() => {
       resize.disconnect();
       this.tips?.destroy();
@@ -263,7 +254,6 @@ export class ProjectBlinds {
           canvas,
           width: canvas.parentElement!.offsetWidth,
           maxHeight,
-          image: this.projects()[i].images[0]?.src ?? '',
           seed: i + 1,
         })),
         this.phone() ? PHONE_TIPS : DESKTOP_TIPS,

@@ -5,7 +5,7 @@
 
 <article class="card" [attr.data-tab]="tab()" [attr.aria-labelledby]="headingId()">
   @if (p.images.length) {
-    <app-project-gallery class="is-fill" autoplay [images]="p.images" [active]="active()" />
+    <app-project-gallery class="is-fill is-clean" autoplay [images]="p.images" [active]="active()" />
   }
 
   <div class="card__body">

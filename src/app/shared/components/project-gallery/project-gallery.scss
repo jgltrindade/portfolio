@@ -173,6 +173,25 @@
   }
 }
 
+// Só a imagem, os indicadores e as setas. A legenda fica para leitores de tela.
+:host(.is-clean) {
+  position: relative;
+
+  .gallery__count {
+    display: none;
+  }
+
+  .gallery__caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gallery__track {
     transition: none;

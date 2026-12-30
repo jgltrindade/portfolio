@@ -1,14 +1,16 @@
 /**
- * Desenho das lâminas em canvas: o corpo é sólido e a ponta de cima é uma malha de triângulos que encolhe
- * e rareia; os mais altos se soltam, sobem girando, somem e nascem de novo. A lâmina escolhida se recompõe
- * e ganha as cores da imagem.
+ * Desenho das lâminas em canvas: o corpo é uma malha de triângulos em tons muito próximos, com linhas
+ * discretas entre eles, e na ponta de cima ela encolhe e rareia; alguns dos mais altos se soltam, sobem girando, somem
+ * e nascem de novo. A lâmina escolhida se recompõe e ganha a cor de destaque. As cores vêm do tema:
+ * --blade-fill e --color-accent-fill no fundo; as do texto e a de destaque, quase transparentes, nas linhas
+ * e nos tons.
  *
  * Só desenha enquanto está na tela; com "reduzir movimento", mostra um quadro parado.
  */
 export interface BladeState {
   /** Altura da lâmina, em pixels. */
   height: number;
-  /** Escolhida: ponta inteira e em cores. */
+  /** Escolhida: ponta inteira e na cor de destaque. */
   whole: boolean;
   /** À esquerda da escolhida: a inclinação da ponta sobe para a direita. */
   before: boolean;
@@ -19,8 +21,6 @@ export interface BladeOptions extends BladeState {
   width: number;
   /** Maior altura que a lâmina pode ter. */
   maxHeight: number;
-  /** Imagem do projeto; vazia, a lâmina fica lisa. */
-  image: string;
   seed: number;
 }
 
@@ -33,8 +33,9 @@ interface Triangle {
   t: number;
   size: number;
   alpha: number;
-  hollow: boolean;
   loose: boolean;
+  /** Posição em `TONES`; -1 para a cor pura. */
+  tone: number;
   /** Ciclo de se soltar (só nos `loose`). */
   phase: number;
   duration: number;
@@ -48,44 +49,46 @@ interface Blade extends BladeOptions {
   side: number;
   tip: number;
   triangles: Triangle[];
+  /** Linhas da malha e triângulos de cada tom, com a origem na linha em que a ponta começa. */
+  lines: Path2D;
+  tones: Path2D[];
   /** Valores mostrados, que seguem os de destino (`height`, `whole` e `tinted`). */
   shownHeight: number;
   shownWhole: number;
   shownColor: number;
   hovered: boolean;
-  gray?: CanvasPattern;
-  color?: CanvasPattern;
   idle: boolean;
 }
-
-type GradientStop = readonly [offset: number, color: string];
 
 export interface TipsStyle {
   /** Fileiras de triângulos na ponta. */
   rows: number;
   /** Espaço acima da lâmina, em pixels, para os triângulos que sobem. */
   headroom: number;
-  /** Degradê sobre a imagem em cores, da base ao topo. */
-  colorShade: readonly GradientStop[];
 }
 
 const MAX_PIXEL_RATIO = 2;
 const COLUMNS = 4;
+/** Opacidade das linhas do corpo: só uma textura, para não disputar com o nome. */
+const LINE_ALPHA = 0.085;
+/** Tons dos triângulos: uma cor bem transparente por cima do fundo, na lâmina normal e na escolhida. */
+const TONES = [
+  { color: 'line', alpha: 0.02, activeAlpha: 0.02 },
+  { color: 'line', alpha: 0.045, activeAlpha: 0.04 },
+  { color: 'accent', alpha: 0.055, activeAlpha: 0.06 },
+  { color: 'accent', alpha: 0.1, activeAlpha: 0.08 },
+] as const;
 /** Folga lateral do canvas, em pixels, para os triângulos que se afastam. */
 const SIDE_ROOM = 8;
 const SQRT3_2 = Math.sqrt(3) / 2;
 const FRAME_MS = 32;
 /** Instante mostrado com "reduzir movimento", em milissegundos. */
 const STILL_TIME = 2600;
-const FLAT_COLOR = '#4a1a28';
-const GRAY_SHADE: readonly GradientStop[] = [
-  [0, 'rgb(35 8 15 / 0.95)'],
-  [1, 'rgb(120 26 48 / 0.62)'],
-];
 
 export class BlindTips {
   private blades: Blade[] = [];
-  private readonly images = new Map<string, HTMLImageElement>();
+  private colors = { fill: '', active: '', line: '', activeLine: '', accent: '' };
+  private style?: TipsStyle;
   private readonly ratio: number;
   private readonly observer: IntersectionObserver;
   private frameId = 0;
@@ -94,13 +97,12 @@ export class BlindTips {
 
   constructor(
     private readonly window: Window & typeof globalThis,
-    host: Element,
+    private readonly host: Element,
   ) {
     this.ratio = Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio || 1);
     this.observer = new window.IntersectionObserver(
       (entries) => {
         this.visible = entries[entries.length - 1].isIntersecting;
-        if (this.visible) this.blades.forEach((blade) => this.loadImage(blade));
         this.schedule();
       },
       { rootMargin: '200px 0px' },
@@ -130,6 +132,7 @@ export class BlindTips {
         side,
         tip: side * SQRT3_2 * style.rows,
         triangles: [],
+        ...createTexture(option, side, style.rows),
         shownHeight: option.height,
         shownWhole: Number(option.whole),
         shownColor: Number(option.whole),
@@ -138,10 +141,22 @@ export class BlindTips {
       };
       blade.triangles = createMesh(blade, style.rows);
       this.blades.push(blade);
-      this.setTexture(blade, style);
-      if (this.visible) this.loadImage(blade);
     }
     this.style = style;
+    this.readColors();
+  }
+
+  /** Relê as cores do tema. */
+  readColors(): void {
+    const style = getComputedStyle(this.host);
+    this.colors = {
+      fill: style.getPropertyValue('--blade-fill').trim(),
+      active: style.getPropertyValue('--color-accent-fill').trim(),
+      line: style.getPropertyValue('--blade-ink').trim(),
+      activeLine: style.getPropertyValue('--color-accent-contrast').trim(),
+      accent: style.getPropertyValue('--color-accent-mid').trim(),
+    };
+    for (const blade of this.blades) blade.idle = false;
     this.schedule();
   }
 
@@ -158,7 +173,7 @@ export class BlindTips {
     this.schedule();
   }
 
-  /** Lâmina sob o mouse (ou com o foco): mostra as cores da imagem. */
+  /** Lâmina sob o mouse: ganha a cor de destaque. */
   hover(index: number, hovered: boolean): void {
     const blade = this.blades[index];
     if (!blade) return;
@@ -170,74 +185,6 @@ export class BlindTips {
     this.observer.disconnect();
     this.window.cancelAnimationFrame(this.frameId);
     this.blades = [];
-  }
-
-  private style?: TipsStyle;
-
-  private loadImage(blade: Blade): void {
-    if (!blade.image) return;
-    let image = this.images.get(blade.image);
-    if (!image) {
-      image = new this.window.Image();
-      image.src = blade.image;
-      this.images.set(blade.image, image);
-    } else if (image.complete) {
-      return; // já usada em setTexture
-    }
-    const loaded = image;
-    loaded.addEventListener(
-      'load',
-      () => {
-        if (!this.blades.includes(blade)) return;
-        this.setTexture(blade, this.style!);
-        this.schedule();
-      },
-      { once: true },
-    );
-  }
-
-  /** Preenchimentos da lâmina: a imagem em tons de vinho e em cores, já com o degradê. */
-  private setTexture(blade: Blade, style: TipsStyle): void {
-    const image = this.images.get(blade.image);
-    const ready = image?.complete && image.naturalWidth ? image : undefined;
-    blade.gray = this.createTexture(blade, style, GRAY_SHADE, ready, true);
-    blade.color = this.createTexture(blade, style, style.colorShade, ready, false);
-    blade.idle = false;
-  }
-
-  private createTexture(
-    { canvas, context }: Blade,
-    style: TipsStyle,
-    shade: readonly GradientStop[],
-    image: HTMLImageElement | undefined,
-    gray: boolean,
-  ): CanvasPattern | undefined {
-    const { width, height } = canvas;
-    const texture = canvas.ownerDocument.createElement('canvas');
-    texture.width = width;
-    texture.height = height;
-    const g = texture.getContext('2d');
-    if (!g) return undefined;
-    g.fillStyle = FLAT_COLOR;
-    g.fillRect(0, 0, width, height);
-    if (image) {
-      const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-      const w = image.naturalWidth * scale;
-      const h = image.naturalHeight * scale;
-      g.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
-      if (gray) {
-        // Em vez de `filter: grayscale()`, que o canvas do Safari não tem.
-        g.globalCompositeOperation = 'saturation';
-        g.fillStyle = '#808080';
-        g.fillRect(0, 0, width, height);
-        g.globalCompositeOperation = 'source-over';
-      }
-    }
-    const gradient = g.createLinearGradient(0, height, 0, style.headroom * this.ratio);
-    for (const [offset, color] of shade) gradient.addColorStop(offset, color);
-    g.fillStyle = gradient;
-    g.fillRect(0, 0, width, height);
-    return context.createPattern(texture, 'no-repeat') ?? undefined;
   }
 
   private schedule(): void {
@@ -274,34 +221,33 @@ export class BlindTips {
   }
 
   private paint(blade: Blade, now: number): void {
-    const { context: g, canvas, side, tip, gray, color, shownWhole, shownColor } = blade;
-    if (!gray || !color) return;
+    const { context: g, canvas, side, tip, shownWhole, shownColor } = blade;
     const r = this.ratio;
     const bottom = canvas.height / r;
     /** Linha em que o corpo termina e a malha começa. */
     const base = bottom - blade.shownHeight + tip;
     const solidTop = base - tip * shownWhole;
 
-    // Os preenchimentos estão em pixels do canvas: o desenho também, sem transformações.
+    // A cor de destaque entra por cima da normal, aos poucos.
     const fill = (alpha: number, draw: () => void) => {
       g.globalAlpha = alpha;
-      g.fillStyle = g.strokeStyle = gray;
+      g.fillStyle = this.colors.fill;
       draw();
       if (shownColor > 0) {
         g.globalAlpha = alpha * shownColor;
-        g.fillStyle = g.strokeStyle = color;
+        g.fillStyle = this.colors.active;
         draw();
       }
     };
 
     g.globalAlpha = 1;
     g.clearRect(0, 0, canvas.width, canvas.height);
-    fill(1, () => g.fillRect(SIDE_ROOM * r, solidTop * r, blade.width * r, (bottom - solidTop) * r));
-    if (shownWhole === 1) return;
+    // Um pixel por baixo da malha, para não aparecer a emenda.
+    const top = solidTop - 1;
+    fill(1, () => g.fillRect(SIDE_ROOM * r, top * r, blade.width * r, (bottom - top) * r));
 
-    g.lineWidth = 1.1 * r;
     // Os presos à lâmina são cortados nas laterais dela; os soltos podem passar um pouco.
-    for (const loose of [false, true]) {
+    const paintTriangles = (loose: boolean) => {
       g.save();
       if (!loose) {
         g.beginPath();
@@ -313,17 +259,67 @@ export class BlindTips {
         const pose = poseAt(triangle, now, blade.seed);
         if (!pose) continue;
         const points = corners(triangle.up, side * pose.scale, pose.angle);
-        fill(pose.alpha, () => {
+        const draw = () => {
           g.beginPath();
           for (const [x, y] of points) {
             g.lineTo((SIDE_ROOM + pose.x + x) * r, (base - pose.y + y) * r);
           }
           g.closePath();
-          if (triangle.hollow) g.stroke();
-          else g.fill();
-        });
+          g.fill();
+        };
+        fill(pose.alpha, draw);
+        if (loose && triangle.tone >= 0) this.tint(blade, triangle.tone, pose.alpha, draw);
       }
       g.restore();
+    };
+
+    if (shownWhole < 1) paintTriangles(false);
+    this.paintTexture(blade, base);
+    if (shownWhole < 1) paintTriangles(true);
+  }
+
+  /**
+   * Tons e linhas da lâmina, na mesma malha da ponta: entram nela por cima dos triângulos presos e, onde
+   * eles encolhem, as linhas viram as frestas.
+   */
+  private paintTexture(blade: Blade, base: number): void {
+    const { context: g, canvas, width, shownColor } = blade;
+    const r = this.ratio;
+    g.save();
+    g.beginPath();
+    g.rect(SIDE_ROOM * r, 0, width * r, canvas.height);
+    g.clip();
+    // Só sobre o que já foi pintado.
+    g.globalCompositeOperation = 'source-atop';
+    g.setTransform(r, 0, 0, r, SIDE_ROOM * r, base * r);
+    blade.tones.forEach((path, tone) => this.tint(blade, tone, 1, () => g.fill(path)));
+    g.lineWidth = 1;
+    g.strokeStyle = this.colors.line;
+    g.globalAlpha = LINE_ALPHA * (1 - shownColor);
+    g.stroke(blade.lines);
+    g.strokeStyle = this.colors.activeLine;
+    g.globalAlpha = LINE_ALPHA * shownColor;
+    g.stroke(blade.lines);
+    g.restore();
+  }
+
+  /** Aplica um tom por cima do fundo; na escolhida, todos são a cor do texto dela. */
+  private tint(
+    { context: g, shownColor }: Blade,
+    tone: number,
+    alpha: number,
+    draw: () => void,
+  ): void {
+    const { color, alpha: normal, activeAlpha } = TONES[tone];
+    if (shownColor < 1) {
+      g.fillStyle = this.colors[color];
+      g.globalAlpha = alpha * normal * (1 - shownColor);
+      draw();
+    }
+    if (shownColor > 0) {
+      g.fillStyle = this.colors.activeLine;
+      g.globalAlpha = alpha * activeAlpha * shownColor;
+      draw();
     }
   }
 
@@ -363,7 +359,7 @@ function poseAt(triangle: Triangle, now: number, seed: number) {
   let { x, y, alpha } = triangle;
   let angle = 0;
   const wave = 0.5 + 0.5 * Math.sin(now / 1300 + x * 0.09 - y * 0.12 + seed);
-  let scale = triangle.size * (1 - 0.16 * Math.min(1, Math.max(0, triangle.t - 0.1) * 3) * wave);
+  let scale = triangle.size * (1 - 0.1 * Math.min(1, Math.max(0, triangle.t - 0.4) * 3) * wave);
 
   if (triangle.loose) {
     const progress = (now / triangle.duration + triangle.phase) % 1;
@@ -400,12 +396,13 @@ function createMesh({ side, width, before, seed }: Blade, rows: number): Triangl
   const triangles: Triangle[] = [];
   for (let row = 0; row < rows; row++) {
     for (let column = -1; column <= COLUMNS * 2; column++) {
-      const up = (row + column) % 2 === 0;
+      const up = isUp(row, column);
       const x = ((column + 1) * side) / 2;
       const y = (row + (up ? 1 / 3 : 2 / 3)) * rowHeight;
       const slope = before ? 1 - x / width : x / width;
       const t = y / (rowHeight * rows) + slope * 0.36 - 0.12;
-      const [keep, hollow, tone, phase, speed, spin, drift] = Array.from({ length: 7 }, random);
+      const size = 1.08 - Math.max(0, t - 0.32) * 0.95;
+      const [keep, free, phase, speed, spin, drift] = Array.from({ length: 6 }, random);
       if (keep < (t - 0.5) * 0.9) continue;
       const inside = x - side / 2 > -0.5 && x + side / 2 < width + 0.5;
       if (t > 0.5 && !inside) continue;
@@ -414,12 +411,13 @@ function createMesh({ side, width, before, seed }: Blade, rows: number): Triangl
         y,
         up,
         t,
-        size: 0.93 - Math.max(0, t - 0.15) * 0.5,
-        alpha: t < 0.25 ? 1 : [1, 0.82, 0.62][Math.floor(tone * 3)],
-        hollow: t > 0.36 && hollow < 0.27,
-        loose: inside && t > 0.3,
+        // Colados ao corpo no começo, sem risco entre eles; mais acima, menores e com frestas.
+        size: size > 0.95 ? 1.08 : size,
+        alpha: 1,
+        loose: inside && t > 0.5 && free < 0.45,
+        tone: toneAt(seed, row, column),
         phase,
-        duration: (t > 0.5 ? 5200 : 11_000) + speed * 5000,
+        duration: 7000 + speed * 6000,
         spin: (spin - 0.5) * 2.4,
         drift: (drift - 0.5) * side * 1.1,
         rise: side * (1.3 + speed * 1.3),
@@ -427,6 +425,46 @@ function createMesh({ side, width, before, seed }: Blade, rows: number): Triangl
     }
   }
   return triangles;
+}
+
+/** Malha da lâmina inteira, da ponta até a base na maior altura. Fileiras negativas ficam abaixo da ponta. */
+function createTexture(
+  { width, maxHeight, seed }: BladeOptions,
+  side: number,
+  rows: number,
+): Pick<Blade, 'lines' | 'tones'> {
+  const rowHeight = side * SQRT3_2;
+  const lines = new Path2D();
+  const tones = TONES.map(() => new Path2D());
+  for (let row = rows - 1; row >= -Math.ceil(maxHeight / rowHeight); row--) {
+    const top = -(row + 1) * rowHeight;
+    const bottom = -row * rowHeight;
+    lines.moveTo(0, top);
+    lines.lineTo(width, top);
+    for (let column = -1; column < COLUMNS * 2; column++) {
+      const x = ((column + 1) * side) / 2;
+      const [tipY, baseY] = isUp(row, column) ? [top, bottom] : [bottom, top];
+      lines.moveTo(x, tipY);
+      lines.lineTo(x + side / 2, baseY);
+      const tone = toneAt(seed, row, column);
+      if (tone < 0) continue;
+      tones[tone].moveTo(x, tipY);
+      tones[tone].lineTo(x + side / 2, baseY);
+      tones[tone].lineTo(x - side / 2, baseY);
+      tones[tone].closePath();
+    }
+  }
+  return { lines, tones };
+}
+
+function isUp(row: number, column: number): boolean {
+  return (row + column) % 2 === 0;
+}
+
+/** Tom de um triângulo da malha: sorteado, mas sempre o mesmo. Um em cada cinco fica com a cor pura. */
+function toneAt(seed: number, row: number, column: number): number {
+  const noise = Math.sin(seed * 12.9898 + row * 78.233 + column * 37.719) * 43_758.5453;
+  return Math.floor((noise - Math.floor(noise)) * (TONES.length + 1)) - 1;
 }
 
 /** Sorteio que se repete: cada lâmina se desfaz sempre do mesmo jeito. */

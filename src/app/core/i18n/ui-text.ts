@@ -88,6 +88,7 @@ const PT = {
     preview: {
       label: 'Projetos',
       intro: 'Sete projetos, do problema à aplicação funcionando.',
+      blindsHint: 'Escolha um nome para abrir outro projeto.',
       choose: 'Escolher projeto',
       content: 'Conteúdo do projeto',
       summary: 'Resumo',
@@ -232,6 +233,7 @@ const EN: UiText = {
     preview: {
       label: 'Projects',
       intro: 'Seven projects, from the problem to a working application.',
+      blindsHint: 'Choose a name to open another project.',
       choose: 'Choose a project',
       content: 'Project content',
       summary: 'Summary',
