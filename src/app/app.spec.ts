@@ -121,6 +121,46 @@ describe('App', () => {
     history.replaceState(null, '', location.pathname);
   });
 
+  it('should change the projects section from the style panel and keep the choice in the URL', async () => {
+    history.replaceState(null, '', '?dev=true&projetos=constructor'); // valor desconhecido: carrossel
+    try {
+      const fixture = TestBed.createComponent(App);
+      await fixture.whenStable();
+      const root = fixture.nativeElement as HTMLElement;
+      const select = root.querySelector<HTMLSelectElement>('#style-projects-layout')!;
+      expect([...select.options].map((option) => option.textContent!.trim())).toEqual([
+        'Carrossel',
+        'Persianas',
+        'Baralho',
+        'Sintonia',
+      ]);
+      expect(select.value).toBe('carrossel');
+
+      const versions = {
+        persianas: 'app-project-blinds .blade',
+        baralho: 'app-project-deck .card',
+        sintonia: 'app-project-tuner .dial',
+        carrossel: 'app-project-carousel .carousel',
+      };
+      for (const [layout, selector] of Object.entries(versions)) {
+        select.value = layout;
+        select.dispatchEvent(new Event('change'));
+        await vi.waitUntil(() => {
+          fixture.detectChanges();
+          return root.querySelector(`#projects ${selector}`);
+        });
+        const shown = root.querySelectorAll(
+          'app-project-carousel, app-project-blinds, app-project-deck, app-project-tuner',
+        );
+        expect(shown.length).toBe(1);
+        expect(new URLSearchParams(location.search).get('projetos')).toBe(layout);
+        expect(root.querySelector('app-style-panel')!.classList.contains('is-raised')).toBe(layout === 'persianas');
+      }
+    } finally {
+      history.replaceState(null, '', location.pathname);
+    }
+  });
+
   it('should draw the styles once per page load', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
@@ -542,16 +582,5 @@ describe('App', () => {
       expect(root.querySelector('.is-flipped')).toBeNull();
       expect(top().querySelector('.card__front')!.getAttribute('aria-hidden')).toBeNull();
     });
-  });
-
-  it('should keep the carousel for an unknown value of ?projetos', async () => {
-    history.replaceState(null, '', '?projetos=constructor');
-    try {
-      const fixture = TestBed.createComponent(App);
-      await fixture.whenStable();
-      expect(fixture.nativeElement.querySelector('app-project-carousel')).not.toBeNull();
-    } finally {
-      history.replaceState(null, '', location.pathname);
-    }
   });
 });

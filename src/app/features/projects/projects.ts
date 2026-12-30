@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
-import { readProjectsLayout } from '../../core/projects-layout';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
+import { ProjectsLayoutService } from '../../core/services/projects-layout.service';
 import { projects } from '../../data/portfolio-content';
 import { SectionBackdrop } from '../../shared/components/section-backdrop/section-backdrop';
 import { SectionCrest } from '../../shared/components/section-crest/section-crest';
@@ -47,7 +47,7 @@ import { ProjectTuner } from './tuner/project-tuner';
     <section
       id="projects"
       class="section backdrop-host"
-      [class.has-blinds]="layout === 'blinds'"
+      [class.has-blinds]="layout() === 'persianas'"
       aria-labelledby="projects-title"
     >
       <app-section-crest [seed]="3" />
@@ -60,26 +60,26 @@ import { ProjectTuner } from './tuner/project-tuner';
           [title]="t.projects.title"
           headingId="projects-title"
         >
-          {{ layout === 'carousel' ? t.projects.intro : t.projects.preview.intro }}
+          {{ layout() === 'carrossel' ? t.projects.intro : t.projects.preview.intro }}
         </app-section-heading>
 
-        <!-- Em teste: cada versão é carregada só por quem abre com ?projetos=nome (core/projects-layout.ts). -->
-        @switch (layout) {
-          @case ('blinds') {
+        <!-- Em teste: cada versão é carregada só quando é escolhida (ProjectsLayoutService). -->
+        @switch (layout()) {
+          @case ('persianas') {
             @defer (on immediate) {
               <app-project-blinds [projects]="projects" />
             } @placeholder {
               <div class="placeholder"></div>
             }
           }
-          @case ('deck') {
+          @case ('baralho') {
             @defer (on immediate) {
               <app-project-deck [projects]="projects" />
             } @placeholder {
               <div class="placeholder"></div>
             }
           }
-          @case ('tuner') {
+          @case ('sintonia') {
             @defer (on immediate) {
               <app-project-tuner [projects]="projects" />
             } @placeholder {
@@ -97,6 +97,5 @@ import { ProjectTuner } from './tuner/project-tuner';
 export class Projects {
   protected readonly i18n = inject(LanguageService);
   protected readonly projects = projects;
-
-  protected readonly layout = readProjectsLayout(inject(DOCUMENT));
+  protected readonly layout = inject(ProjectsLayoutService).layout;
 }

@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
-import { readProjectsLayout } from '../../../core/projects-layout';
+import { ChangeDetectionStrategy, Component, DOCUMENT, computed, inject } from '@angular/core';
 import { HeroVariantService } from '../../../core/services/hero-variant.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { MeshHoverService } from '../../../core/services/mesh-hover.service';
+import { ProjectsLayoutService } from '../../../core/services/projects-layout.service';
 import { SectionBackdropService } from '../../../core/services/section-backdrop.service';
 import { HERO_VARIANTS, HeroVariant } from '../../../models/hero-variant.model';
 import { MESH_HOVERS, MeshHoverChoice } from '../../../models/mesh-hover.model';
+import { PROJECTS_LAYOUTS, ProjectsLayout } from '../../../models/projects-layout.model';
 import { RANDOM } from '../../../models/random-choice.model';
 import {
   BACKDROP_SECTIONS,
@@ -15,14 +16,14 @@ import {
 } from '../../../models/section-backdrop.model';
 
 /**
- * Painel para experimentar os estilos do site (malha, fundo de cada seção e foto), exibido com
+ * Painel para experimentar os estilos do site (malha, fundo de cada seção, foto e seção de projetos), exibido com
  * `?dev=true` na URL e em `ng serve`. As escolhas vão para a URL: valem ao recarregar e podem ser compartilhadas.
  */
 @Component({
   selector: 'app-style-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './style-panel.scss',
-  host: { '[class.is-raised]': 'raised' },
+  host: { '[class.is-raised]': 'raised()' },
   template: `
     @let t = i18n.t().stylePanel;
     @let lang = i18n.lang();
@@ -67,6 +68,15 @@ import {
             }
           </select>
         </span>
+
+        <label for="style-projects-layout">{{ t.projectsLayout }}</label>
+        <span class="select">
+          <select id="style-projects-layout" #layout (change)="chooseProjectsLayout(layout.value)">
+            @for (option of projectsLayoutOptions; track option.id) {
+              <option [value]="option.id" [selected]="option.id === projectsLayout()">{{ option.name[lang] }}</option>
+            }
+          </select>
+        </span>
       </div>
     </details>
   `,
@@ -74,9 +84,6 @@ import {
 export class StylePanel {
   private readonly window = inject(DOCUMENT).defaultView;
   protected readonly i18n = inject(LanguageService);
-  private readonly projectsLayout = readProjectsLayout(inject(DOCUMENT));
-  /** Acima da serra das Persianas, que no celular fica presa à base da tela. */
-  protected readonly raised = this.projectsLayout === 'blinds';
 
   protected readonly meshHover = inject(MeshHoverService);
   protected readonly meshOptions = [RANDOM, ...MESH_HOVERS];
@@ -85,10 +92,15 @@ export class StylePanel {
   protected readonly sections = BACKDROP_SECTIONS;
   protected readonly hero = inject(HeroVariantService);
   protected readonly heroOptions = HERO_VARIANTS;
+  protected readonly projectsLayout = inject(ProjectsLayoutService).layout;
+  protected readonly projectsLayoutOptions = PROJECTS_LAYOUTS;
+
+  /** Acima da serra das Persianas, que no celular fica presa à base da tela. */
+  protected readonly raised = computed(() => this.projectsLayout() === 'persianas');
 
   /** No celular e nas versões em teste dos projetos começa recolhido, para não cobrir o conteúdo. */
   protected readonly startsOpen =
-    this.projectsLayout === 'carousel' && !!this.window?.matchMedia?.('(min-width: 48rem)').matches;
+    this.projectsLayout() === 'carrossel' && !!this.window?.matchMedia?.('(min-width: 48rem)').matches;
 
   protected chooseMesh(id: string): void {
     this.meshHover.choice.set(id as MeshHoverChoice);
@@ -103,6 +115,11 @@ export class StylePanel {
   protected chooseHero(id: string): void {
     this.hero.variant.set(id as HeroVariant);
     this.saveInUrl('hero', id);
+  }
+
+  protected chooseProjectsLayout(id: string): void {
+    this.projectsLayout.set(id as ProjectsLayout);
+    this.saveInUrl('projetos', id);
   }
 
   private saveInUrl(name: string, value: string): void {

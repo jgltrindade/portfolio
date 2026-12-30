@@ -27,11 +27,11 @@ npm start          # http://localhost:4200
 
 ### Painel de estilos
 
-Com `?dev=true` na URL (ex.: `https://jgltrindade.github.io/portfolio/?dev=true`) aparece, no canto inferior esquerdo, um painel para escolher a malha, o fundo das seções e o topo com ou sem foto de perfil. Em `npm start` ele aparece sempre. As escolhas ficam na URL, valem ao recarregar e podem ser compartilhadas; o padrão do site continua sendo o de `portfolio-content.ts`.
+Com `?dev=true` na URL (ex.: `https://jgltrindade.github.io/portfolio/?dev=true`) aparece, no canto inferior esquerdo, um painel para escolher a malha, o fundo das seções, o topo com ou sem foto de perfil e a versão da seção de projetos. Em `npm start` ele aparece sempre. As escolhas ficam na URL, valem ao recarregar e podem ser compartilhadas; o padrão do site continua sendo o de `portfolio-content.ts`.
 
 ### Novas seções de projetos (em teste)
 
-O parâmetro `projetos` na URL troca o carrossel por uma das versões em teste (ex.: `http://localhost:4200/?projetos=baralho#projects`):
+O painel de estilos ou o parâmetro `projetos` na URL trocam o carrossel por uma das versões em teste (ex.: `http://localhost:4200/?projetos=baralho#projects`):
 
 | Valor | Versão | Pasta em `src/app/features/projects/` |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ O parâmetro `projetos` na URL troca o carrossel por uma das versões em teste (
 | `baralho` | Um monte de cartas: a de cima é jogada para o lado e, virada, mostra as outras telas do projeto. | `deck/` |
 | `sintonia` | Um rádio em que cada projeto é uma estação. Fora dela, a tela e o texto viram chiado de triângulos. | `tuner/` |
 
-Nas Persianas e na Sintonia, as imagens do projeto trocam sozinhas a cada 5 s (pausam com o mouse em cima). O Baralho e a Sintonia dividem as peças de `shared/`. Sem o parâmetro, o site continua com o carrossel e nem baixa o código das outras versões. Os nomes ficam em `src/app/core/projects-layout.ts`.
+Nas Persianas e na Sintonia, as imagens do projeto trocam sozinhas a cada 5 s (pausam com o mouse em cima). O Baralho e a Sintonia dividem as peças de `shared/`. Sem o parâmetro, o site continua com o carrossel e nem baixa o código das outras versões. A lista fica em `src/app/models/projects-layout.model.ts`.
 
 ## Testes e build
 

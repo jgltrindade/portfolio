@@ -139,6 +139,7 @@ const PT = {
     backdrop: 'Fundo',
     sections: { about: 'Sobre', projects: 'Projetos', education: 'Formação' },
     hero: 'Foto de perfil',
+    projectsLayout: 'Seção de projetos',
   },
 };
 
@@ -282,6 +283,7 @@ const EN: UiText = {
     backdrop: 'Background',
     sections: { about: 'About', projects: 'Projects', education: 'Education' },
     hero: 'Profile photo',
+    projectsLayout: 'Projects section',
   },
 };
 
