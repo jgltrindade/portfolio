@@ -17,7 +17,7 @@
 }
 
 // Computador: a altura do card é fixa. A imagem cede espaço quando o texto é mais longo.
-app-blind-gallery {
+app-project-gallery {
   @include md {
     flex: 0 1 var(--image-h);
     min-height: 0;

@@ -350,6 +350,59 @@ describe('App', () => {
       expect(title()).toBe('IrrigaTON');
     });
 
+    it('should change the image of the open project every 5 seconds', async () => {
+      // jsdom não tem IntersectionObserver: aqui, tudo está sempre na tela.
+      class VisibleObserver {
+        constructor(private readonly callback: (entries: { isIntersecting: boolean }[]) => void) {}
+        observe = () => this.callback([{ isIntersecting: true }]);
+        unobserve = () => undefined;
+        disconnect = () => undefined;
+      }
+      vi.stubGlobal('IntersectionObserver', VisibleObserver);
+      try {
+        const { fixture, root, blades } = await render();
+        const gallery = () => root.querySelector('app-blind-card.is-active app-project-gallery')!;
+        const caption = () => gallery().querySelector('.gallery__caption strong')!.textContent!.trim();
+        vi.useFakeTimers();
+        const wait = (ms: number) => {
+          vi.advanceTimersByTime(ms);
+          fixture.detectChanges();
+        };
+
+        // Uma troca manual recomeça a contagem.
+        gallery().querySelector<HTMLButtonElement>('.gallery__nav--next')!.click();
+        fixture.detectChanges();
+        expect(caption()).toBe('Painel da clínica');
+        wait(4900);
+        expect(caption()).toBe('Painel da clínica');
+        wait(200);
+        const third = caption();
+        expect(third).not.toBe('Painel da clínica');
+
+        // Com o mouse em cima, espera.
+        const pointer = (type: string) => {
+          gallery().dispatchEvent(Object.assign(new Event(type), { pointerType: 'mouse' }));
+          fixture.detectChanges();
+        };
+        pointer('pointerenter');
+        wait(12000);
+        expect(caption()).toBe(third);
+        pointer('pointerleave');
+        wait(5100);
+        expect(caption()).not.toBe(third);
+
+        // O projeto aberto depois começa pela primeira imagem e também troca.
+        blades[2].click();
+        fixture.detectChanges();
+        expect(caption()).toBe('Capa');
+        wait(5100);
+        expect(caption()).not.toBe('Capa');
+      } finally {
+        vi.useRealTimers();
+        vi.unstubAllGlobals();
+      }
+    });
+
     it('should show the links before the summary and what was done in tabs', async () => {
       const { fixture, root } = await render();
       const card = root.querySelector('app-blind-card.is-active')!;

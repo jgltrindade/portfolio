@@ -2,15 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, si
 import { LanguageService } from '../../../core/services/language.service';
 import { Project } from '../../../models/project.model';
 import { Icon } from '../../../shared/components/icon/icon';
+import { ProjectGallery } from '../../../shared/components/project-gallery/project-gallery';
 import { SkillTag } from '../../../shared/components/skill-tag/skill-tag';
-import { BlindGallery } from './blind-gallery';
 
 type Tab = 'summary' | 'highlights';
 
 /** Card aberto das Persianas: galeria, links e, em duas abas, o resumo com a stack e o que foi feito. */
 @Component({
   selector: 'app-blind-card',
-  imports: [BlindGallery, Icon, SkillTag],
+  imports: [Icon, ProjectGallery, SkillTag],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './blind-card.html',
   styleUrl: './blind-card.scss',

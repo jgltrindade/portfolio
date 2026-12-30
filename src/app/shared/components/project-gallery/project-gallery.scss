@@ -139,6 +139,40 @@
   }
 }
 
+// Encaixada em um card sem padding, que define a altura no computador.
+:host(.is-fill) {
+  .gallery {
+    gap: 0;
+  }
+
+  .gallery__frame {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .gallery__caption {
+    align-items: center;
+    min-height: 2.5rem;
+    padding-inline: var(--card-pad);
+  }
+
+  @include md {
+    .gallery {
+      grid-template-rows: minmax(0, 1fr) auto;
+      height: 100%;
+    }
+
+    .gallery__track,
+    .gallery__track img {
+      height: 100%;
+    }
+
+    .gallery__caption {
+      min-height: 2.25rem;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gallery__track {
     transition: none;

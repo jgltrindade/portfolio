@@ -31,7 +31,7 @@ Com `?dev=true` na URL (ex.: `https://jgltrindade.github.io/portfolio/?dev=true`
 
 ### Persianas (nova seção de projetos, em teste)
 
-Com `?projetos=persianas` na URL (ex.: `http://localhost:4200/?projetos=persianas#projects`), a seção de projetos troca o carrossel pelas Persianas: um projeto aberto e uma lâmina para cada um dos outros. Sem o parâmetro, o site continua com o carrossel e nem baixa o código novo. Fica em `src/app/features/projects/blinds/`.
+Com `?projetos=persianas` na URL (ex.: `http://localhost:4200/?projetos=persianas#projects`), a seção de projetos troca o carrossel pelas Persianas: um projeto aberto e uma lâmina para cada um dos outros. As imagens do projeto aberto trocam sozinhas a cada 5 s (pausam com o mouse em cima). Sem o parâmetro, o site continua com o carrossel e nem baixa o código novo. Fica em `src/app/features/projects/blinds/`.
 
 ## Testes e build
 
