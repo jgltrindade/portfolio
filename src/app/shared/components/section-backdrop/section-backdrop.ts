@@ -124,7 +124,7 @@ export class SectionBackdrop {
       width: rect.width,
       height: rect.height,
       slot: this.slot(),
-      content: () => measureContent(this.host.parentElement!, rect),
+      content: (within) => measureContent(this.host.parentElement!, rect, within),
     });
     if ('paint' in scene) {
       this.prepareCanvas(scene.paint, rect);

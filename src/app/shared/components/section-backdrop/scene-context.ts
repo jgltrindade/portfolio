@@ -6,8 +6,8 @@ export interface SceneContext {
   width: number;
   height: number;
   slot: BackdropSlot;
-  /** Áreas com conteúdo; chamada só pelos desenhos que desviam dele. */
-  content: () => Box[];
+  /** Áreas com conteúdo, de toda a seção ou só da parte com o seletor; chamada só pelos desenhos que desviam dele. */
+  content: (within?: string) => Box[];
 }
 
 const COMPACT_WIDTH = 768;

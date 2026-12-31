@@ -5,7 +5,8 @@ import { SceneContext, isCompact, seedFor } from './scene-context';
 
 /*
  * P · Natal: um pinheiro de triângulos na margem, com pisca-pisca em espiral e estrela no topo. A neve cai
- * pela seção e se acumula aos poucos em cima dos títulos, dos textos e dos cards, e num monte no chão.
+ * pela seção e se acumula aos poucos em cima dos títulos, dos textos e dos cards, e num monte no chão. Na seção
+ * de projetos, só o título e a introdução juntam neve: em cima dos projetos, ela atrapalhava.
  */
 
 const { sin, PI, sqrt } = Math;
@@ -13,6 +14,7 @@ const { sin, PI, sqrt } = Math;
 const BEHIND_CONTENT = 0.18;
 /** A partir desta altura, a seção ganha um segundo pinheiro, menor, no canto oposto. */
 const TALL_SECTION = 1000;
+const PROJECTS_SLOT = 1;
 /** Tempo até a neve acumulada chegar à altura máxima, em milissegundos. */
 const SNOWFALL = 40_000;
 
@@ -103,16 +105,18 @@ interface Ledge {
   room: number;
 }
 
-/** Trechos de borda de cima expostos: sem outra área logo acima. Cada um vira um montinho de neve. */
-function ledges(boxes: readonly Box[], minLength: number, step: number): Ledge[][] {
+/**
+ * Trechos expostos da borda de cima de `resting`: sem outra área (`boxes`) logo acima. Cada um vira um montinho
+ * de neve.
+ */
+function ledges(resting: readonly Box[], boxes: readonly Box[], minLength: number, step: number): Ledge[][] {
   const runs: Ledge[][] = [];
-  for (const box of boxes) {
-    const [left, top, right] = box;
+  for (const [left, top, right] of resting) {
     if (right - left < minLength || top < 24) continue;
     let run: Ledge[] = [];
     for (let x = left + step / 2; x <= right - step / 2; x += step) {
       const covered = boxes.some(
-        (other) => other !== box && other[0] <= x && other[2] >= x && other[1] < top - 2 && other[3] > top - 14,
+        (other) => other[0] <= x && other[2] >= x && other[1] < top - 2 && other[3] > top - 14,
       );
       if (!covered) {
         // Espaço livre acima: a neve não cresce por cima do que está logo acima.
@@ -131,6 +135,7 @@ function ledges(boxes: readonly Box[], minLength: number, step: number): Ledge[]
 export function christmas(context: SceneContext): Paint {
   const { width, height, slot, content } = context;
   const boxes = content();
+  const resting = slot === PROJECTS_SLOT ? content('app-section-heading') : boxes;
   const compact = isCompact(context);
   const free = clearanceMap(width, height, boxes);
   const shine = (x: number, y: number) => BEHIND_CONTENT + (1 - BEHIND_CONTENT) * free(x, y);
@@ -169,7 +174,7 @@ export function christmas(context: SceneContext): Paint {
   // Neve acumulada: montinhos nas bordas de cima do conteúdo e um monte no chão.
   const step = compact ? 4 : 5;
   const crumb = compact ? 2.3 : 3;
-  const piles = ledges(boxes, compact ? 90 : 120, step).map((run) => {
+  const piles = ledges(resting, boxes, compact ? 90 : 120, step).map((run) => {
     const peak = Math.min(compact ? 14 : 22, 5 + run.length * step * 0.04);
     const phase = random() * TURN;
     return run.map(({ x, top, room }, i) => {
@@ -226,7 +231,7 @@ export function christmas(context: SceneContext): Paint {
           const angle = -PI / 2 + turn + spin + (corner * TURN) / 3;
           return [star.x + star.radius * pulse * Math.cos(angle), star.y + star.radius * pulse * Math.sin(angle)];
         });
-        painter.fill(points, 1, 0.95);
+        painter.fill(points, 1, 0.95 * shine(star.x, star.y));
       }
     }
 

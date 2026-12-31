@@ -91,9 +91,12 @@ export function isFree(boxes: readonly Box[], x: number, y: number, margin: numb
 
 /**
  * Mede textos, cards, botões e imagens da seção, já na posição final da animação de surgimento e sem o
- * deslocamento da transição entre as seções (`.is-measuring`, em styles.scss).
+ * deslocamento da transição entre as seções (`.is-measuring`, em styles.scss). `within` limita a medição à
+ * parte da seção com esse seletor.
  */
-export function measureContent(section: Element, origin: DOMRect): Box[] {
+export function measureContent(section: Element, origin: DOMRect, within?: string): Box[] {
+  const root = within ? section.querySelector(within) : section;
+  if (!root) return [];
   section.classList.add('is-measuring');
   const offsets = new Map<Element, DOMMatrix>();
   const toBox = (rect: DOMRect, element: Element): Box => {
@@ -108,7 +111,7 @@ export function measureContent(section: Element, origin: DOMRect): Box[] {
   };
 
   const boxes: Box[] = [];
-  const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
   while (walker.nextNode()) {
     const node = walker.currentNode;
@@ -117,7 +120,7 @@ export function measureContent(section: Element, origin: DOMRect): Box[] {
     range.selectNodeContents(node);
     for (const rect of range.getClientRects()) if (rect.width) boxes.push(toBox(rect, parent));
   }
-  for (const element of section.querySelectorAll('article, button, img')) {
+  for (const element of root.querySelectorAll('article, button, img')) {
     const rect = element.getBoundingClientRect();
     if (rect.width) boxes.push(toBox(rect, element));
   }

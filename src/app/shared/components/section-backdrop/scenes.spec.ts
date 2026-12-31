@@ -120,6 +120,21 @@ describe('section backdrop scenes', () => {
     expect(pile(60_000)).toBeGreaterThan(pile(0) * 1.5);
   });
 
+  it('should keep the snow off the projects, but not off the heading of their section', () => {
+    // Entre os pinheiros, que ficam nas margens.
+    const heading: Box = [400, 100, 1000, 160];
+    const project: Box = [400, 300, 1000, 560];
+    const pileOn = (slot: 0 | 1, [left, top, right]: Box) => {
+      const { painter, points } = fakeCanvas();
+      const content = (within?: string) => (within ? [heading] : [heading, project]);
+      SCENES.christmas({ width: 1425, height: 600, slot, content }).paint(painter, 60_000);
+      return points.filter(([x, y]) => x > left + 20 && x < right - 20 && y > top - 20 && y < top).length;
+    };
+    expect(pileOn(0, project)).toBeGreaterThan(300);
+    expect(pileOn(1, project)).toBeLessThan(30); // só um ou outro floco que passa caindo
+    expect(pileOn(1, heading)).toBeGreaterThan(300);
+  });
+
   it('should draw the Christmas backdrops only with triangles', () => {
     for (const id of ['christmas', 'gift', 'sleigh'] as const) {
       for (const width of [1425, 375]) {

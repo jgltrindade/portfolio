@@ -34,8 +34,9 @@ export class Reveal {
       element.classList.add('reveal');
 
       const observer = new win.IntersectionObserver(
-        ([entry]) => {
-          if (!entry?.isIntersecting) return;
+        (entries) => {
+          // Com o navegador ocupado, "fora da tela" e "na tela" chegam juntos: ler só o primeiro esconderia o item.
+          if (!entries.some((entry) => entry.isIntersecting)) return;
           element.classList.add('is-revealed');
           observer.disconnect();
         },
