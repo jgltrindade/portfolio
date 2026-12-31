@@ -6,8 +6,14 @@ import { SectionBackdrop } from '../../shared/components/section-backdrop/sectio
 import { SectionCrest } from '../../shared/components/section-crest/section-crest';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { Reveal } from '../../shared/directives/reveal';
+import { ProjectApi } from './api/project-api';
 import { ProjectBlinds } from './blinds/project-blinds';
+import { ProjectBrand } from './brand/project-brand';
+import { ProjectCaption } from './caption/project-caption';
+import { ProjectCloseUp } from './close-up/project-close-up';
+import { ProjectCode } from './code/project-code';
 import { ProjectDeck } from './deck/project-deck';
+import { ProjectGrid } from './grid/project-grid';
 import { ProjectCarousel } from './project-carousel';
 import { ProjectTuner } from './tuner/project-tuner';
 
@@ -17,9 +23,15 @@ import { ProjectTuner } from './tuner/project-tuner';
     SectionBackdrop,
     SectionCrest,
     SectionHeading,
+    ProjectApi,
     ProjectBlinds,
+    ProjectBrand,
+    ProjectCaption,
     ProjectCarousel,
+    ProjectCloseUp,
+    ProjectCode,
     ProjectDeck,
+    ProjectGrid,
     ProjectTuner,
     Reveal,
   ],
@@ -85,6 +97,48 @@ import { ProjectTuner } from './tuner/project-tuner';
           @case ('sintonia') {
             @defer (on immediate) {
               <app-project-tuner [projects]="projects" />
+            } @placeholder {
+              <div class="placeholder"></div>
+            }
+          }
+          @case ('codigo') {
+            @defer (on immediate) {
+              <app-project-code [projects]="projects" />
+            } @placeholder {
+              <div class="placeholder"></div>
+            }
+          }
+          @case ('marca') {
+            @defer (on immediate) {
+              <app-project-brand [projects]="projects" />
+            } @placeholder {
+              <div class="placeholder"></div>
+            }
+          }
+          @case ('grade') {
+            @defer (on immediate) {
+              <app-project-grid [projects]="projects" />
+            } @placeholder {
+              <div class="placeholder"></div>
+            }
+          }
+          @case ('api') {
+            @defer (on immediate) {
+              <app-project-api [projects]="projects" />
+            } @placeholder {
+              <div class="placeholder"></div>
+            }
+          }
+          @case ('detalhe') {
+            @defer (on immediate) {
+              <app-project-close-up [projects]="projects" />
+            } @placeholder {
+              <div class="placeholder"></div>
+            }
+          }
+          @case ('legenda') {
+            @defer (on immediate) {
+              <app-project-caption [projects]="projects" />
             } @placeholder {
               <div class="placeholder"></div>
             }

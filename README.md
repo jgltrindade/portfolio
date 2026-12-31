@@ -38,8 +38,14 @@ O painel de estilos ou o parâmetro `projetos` na URL trocam o carrossel por uma
 | `persianas` | Um projeto aberto e uma lâmina para cada um dos outros. | `blinds/` |
 | `baralho` | Um monte de cartas: a de cima é jogada para o lado e, virada, mostra as outras telas do projeto. | `deck/` |
 | `sintonia` | Um rádio em que cada projeto é uma estação. Fora dela, a tela e o texto viram chiado de triângulos. | `tuner/` |
+| `codigo` | A capa e, na frente dela, um trecho de código do repositório. A beira de triângulos é arrastável. | `code/` |
+| `marca` | Uma faixa na cor do projeto, com o nome gigante e a capa. | `brand/` |
+| `grade` | Um mosaico de capas com filtros por tecnologia. A escolhida cresce. | `grid/` |
+| `api` | Cada projeto é a resposta de um pedido (`GET /projetos/vagaaqui`), ao lado da capa. | `api/` |
+| `detalhe` | Uma fileira de recortes das capas. O escolhido abre a capa inteira. | `close-up/` |
+| `legenda` | Todas as capas em uma grade, com um só texto. | `caption/` |
 
-Nas Persianas e na Sintonia, as imagens do projeto trocam sozinhas a cada 5 s (pausam com o mouse em cima). O Baralho e a Sintonia dividem as peças de `shared/`. Sem o parâmetro, o site continua com o carrossel e nem baixa o código das outras versões. A lista fica em `src/app/models/projects-layout.model.ts`.
+Nas Persianas e na Sintonia, as imagens do projeto trocam sozinhas a cada 5 s (pausam com o mouse em cima). As versões, menos o carrossel e as Persianas, dividem as peças de `shared/`. Da versão Código em diante, a capa (primeira imagem do projeto) vem sempre antes das outras telas. Sem o parâmetro, o site continua com o carrossel e nem baixa o código das outras versões. A lista fica em `src/app/models/projects-layout.model.ts`.
 
 ## Testes e build
 
@@ -55,6 +61,7 @@ Todo o conteúdo fica em arquivos tipados, separados dos componentes:
 | Arquivo | Conteúdo |
 |---|---|
 | `src/app/data/portfolio-content.ts` | Perfil, disponibilidade, foto, experiências, projetos, tecnologias, formação e idiomas |
+| `src/app/data/project-extras.ts` | O que só as versões em teste da seção de projetos usam: frase curta, enquadramento da capa, cores da marca, trecho de código, linguagens e número de testes. É opcional: um projeto novo funciona sem isto |
 | `src/app/core/i18n/ui-text.ts` | Textos de interface PT/EN (navegação, hero, títulos de seção, rótulos, acessibilidade, SEO) |
 | `src/styles.scss` | Tokens de design (cores dos temas, tipografia, espaçamento, raio, movimento), malha de fundo (`.mesh-bg`), entrada (`.enter`) e surgimento ao rolar (`.reveal`) |
 | `src/app/shared/components/tech-icon/tech-icons.ts` | Ícones das tecnologias e o mapa nome → ícone (tecnologia sem entrada aparece sem ícone) |

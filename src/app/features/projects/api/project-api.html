@@ -1,0 +1,80 @@
+@let t = i18n.t().projects;
+@let a = t.preview.api;
+@let lang = i18n.lang();
+@let current = projects()[active()];
+
+<div class="api" role="region" [attr.aria-label]="t.preview.label" [class.is-live]="interacted()">
+  <div class="request">
+    <span class="request__method">GET</span>
+    <code>{{ a.path }}</code>
+    <select #select [attr.aria-label]="t.preview.choose" (change)="selection.choose(select.selectedIndex)">
+      @for (project of projects(); track project.id; let i = $index) {
+        <option [value]="project.id" [selected]="i === active()">{{ project.id }}</option>
+      }
+    </select>
+    <code class="request__path">{{ a.requests[request()].path }}</code>
+  </div>
+
+  <div class="view" (pointerdown)="onSwipe($event)">
+    <div class="view__cover">
+      @for (project of [current]; track project.id) {
+        @if (project.images[0]; as image) {
+          <img
+            animate.enter="is-entering"
+            animate.leave="is-leaving"
+            [src]="image.src"
+            [alt]="image.alt[lang]"
+            width="960"
+            height="600"
+            draggable="false"
+          />
+        }
+      }
+    </div>
+    <!-- Todos no mesmo espaço: o mais alto define a altura, que não muda ao trocar de projeto. -->
+    <div class="view__infos">
+      @for (project of projects(); track project.id; let i = $index) {
+        <div [class.is-active]="i === active()" [attr.inert]="i === active() ? null : ''">
+          <h3 [id]="'project-' + project.id" tabindex="-1">{{ i18n.text(project.name) }}</h3>
+          <p class="category">{{ project.category[lang] }}</p>
+          <p class="status">{{ t.status[project.status] }}</p>
+          <app-project-links [project]="project" />
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="tabs" role="group" [attr.aria-label]="a.request">
+    @for (item of requests; track item) {
+      <button type="button" [attr.aria-pressed]="item === request()" (click)="ask(item)">
+        {{ a.requests[item].name }}
+      </button>
+    }
+  </div>
+
+  <div class="response">
+    <div class="response__top">
+      <span class="response__status">200 OK</span>
+      <button type="button" (click)="copy()">{{ copyLabel() }}</button>
+    </div>
+    <div class="response__body" role="region" tabindex="0" [attr.aria-label]="a.response">
+      @for (key of [request() + active() + lang]; track key) {
+        <ol role="list">
+          @for (line of lines(); track $index) {
+            <li [style.--indent]="line.indent" [style.--index]="$index">
+              @if (line.key) {<span class="keyword">"{{ line.key }}"</span>: }
+              @if (line.href) {<a class="type" [href]="line.href" target="_blank" rel="noopener noreferrer">{{ line.text }}</a>}
+              @else {<span [class]="line.kind">{{ line.text }}</span>}{{ line.end }}
+              @if (line.isImage) {
+                <img [src]="line.href" alt="" width="960" height="600" loading="lazy" draggable="false" />
+              }
+            </li>
+          }
+        </ol>
+      }
+    </div>
+  </div>
+
+  <app-project-nav [projects]="projects()" [active]="active()" (step)="selection.step($event)" (choose)="selection.choose($event)" />
+  <p class="visually-hidden" aria-live="polite">{{ selection.announcement() }}</p>
+</div>

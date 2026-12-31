@@ -1,0 +1,73 @@
+@let t = i18n.t().projects;
+@let lang = i18n.lang();
+
+<div class="grid" role="region" [attr.aria-label]="t.preview.label">
+  <div class="filters" role="group" [attr.aria-label]="t.preview.grid.filter">
+    <button type="button" [attr.aria-pressed]="!filter()" (click)="filterBy('')">{{ t.preview.grid.all }}</button>
+    @for (name of filters(); track name) {
+      <button type="button" [attr.aria-pressed]="filter() === name" (click)="filterBy(name)">{{ name }}</button>
+    }
+  </div>
+
+  <div class="rows">
+    @for (row of rows(); track $index) {
+      <div
+        class="row"
+        [class.is-open]="row.isOpen"
+        [class.is-empty]="!row.visible"
+        [class.is-single]="row.visible === 1"
+      >
+        @for (i of row.items; track i) {
+          @let project = projects()[i];
+          @let isOpen = i === active();
+          @let cover = extras()[i].cover;
+          <article
+            class="card"
+            [class.is-open]="isOpen"
+            [class.is-hidden]="!matches()[i]"
+            [style.--picture]="cover.picture"
+            [attr.aria-labelledby]="'project-' + project.id"
+          >
+            @if (project.images[0]; as image) {
+              <div class="card__cover">
+                <img
+                  [src]="image.src"
+                  [alt]="isOpen ? image.alt[lang] : ''"
+                  width="960"
+                  height="600"
+                  draggable="false"
+                />
+              </div>
+            }
+            <button
+              type="button"
+              class="card__open"
+              [attr.inert]="isOpen || !matches()[i] ? '' : null"
+              (click)="selection.choose(i)"
+            >
+              <span>{{ i18n.text(project.name) }}</span>
+            </button>
+            <div class="card__panel" [attr.inert]="isOpen ? null : ''">
+              <div class="card__title">
+                <h3 [id]="'project-' + project.id" tabindex="-1">{{ i18n.text(project.name) }}</h3>
+                <p>{{ project.category[lang] }}</p>
+              </div>
+              <p class="card__description">{{ project.description[lang] }}</p>
+              <ul class="card__tags" role="list" [attr.aria-label]="t.stack">
+                @for (tech of project.technologies; track tech) {
+                  <li><app-skill-tag>{{ tech }}</app-skill-tag></li>
+                }
+              </ul>
+              <!-- No celular só cabe o link principal: o outro está nos detalhes. -->
+              <app-project-links more [single]="phone()" [project]="project" (details)="details.set(project)" />
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+
+  <p class="visually-hidden" aria-live="polite">{{ selection.announcement() }}</p>
+</div>
+
+<app-project-details [project]="details()" (closed)="details.set(null)" />

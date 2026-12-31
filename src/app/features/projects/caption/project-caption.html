@@ -1,0 +1,45 @@
+@let t = i18n.t().projects;
+
+<div
+  class="tiles"
+  role="region"
+  [attr.aria-label]="t.preview.label"
+  [class.has-choice]="active() !== none"
+  [style.--span-2]="freeCells(2)"
+  [style.--span-3]="freeCells(3)"
+  [style.--span-4]="freeCells(4)"
+>
+  @for (project of projects(); track project.id; let i = $index) {
+    <button
+      type="button"
+      class="tile"
+      [class.is-after]="i >= tilesBeforeCaption()"
+      [style.--picture]="extras()[i].cover.picture"
+      [attr.aria-label]="i18n.text(project.name)"
+      [attr.aria-pressed]="i === active()"
+      (click)="pin(i)"
+      (pointerenter)="onHover(i, $event)"
+      (pointerleave)="cancelHover()"
+    >
+      @if (project.images[0]; as image) {
+        <img [src]="image.src" alt="" width="960" height="600" draggable="false" />
+      }
+    </button>
+  }
+
+  <!-- Todos no mesmo espaço: o maior texto define a altura, e a grade não se mexe na troca. -->
+  <div class="caption">
+    <p class="caption__empty" [class.is-active]="active() === none">{{ t.preview.pickOne }}</p>
+    @for (project of projects(); track project.id; let i = $index) {
+      <div [class.is-active]="i === active()" [attr.inert]="i === active() ? null : ''">
+        <h3 [id]="'project-' + project.id" tabindex="-1">{{ i18n.text(project.name) }}</h3>
+        <p>{{ extras()[i].tagline[i18n.lang()] }}</p>
+        <app-project-links single more [project]="project" (details)="details.set(project)" />
+      </div>
+    }
+  </div>
+
+  <p class="visually-hidden" aria-live="polite">{{ selection.announcement() }}</p>
+</div>
+
+<app-project-details [project]="details()" (closed)="details.set(null)" />

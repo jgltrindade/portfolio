@@ -1,0 +1,307 @@
+@use 'mixins' as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.filters {
+  display: flex;
+  gap: 0.4rem;
+  // No celular, os filtros rolam de lado e vão até a borda da tela.
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 3px var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  @include md {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  button {
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0 var(--space-4);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-accent);
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--color-accent-fill);
+      background: var(--color-accent-fill);
+      color: var(--color-accent-contrast);
+    }
+  }
+}
+
+.rows {
+  --gap: 6px;
+  /* Largura do card aberto e altura do texto dele. As outras fileiras têm altura fixa: a soma não muda na troca. */
+  --open: 82cqi;
+  --panel: 15.75rem;
+  --row: 7.25rem;
+  --move: 0.6s cubic-bezier(0.3, 0.8, 0.25, 1);
+  container-type: inline-size;
+
+  @include md {
+    --gap: 10px;
+    --open: 60cqi;
+    --panel: 14.5rem;
+    --row: 8.5rem;
+  }
+
+  @include lg {
+    --open: 56cqi;
+  }
+}
+
+.row {
+  display: flex;
+  height: var(--row);
+  margin-bottom: var(--gap);
+  transition:
+    height var(--move),
+    margin var(--move);
+
+  &.is-single {
+    --open: 100cqi;
+  }
+
+  &.is-open {
+    height: calc(min(var(--open) * 0.625, 28rem) + var(--panel));
+  }
+
+  &.is-empty {
+    height: 0;
+    margin-bottom: 0;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.card {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin-right: var(--gap);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-border);
+  transition:
+    flex-grow var(--move),
+    flex-basis var(--move),
+    margin var(--move),
+    opacity 0.3s;
+
+  &:last-child {
+    margin-right: 0;
+  }
+
+  &.is-open {
+    flex: 0 0 var(--open);
+  }
+
+  &.is-hidden {
+    flex: 0 0 0;
+    margin-right: 0;
+    opacity: 0;
+  }
+}
+
+.card__cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-surface-alt);
+  transition: bottom var(--move);
+
+  // Fechado, só a ilustração da capa. O nome do projeto já está no card.
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--picture);
+    transform: scale(2.4);
+    transform-origin: var(--picture);
+    transition: transform var(--move);
+  }
+
+  .is-open > & {
+    bottom: var(--panel);
+
+    img {
+      transform: none;
+    }
+  }
+
+  .row.is-open .card:not(.is-open) & img {
+    transform: scale(1.05);
+  }
+}
+
+.card__open {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: end;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: linear-gradient(rgb(12 7 8 / 0) 30%, rgb(12 7 8 / 0.82));
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  outline-offset: -4px;
+  transition:
+    opacity 0.3s,
+    background-color 0.2s;
+
+  span {
+    padding: 0.8rem 0.9rem;
+  }
+
+  &:hover {
+    background-color: rgb(158 42 67 / 0.35);
+  }
+
+  .is-open > & {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  // Ao lado do aberto, o card é estreito: o nome fica em pé.
+  .row.is-open .card:not(.is-open) > & {
+    align-items: start;
+    background-image: linear-gradient(rgb(12 7 8 / 0.82), rgb(12 7 8 / 0.62) 45%, rgb(12 7 8 / 0));
+
+    span {
+      padding: 1rem 0.6rem;
+      white-space: nowrap;
+      writing-mode: vertical-rl;
+    }
+  }
+}
+
+.card__panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.6rem;
+  // Largura final desde o começo: o texto não se rearruma enquanto o card cresce.
+  width: var(--open);
+  height: var(--panel);
+  padding: 1rem;
+  background: var(--color-surface);
+  opacity: 0;
+  transition: opacity 0.2s;
+
+  .is-open > & {
+    opacity: 1;
+    transition: opacity 0.35s 0.25s;
+  }
+
+  @include md {
+    padding: 1.2rem 1.4rem;
+  }
+}
+
+.card__title {
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    overflow: hidden;
+    color: var(--color-accent);
+    font-size: var(--fs-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @include md {
+    h3 {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.card__description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+
+  @include md {
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* Uma linha só. As outras tecnologias estão nos detalhes. */
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  height: 1.9rem;
+  overflow: hidden;
+}
+
+/* Um projeto só na fileira, no computador: a capa inteira de um lado e o texto do outro. */
+@include lg {
+  .row.is-open.is-single {
+    height: max(37.5cqi, 23.5rem);
+
+    .card.is-open {
+      .card__cover {
+        right: 40%;
+        bottom: 0;
+      }
+
+      .card__panel {
+        right: 0;
+        left: auto;
+        align-content: center;
+        width: 40%;
+        height: 100%;
+      }
+
+      .card__description {
+        -webkit-line-clamp: 4;
+      }
+
+      .card__tags {
+        height: auto;
+        max-height: 4.2rem;
+      }
+    }
+  }
+}
+
+/* Celulares bem estreitos: os botões ocupam duas linhas. */
+@container (max-width: 19rem) {
+  .card__description {
+    -webkit-line-clamp: 1;
+  }
+}

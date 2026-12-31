@@ -1,0 +1,36 @@
+/// Cores do código (highlight.ts e json-lines.ts), com contraste de pelo menos 4,5:1 sobre `--color-surface`.
+@mixin syntax {
+  --code-keyword: #e57a8d;
+  --code-string: #dcb273;
+  --code-type: #8fc3e6;
+  --code-number: #b9a8f0;
+  --code-comment: #9a8c90;
+
+  :host-context([data-theme='light']) & {
+    --code-keyword: #8a1c35;
+    --code-string: #7d5210;
+    --code-type: #17608f;
+    --code-number: #5a43b0;
+    --code-comment: #6e6165;
+  }
+
+  .keyword {
+    color: var(--code-keyword);
+  }
+
+  .string {
+    color: var(--code-string);
+  }
+
+  .type {
+    color: var(--code-type);
+  }
+
+  .number {
+    color: var(--code-number);
+  }
+
+  .comment {
+    color: var(--code-comment);
+  }
+}

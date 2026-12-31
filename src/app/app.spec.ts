@@ -133,6 +133,12 @@ describe('App', () => {
         'Persianas',
         'Baralho',
         'Sintonia',
+        'Código',
+        'Marca',
+        'Grade viva',
+        'API',
+        'Detalhe',
+        'Uma legenda',
       ]);
       expect(select.value).toBe('carrossel');
 
@@ -140,6 +146,12 @@ describe('App', () => {
         persianas: 'app-project-blinds .blade',
         baralho: 'app-project-deck .card',
         sintonia: 'app-project-tuner .dial',
+        codigo: 'app-project-code .panel',
+        marca: 'app-project-brand .band',
+        grade: 'app-project-grid .card',
+        api: 'app-project-api .response',
+        detalhe: 'app-project-close-up .strip',
+        legenda: 'app-project-caption .tile',
         carrossel: 'app-project-carousel .carousel',
       };
       for (const [layout, selector] of Object.entries(versions)) {
@@ -149,10 +161,8 @@ describe('App', () => {
           fixture.detectChanges();
           return root.querySelector(`#projects ${selector}`);
         });
-        const shown = root.querySelectorAll(
-          'app-project-carousel, app-project-blinds, app-project-deck, app-project-tuner',
-        );
-        expect(shown.length).toBe(1);
+        const shown = Object.values(versions).filter((version) => root.querySelector(version.split(' ')[0]));
+        expect(shown).toEqual([selector]);
         expect(new URLSearchParams(location.search).get('projetos')).toBe(layout);
         expect(root.querySelector('app-style-panel')!.classList.contains('is-raised')).toBe(layout === 'persianas');
       }

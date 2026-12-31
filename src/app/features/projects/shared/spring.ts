@@ -13,7 +13,8 @@ export class Spring {
 
   constructor(
     private readonly window: Window,
-    private readonly onChange: (position: number) => void,
+    /** `velocity` em unidades por segundo; zero ao chegar ao alvo. */
+    private readonly onChange: (position: number, velocity: number) => void,
     /** `false` leva direto ao alvo (movimento reduzido ou navegador sem as APIs). */
     private readonly animated: () => boolean,
     public position = 0,
@@ -52,7 +53,7 @@ export class Spring {
   private settle(): void {
     this.position = this.goal;
     this.velocity = 0;
-    this.onChange(this.position);
+    this.onChange(this.position, this.velocity);
   }
 
   private readonly tick = (now: number): void => {
@@ -73,7 +74,7 @@ export class Spring {
         return;
       }
     }
-    this.onChange(this.position);
+    this.onChange(this.position, this.velocity);
     this.frame = this.window.requestAnimationFrame(this.tick);
   };
 }

@@ -31,7 +31,9 @@ const AUTOPLAY_MS = 5000;
  * ou o foco do teclado dentro, e não roda para quem prefere menos movimento.
  *
  * Classes no elemento: `is-fill` encaixa a galeria em um card sem padding, com a altura que ele definir;
- * `is-clean` deixa só os indicadores e as setas (a legenda continua para leitores de tela).
+ * `is-full` ocupa toda a área do pai (as variáveis `--cover-position`, `--gallery-middle` e `--gallery-end` ajustam o
+ * enquadramento da capa e a posição dos controles); `is-clean` deixa só os indicadores e as setas (a legenda continua
+ * para leitores de tela).
  */
 @Component({
   selector: 'app-project-gallery',

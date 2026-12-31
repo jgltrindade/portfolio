@@ -1,0 +1,135 @@
+@use 'mixins' as *;
+
+.close-up {
+  --gap: 0.75rem;
+  /* Fechado, o card é um recorte em pé; aberto, tem a proporção da capa. */
+  --closed-width: min(16.4rem, 76cqi);
+  --closed-height: 21.25rem;
+  --open-width: min(41rem, 100cqi);
+  --open-height: calc(var(--open-width) * 0.625);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+
+  @include md {
+    --gap: 1.125rem;
+    --closed-width: clamp(12.5rem, 23.5cqi, 16.75rem);
+    --closed-height: 25.625rem;
+    --open-width: min(41rem, 80cqi);
+  }
+}
+
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.strip {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+  // Vai até as bordas da tela, com o primeiro card alinhado ao resto da página.
+  margin-inline: calc(50% - 50vw);
+  padding: 2px calc(50vw - 50%);
+  overflow-x: auto;
+  scrollbar-width: none;
+  // Cabe o card aberto com o texto: a altura não muda ao abrir e fechar.
+  min-height: max(calc(var(--closed-height) + 4rem), calc(var(--open-height) + 10.5rem));
+
+  @include md {
+    min-height: max(calc(var(--closed-height) + 4rem), calc(var(--open-height) + 8rem));
+  }
+}
+
+.card {
+  flex: 0 0 var(--closed-width);
+  min-width: 0;
+  transition: flex-basis 0.5s var(--ease);
+
+  &.is-open {
+    flex-basis: var(--open-width);
+  }
+}
+
+.card__cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--closed-height);
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+  box-shadow: 0 0 0 1px var(--color-border);
+  cursor: pointer;
+  transition: height 0.5s var(--ease);
+
+  .is-open > & {
+    height: var(--open-height);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--picture);
+    transform: scale(1.18);
+    transform-origin: var(--picture);
+    transition: transform 0.5s var(--ease);
+  }
+
+  &:hover img {
+    transform: scale(1.23);
+  }
+
+  .is-open > & img {
+    transform: none;
+  }
+}
+
+h3 {
+  padding-top: 0.9rem;
+  font-size: 1.25rem;
+}
+
+.card__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s var(--ease),
+    opacity 0.3s;
+
+  .is-open > & {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  > div {
+    display: grid;
+    gap: var(--space-3);
+    width: var(--open-width);
+    min-height: 0;
+    overflow: hidden;
+
+    @include md {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+
+  p {
+    padding-top: 0.35rem;
+    color: var(--color-muted);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  // Espaço para o contorno de foco dos botões, que o recorte da animação esconderia.
+  app-project-links {
+    padding: 0.35rem;
+    margin-inline-start: -0.35rem;
+  }
+}

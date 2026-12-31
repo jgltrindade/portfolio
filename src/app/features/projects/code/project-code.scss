@@ -1,0 +1,348 @@
+@use 'mixins' as *;
+@use 'triangle' as *;
+@use '../shared/syntax' as *;
+
+.code {
+  display: grid;
+  gap: var(--space-5);
+  container-type: inline-size;
+}
+
+.box {
+  --position: 0.55;
+  --trail: 0px;
+  position: relative;
+  // Capa inteira e um bom pedaço do código.
+  height: calc(62.5cqi + 20.5rem);
+  overflow: clip;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+  box-shadow: 0 0 0 1px var(--color-border);
+
+  @include lg {
+    // Encaixada pela altura, a capa mostra o nome do projeto ao lado do código. Ela cresce se o painel for afastado.
+    --image: max(56rem, var(--position) * 100cqi);
+    // Os controles da galeria ficam na parte da imagem que o código não cobre.
+    --gallery-middle: calc(var(--position) * 50cqi);
+    --gallery-end: calc(var(--image) - var(--position) * 100cqi + 4.25rem);
+    --cover-position: center;
+    height: 35rem;
+  }
+}
+
+.screens {
+  position: absolute;
+  inset: 0;
+
+  @include lg {
+    right: auto;
+    width: var(--image);
+  }
+}
+
+.screens__stack {
+  display: grid;
+  gap: 0.625rem;
+  touch-action: pan-y;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.is-live {
+  .is-entering {
+    animation: slide-in 0.42s var(--ease);
+  }
+
+  .is-leaving {
+    animation: fade-out 0.42s var(--ease) forwards;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+.is-back .is-entering {
+  animation-name: slide-in-back;
+}
+
+@keyframes slide-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  filter: drop-shadow(0 0 10px rgb(0 0 0 / 0.16));
+  transform: translate3d(0, calc(var(--position) * 100%), 0);
+
+  @include lg {
+    transform: translate3d(calc(var(--position) * 100%), 0, 0);
+
+    // Continua o fundo quando o painel é puxado para a esquerda.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 0 calc(45% - 1px);
+      z-index: -1;
+      background: var(--color-surface);
+    }
+  }
+}
+
+.panel__body {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  padding: 1.9rem 1rem 1rem;
+  background: var(--color-surface);
+
+  @include lg {
+    right: auto;
+    width: 45%;
+    overflow-y: auto;
+    padding: 1.5rem 1.5rem 1.5rem 2.6rem;
+  }
+}
+
+.handle {
+  position: absolute;
+  inset: -26px 0 auto;
+  z-index: 3;
+  height: 52px;
+  outline-offset: -4px;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+
+  @include lg {
+    inset: 0 auto 0 -26px;
+    width: 52px;
+    height: auto;
+    cursor: ew-resize;
+  }
+}
+
+.grip {
+  position: absolute;
+  top: 4px;
+  left: calc(50% - 1.375rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-accent-fill);
+  color: var(--color-accent-contrast);
+  rotate: 90deg;
+
+  @include lg {
+    top: calc(50% - 1.375rem);
+    left: 4px;
+    rotate: none;
+  }
+}
+
+.edge {
+  position: absolute;
+  top: 27px;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+
+  @include lg {
+    top: 0;
+    left: 27px;
+  }
+
+  path {
+    transform: translateY(calc(var(--trail) * var(--reach)));
+
+    @include lg {
+      transform: translateX(calc(var(--trail) * var(--reach)));
+    }
+  }
+
+  .surface {
+    fill: var(--color-surface);
+  }
+
+  .light {
+    fill: color-mix(in srgb, var(--color-accent-mid) 28%, var(--color-surface));
+  }
+
+  .mid {
+    fill: var(--color-accent-mid);
+  }
+
+  .outline {
+    fill: none;
+    stroke: var(--color-accent-mid);
+    stroke-width: 1.5;
+  }
+}
+
+.note {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  min-height: 2.75rem;
+  border-block: var(--border-width) solid var(--color-border);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+.file__name {
+  font: 500 0.8rem var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.file__link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lines {
+  @include syntax;
+  margin: 0;
+  // No celular as linhas não quebram: o código rola de lado.
+  overflow-x: auto;
+  font: 400 0.72rem/1.55 var(--font-mono);
+
+  @include lg {
+    overflow-x: visible;
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: calc(var(--digits) + 1.1rem) 1fr;
+    min-width: 0;
+    // Uma linha vazia ocupa o mesmo espaço das outras.
+    min-height: 1lh;
+
+    &::before {
+      content: attr(value);
+      color: var(--code-comment);
+    }
+  }
+
+  code {
+    padding-left: var(--indent);
+    font: inherit;
+    white-space: pre;
+
+    // As linhas compridas continuam um pouco mais para dentro.
+    @include lg {
+      padding-left: calc(var(--indent) + 2ch);
+      overflow-wrap: anywhere;
+      text-indent: -2ch;
+      white-space: pre-wrap;
+    }
+  }
+}
+
+.highlights {
+  display: grid;
+  gap: 0.5rem;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+
+  li {
+    display: flex;
+    gap: 0.7rem;
+
+    &::before {
+      @include triangle(0.5rem);
+      margin-top: 0.5em;
+      color: var(--color-accent);
+    }
+  }
+}
+
+.infos {
+  display: grid;
+}
+
+.info {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: start;
+  gap: var(--space-4);
+  transition: opacity 0.3s var(--ease);
+
+  &:not(.is-active) {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  @include md {
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-7);
+  }
+}
+
+h3 {
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+}
+
+.category {
+  margin-top: var(--space-1);
+  color: var(--color-accent);
+  font-size: var(--fs-sm);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+
+  &::before {
+    @include triangle;
+    color: var(--color-accent);
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: var(--space-4);
+}

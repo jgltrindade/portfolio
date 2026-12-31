@@ -35,6 +35,11 @@
     object-position: top;
     user-select: none;
   }
+
+  // Em um quadro que não é 16:10, a seção pode escolher a parte da capa que aparece.
+  img:first-child {
+    object-position: var(--cover-position, top);
+  }
 }
 
 // Peças sobre a imagem: vidro escuro, legível nos dois temas e sobre prints claros.
@@ -75,7 +80,7 @@
   }
 
   &--next {
-    right: var(--space-3);
+    right: var(--gallery-end, var(--space-3));
   }
 }
 
@@ -98,7 +103,7 @@
 .gallery__dots {
   @extend %overlay;
   bottom: var(--space-3);
-  left: 50%;
+  left: var(--gallery-middle, 50%);
   display: flex;
   gap: 0.4rem;
   padding: 0.35rem 0.55rem;
@@ -173,9 +178,34 @@
   }
 }
 
+// Ocupa toda a área do elemento pai, em qualquer tela. O pai define o tamanho e os cantos.
+:host(.is-full) {
+  position: absolute;
+  inset: 0;
+
+  .gallery,
+  .gallery__frame,
+  .gallery__track,
+  .gallery__track img {
+    height: 100%;
+  }
+
+  .gallery__frame {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .gallery__track img {
+    aspect-ratio: auto;
+  }
+}
+
 // Só a imagem, os indicadores e as setas. A legenda fica para leitores de tela.
 :host(.is-clean) {
-  position: relative;
+  &:not(.is-full) {
+    position: relative;
+  }
 
   .gallery__count {
     display: none;

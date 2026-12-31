@@ -24,7 +24,7 @@ import { ProjectNav } from '../shared/project-nav';
 import { ProjectSheet } from '../shared/project-sheet';
 import { Dial } from './dial';
 import { ScreenStatic } from './screen-static';
-import { Spring } from './spring';
+import { Spring } from '../shared/spring';
 import { TextStatic } from './text-static';
 import { tuningAt } from './tuning';
 

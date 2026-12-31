@@ -1,5 +1,5 @@
 import { shortestStep, wrap } from '../shared/circular';
-import { Spring } from './spring';
+import { Spring } from '../shared/spring';
 import { tuningAt } from './tuning';
 
 describe('tuner', () => {

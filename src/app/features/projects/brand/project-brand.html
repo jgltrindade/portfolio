@@ -1,0 +1,77 @@
+@let t = i18n.t().projects;
+@let lang = i18n.lang();
+@let colors = brand();
+
+<div class="brand" role="region" [attr.aria-label]="t.preview.label" [class.is-live]="selection.changed()">
+  <div
+    #band
+    class="band"
+    [class.is-back]="selection.backwards()"
+    [style.--brand-background]="colors.background"
+    [style.--brand-ink]="colors.ink"
+    [style.--brand-accent]="colors.accent"
+    (pointerdown)="onSwipe($event)"
+  >
+    <canvas #canvas aria-hidden="true" width="0" height="0"></canvas>
+
+    <!-- Todos no mesmo espaço: o mais alto define a altura da faixa, que não muda ao trocar de projeto. -->
+    <div class="band__stack" [class.is-changing]="active() !== shown()">
+      @for (project of projects(); track project.id; let i = $index) {
+        @let isShown = i === shown();
+        @let name = names()[i];
+        <article
+          class="project"
+          [class.is-active]="isShown"
+          [attr.inert]="isShown ? null : ''"
+          [attr.aria-labelledby]="'project-' + project.id"
+          [style.--name-em]="name.width"
+          [style.--name-split-em]="name.splitWidth"
+        >
+          <h3 [id]="'project-' + project.id" tabindex="-1" [class.is-split]="name.lines.length > 1" [class.has-descender]="name.hasDescender">
+            @for (line of name.lines; track line) {<span>{{ line }}{{ $last ? '' : ' ' }}</span>}
+          </h3>
+
+          @if (project.images.length) {
+            @let image = isShown ? screen() : 0;
+            <button type="button" class="screens" [attr.aria-label]="t.gallery.next" (click)="nextScreen()">
+              <span class="screens__frame">
+                <!-- Dos outros projetos, só a capa: aparece sem espera na troca. -->
+                @for (item of isShown ? project.images : project.images.slice(0, 1); track item.src; let k = $index) {
+                  <img
+                    [src]="item.src"
+                    [alt]="item.alt[lang]"
+                    [class.is-visible]="k === image"
+                    [attr.aria-hidden]="k === image ? null : 'true'"
+                    width="960"
+                    height="600"
+                    draggable="false"
+                  />
+                }
+              </span>
+              <span class="screens__caption">
+                {{ project.images[image].caption[lang] }}
+                <span class="screens__marks" aria-hidden="true">
+                  @for (item of project.images; track item.src; let k = $index) {
+                    <span [class.is-on]="k === image"></span>
+                  }
+                </span>
+              </span>
+            </button>
+          }
+
+          <div class="text">
+            <p class="category">{{ project.category[lang] }}</p>
+            <p class="description">{{ project.description[lang] }}</p>
+            <p class="stack">{{ project.technologies.join(', ') }}</p>
+            <app-project-links more [project]="project" (details)="details.set(project)" />
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+
+  <app-project-nav [projects]="projects()" [active]="active()" (step)="selection.step($event)" (choose)="selection.choose($event)" />
+  <p class="visually-hidden" aria-live="polite">{{ selection.announcement() }}</p>
+</div>
+
+<app-project-details [project]="details()" (closed)="details.set(null)" />
