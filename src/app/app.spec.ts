@@ -205,17 +205,18 @@ describe('App', () => {
     expect(entry.querySelectorAll('.entry__tags li').length).toBe(7);
   });
 
-  it('should render seven project cards with NAD last and no empty links', async () => {
+  it('should render six project cards with NAD last and no empty links', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const cards = compiled.querySelectorAll('app-project-card');
-    expect(cards.length).toBe(7);
-    expect(cards[2].textContent).toContain('Altum Morada');
-    expect(cards[3].textContent).toContain('VagaAqui');
-    expect(cards[4].textContent).toContain('FornoHub');
-    expect(cards[5].textContent).toContain('IrrigaTON');
-    expect(cards[6].textContent).toContain('NAD');
+    expect(cards.length).toBe(6);
+    expect(cards[1].textContent).toContain('Altum Morada');
+    expect(cards[2].textContent).toContain('VagaAqui');
+    expect(cards[2].querySelector('a[href="https://jgltrindade.github.io/VagaAqui/"]')).toBeTruthy();
+    expect(cards[3].textContent).toContain('FornoHub');
+    expect(cards[4].textContent).toContain('IrrigaTON');
+    expect(cards[5].textContent).toContain('NAD');
     compiled.querySelectorAll('a').forEach((link) => {
       expect(link.getAttribute('href')).toBeTruthy();
       if (link.getAttribute('target') === '_blank') {
@@ -243,21 +244,21 @@ describe('App', () => {
     const positions = () =>
       [...root.querySelectorAll('.carousel__slide')].map((s) => s.getAttribute('data-position'));
 
-    expect(positions()).toEqual(['active', 'next', 'hidden', 'hidden', 'hidden', 'hidden', 'prev']);
+    expect(positions()).toEqual(['active', 'next', 'hidden', 'hidden', 'hidden', 'prev']);
     const cards = root.querySelectorAll('app-project-card');
     expect(cards[0].hasAttribute('inert')).toBe(false);
     expect(cards[1].hasAttribute('inert')).toBe(true);
 
     root.querySelector<HTMLButtonElement>('.carousel__arrow--next')!.click();
     await fixture.whenStable();
-    expect(positions()).toEqual(['prev', 'active', 'next', 'hidden', 'hidden', 'hidden', 'hidden']);
+    expect(positions()).toEqual(['prev', 'active', 'next', 'hidden', 'hidden', 'hidden']);
     expect(root.querySelectorAll('.carousel__dot')[1].getAttribute('aria-current')).toBe('true');
 
     // Circular: voltar duas vezes a partir do segundo leva ao último.
     root.querySelector<HTMLButtonElement>('.carousel__arrow--prev')!.click();
     root.querySelector<HTMLButtonElement>('.carousel__arrow--prev')!.click();
     await fixture.whenStable();
-    expect(positions()).toEqual(['next', 'hidden', 'hidden', 'hidden', 'hidden', 'prev', 'active']);
+    expect(positions()).toEqual(['next', 'hidden', 'hidden', 'hidden', 'prev', 'active']);
   });
 
   it('should let the links of the active project card open', async () => {
@@ -290,18 +291,16 @@ describe('App', () => {
     }
   });
 
-  it('should show a gallery with the cover first (when available) and 3 screenshots on every project card', async () => {
+  it('should show a gallery with the cover first and 3 screenshots on every project card', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
     const galleries = [...root.querySelectorAll('app-project-gallery')];
-    expect(galleries.length).toBe(7);
-    galleries.forEach((g, i) => {
+    expect(galleries.length).toBe(6);
+    galleries.forEach((g) => {
       const images = [...g.querySelectorAll('img')];
-      // O Mercado no Controle (segundo card) ainda não tem capa.
-      const hasCover = i !== 1;
-      expect(images.length).toBe(hasCover ? 4 : 3);
-      expect(images[0].getAttribute('src')!.endsWith('-capa.webp')).toBe(hasCover);
+      expect(images.length).toBe(4);
+      expect(images[0].getAttribute('src')).toMatch(/-capa\.webp$/);
       images.forEach((img) => expect(img.getAttribute('alt')).toBeTruthy());
     });
 
@@ -360,7 +359,6 @@ describe('App', () => {
       expect(root.querySelector('app-project-carousel')).toBeNull();
       expect(blades.map((b) => b.textContent!.trim())).toEqual([
         'PsicoSaaS',
-        'Mercado no Controle',
         'Altum Morada',
         'VagaAqui',
         'FornoHub',
@@ -373,10 +371,10 @@ describe('App', () => {
 
     it('should open a project from its blade and with the arrow keys', async () => {
       const { fixture, root, blades, title } = await render();
-      blades[4].click();
+      blades[3].click();
       await fixture.whenStable();
       expect(title()).toBe('FornoHub');
-      expect(root.querySelector('.blinds > [aria-live]')!.textContent).toContain('5 de 7: FornoHub');
+      expect(root.querySelector('.blinds > [aria-live]')!.textContent).toContain('4 de 6: FornoHub');
 
       const press = async (key: string) => {
         root.querySelector('.blinds')!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
@@ -493,7 +491,6 @@ describe('App', () => {
       expect(root.querySelector('app-project-carousel')).toBeNull();
       expect(sheets.map((sheet) => sheet.querySelector('h3')!.textContent!.trim())).toEqual([
         'PsicoSaaS',
-        'Mercado no Controle',
         'Altum Morada',
         'VagaAqui',
         'FornoHub',
@@ -511,11 +508,11 @@ describe('App', () => {
       expect(title()).toBe('NAD');
       await click(root.querySelector('app-project-nav .arrow:last-child'));
       expect(title()).toBe('PsicoSaaS');
-      await click(mark(4));
+      await click(mark(3));
       expect(title()).toBe('FornoHub');
-      expect(mark(4).getAttribute('aria-current')).toBe('true');
+      expect(mark(3).getAttribute('aria-current')).toBe('true');
       expect(root.querySelector(`${selector} [aria-live="polite"].visually-hidden`)!.textContent).toContain(
-        '5 de 7: FornoHub',
+        '4 de 6: FornoHub',
       );
 
       root.querySelector(selector)!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
@@ -549,7 +546,7 @@ describe('App', () => {
       link.focus();
       link.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
       await fixture.whenStable();
-      expect(document.activeElement).toBe(root.querySelector('#project-mercado-no-controle'));
+      expect(document.activeElement).toBe(root.querySelector('#project-altum-morada'));
     });
   });
 

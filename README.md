@@ -182,7 +182,7 @@ public/
 
 ## Pendências antes de publicar
 
-1. Links de demonstração do PsicoSaaS, do Mercado no Controle e do VagaAqui, se forem publicados (hoje rodam localmente; só o repositório aparece).
+1. Links de demonstração do PsicoSaaS e do Altum Morada, se forem publicados (hoje rodam localmente; só o repositório aparece).
 
 ## Créditos
 

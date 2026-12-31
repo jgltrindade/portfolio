@@ -210,81 +210,6 @@ export const projects: Project[] = [
     demoUrl: '',
   },
   {
-    id: 'mercado-no-controle',
-    // Capturas do repositório (docs/screenshots/02-dashboard.png, 04-gastos-por-nota.png e 10-historico-de-precos.png), com dados fictícios de demonstração.
-    images: [
-      {
-        src: 'projects/mercado-no-controle-1.webp',
-        caption: { pt: 'Dashboard', en: 'Dashboard' },
-        alt: {
-          pt: 'Dashboard do Mercado no Controle com gastos mensais e indicadores',
-          en: 'Mercado no Controle dashboard with monthly spending and metrics',
-        },
-      },
-      {
-        src: 'projects/mercado-no-controle-2.webp',
-        caption: { pt: 'Gastos por nota', en: 'Spending per receipt' },
-        alt: {
-          pt: 'Gráfico de gastos por nota fiscal no Mercado no Controle, agrupados por semana',
-          en: 'Mercado no Controle chart of spending per receipt, grouped by week',
-        },
-      },
-      {
-        src: 'projects/mercado-no-controle-3.webp',
-        caption: { pt: 'Histórico de preços', en: 'Price history' },
-        alt: {
-          pt: 'Histórico de preços de um produto no Mercado no Controle, comparando supermercados',
-          en: 'Mercado no Controle price history of a product, comparing supermarkets',
-        },
-      },
-    ],
-    name: 'Mercado no Controle',
-    category: {
-      pt: 'Aplicação de gestão de compras',
-      en: 'Grocery management app',
-    },
-    // docs/STATUS_DESENVOLVIMENTO.md: todas as fases (1 a 7) concluídas, executado localmente.
-    status: 'mvp-completed',
-    description: {
-      pt: 'Aplicação web pessoal para controle de despesas de supermercado e acompanhamento histórico de preços, com leitura de notas fiscais assistida por IA.',
-      en: 'A personal web app for tracking grocery spending and price history over time, with AI-assisted receipt reading.',
-    },
-    highlights: [
-      {
-        // Funcionalidades conferidas no README e em docs/STATUS_DESENVOLVIMENTO.md.
-        kind: 'implemented',
-        items: {
-          pt: [
-            'Leitura de notas fiscais com IA (Claude), com conferência antes de registrar a compra',
-            'Histórico de preços normalizados por kg, litro ou unidade e comparação entre supermercados',
-            'Dashboard com indicadores e relatórios exportáveis em CSV, Excel e PDF',
-            'Cadastros com validação de CNPJ e código de barras (GTIN)',
-            'Login com sessão protegida, backup completo e exportação dos dados',
-          ],
-          en: [
-            'AI receipt reading (Claude), with a review step before the purchase is recorded',
-            'Price history normalized per kg, liter or unit, with comparison across supermarkets',
-            'Dashboard with key metrics and reports exportable to CSV, Excel and PDF',
-            'Store and product records with CNPJ and barcode (GTIN) validation',
-            'Login with protected sessions, full backup and data export',
-          ],
-        },
-      },
-    ],
-    technologies: [
-      'C# / .NET 10',
-      'ASP.NET Core',
-      'EF Core',
-      'SQLite',
-      'Angular',
-      'Angular Material',
-      'Apache ECharts',
-      'Claude API',
-    ],
-    repositoryUrl: 'https://github.com/jgltrindade/MercadoNoControle',
-    demoUrl: '',
-  },
-  {
     id: 'altum-morada',
     // Capturas do repositório (docs/portfolio/telas/desktop/02-dashboard.png, 07-leads-funil.png e 21-relatorio-financeiro.png), com dados fictícios de demonstração.
     // Capa: docs/portfolio/capa-marca.png do repositório, ajustada para 16:10.
@@ -402,7 +327,7 @@ export const projects: Project[] = [
       pt: 'Plataforma de vagas / busca geográfica',
       en: 'Job board / geographic search',
     },
-    // README do repositório: "MVP concluído", executado localmente.
+    // MVP com demonstração publicada no GitHub Pages (API simulada no navegador, dados fictícios).
     status: 'mvp-completed',
     description: {
       pt: 'Plataforma web de vagas de emprego presenciais com busca geográfica: o candidato informa um endereço, usa a localização atual ou clica no mapa e vê as oportunidades dentro do raio escolhido, das mais próximas às mais distantes.',
@@ -441,7 +366,7 @@ export const projects: Project[] = [
       'xUnit',
     ],
     repositoryUrl: 'https://github.com/jgltrindade/VagaAqui',
-    demoUrl: '',
+    demoUrl: 'https://jgltrindade.github.io/VagaAqui/',
   },
   {
     id: 'fornohub',

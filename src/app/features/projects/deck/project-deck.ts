@@ -121,7 +121,7 @@ export class ProjectDeck {
   private readonly window = inject(DOCUMENT).defaultView!;
   private readonly cards = viewChildren<ElementRef<HTMLElement>>('card');
 
-  /** Projeto escolhido e carta no topo, sem dar a volta (o 7 é o primeiro de novo): em um salto, o topo vem atrás. */
+  /** Projeto escolhido e carta no topo, sem dar a volta (depois do último, a conta continua): em um salto, o topo vem atrás. */
   private readonly target = signal(0);
   private readonly top = signal(0);
   protected readonly active = computed(() => wrap(this.target(), this.projects().length));

@@ -97,7 +97,7 @@ export class ProjectTuner {
   private readonly galleryElement = viewChild.required('gallery', { read: ElementRef<HTMLElement> });
   private readonly sheets = viewChildren('sheet', { read: ElementRef<HTMLElement> });
 
-  /** Estação de destino, sem dar a volta (a 7 é a primeira de novo). */
+  /** Estação de destino, sem dar a volta (depois da última, a conta continua). */
   private readonly target = signal(0);
   protected readonly active = computed(() => wrap(this.target(), this.projects().length));
   /** Projeto na tela: o mais próximo da agulha, que muda durante o caminho. */
