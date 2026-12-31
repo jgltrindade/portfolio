@@ -6,6 +6,28 @@
   gap: var(--space-5);
 }
 
+/* Mesmo lugar do conteúdo da seção, do qual acompanha a animação de saída, mas atrás dos efeitos de fundo. */
+.layer {
+  position: absolute;
+  inset: var(--space-section) 0;
+  z-index: -2;
+  pointer-events: none;
+
+  // Sem medidas (antes de carregar), a cor fica só na própria faixa.
+  &:not(.is-placed) {
+    display: none;
+  }
+}
+
+.layer__band {
+  position: relative;
+  top: var(--band-top);
+  height: var(--band-height);
+  margin-inline: calc(50% - 50vw);
+  overflow: clip;
+  background: var(--brand-background);
+}
+
 .band {
   // As peças do site dentro da faixa (botões, foco) usam as cores da marca.
   --color-bg: var(--brand-background);
@@ -20,6 +42,10 @@
   background: var(--brand-background);
   color: var(--brand-ink);
   touch-action: pan-y;
+
+  &.is-clear {
+    background: none;
+  }
 }
 
 canvas {

@@ -85,18 +85,16 @@ $phone-headroom: 24px;
     }
   }
 
-  // Computador: o card ocupa o vão entre as lâminas de antes e as de depois. Na troca, um se abre a partir
-  // da própria lâmina enquanto o outro se fecha, no ritmo das lâminas entre eles, como uma sanfona.
+  // Computador: o card ocupa o vão entre as lâminas de antes e as de depois. Na troca, o anterior some logo, antes
+  // de as lâminas saírem do lugar, e o novo se abre a partir da própria lâmina, no ritmo delas.
   @include md {
     --card-w: calc(100% - (var(--count) - 1) * var(--step));
     --closed: calc(100% - var(--blade-w));
-    --closed-new: inset(0 0 0 var(--closed));
-    --closed-old: inset(0 var(--closed) 0 0);
+    --closed-side: inset(0 0 0 var(--closed));
     height: 100%;
 
     &.is-back {
-      --closed-new: inset(0 var(--closed) 0 0);
-      --closed-old: inset(0 0 0 var(--closed));
+      --closed-side: inset(0 var(--closed) 0 0);
     }
 
     app-blind-card {
@@ -112,14 +110,14 @@ $phone-headroom: 24px;
 
     app-blind-card.is-leaving {
       pointer-events: none;
-      animation: card-close 0.55s var(--ease) forwards;
+      animation: card-leave 0.09s linear forwards;
     }
   }
 }
 
 @keyframes card-open {
   from {
-    clip-path: var(--closed-new);
+    clip-path: var(--closed-side);
   }
 
   to {
@@ -127,13 +125,9 @@ $phone-headroom: 24px;
   }
 }
 
-@keyframes card-close {
-  from {
-    clip-path: inset(0);
-  }
-
+@keyframes card-leave {
   to {
-    clip-path: var(--closed-old);
+    opacity: 0;
   }
 }
 
@@ -224,6 +218,7 @@ $phone-headroom: 24px;
     &.is-active {
       opacity: 0;
       pointer-events: none;
+      transition-duration: 0.55s, 0.55s, 0.12s;
     }
   }
 

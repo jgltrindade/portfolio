@@ -44,6 +44,9 @@
   /* Header flutuante: distância do topo + altura da bolha. Mantenha HEADER_BOTTOM_PX (core/layout.ts) em sincronia. */
   --header-offset: 0.75rem;
   --header-h: 3.5rem;
+  /* Recuo extra da bolha em relação às margens do conteúdo, e a largura dela. */
+  --header-inset: 0rem;
+  --header-w: min(100vw - 2 * (var(--gutter) + var(--header-inset)), var(--container) - 2 * var(--header-inset));
 
   /* Forma */
   --radius-sm: 0.375rem;
@@ -60,6 +63,10 @@
   /* Malha triangular (textura de fundo): desenho usado como máscara; a cor vem do tema. */
   --mesh-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='69.28'%3E%3Cpath d='M0 .5H40M0 34.64H40M0 0 40 69.28M40 0 0 69.28' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
   --mesh-tile: 40px 69.28px;
+
+  @include md {
+    --header-inset: clamp(1rem, 6vw - 2rem, 3.5rem);
+  }
 }
 
 /* Paleta vermelho-vinho. Contrastes (WCAG): texto, muted e accent >= 5:1 nos dois temas;

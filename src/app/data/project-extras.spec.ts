@@ -14,22 +14,19 @@ const contrast = (a: string, b: string): number => {
 
 describe('project extras', () => {
   it.each(projects.map((project) => ({ id: project.id, project })))('should be complete for $id', ({ project }) => {
-    const { tagline, brand, code, repository } = extrasOf(project);
+    const { tagline, brand, repository } = extrasOf(project);
     expect(tagline.pt).not.toBe(project.category.pt);
     expect(tagline.en).toBeTruthy();
     for (const { background, ink, accent } of [brand.dark, brand.light]) {
       expect(contrast(background, ink)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(background, accent)).toBeGreaterThanOrEqual(4.5);
     }
-    expect(code!.commit).toMatch(/^[0-9a-f]{40}$/);
-    expect(code!.lines[0]).toMatch(/^\S/);
     expect(repository!.languages.reduce((sum, [, percent]) => sum + percent, 0)).toBe(100);
   });
 
   it('should have a default for a project without extras', () => {
     const extras = extrasOf({ ...projects[0], id: 'novo' });
     expect(extras.tagline).toBe(projects[0].category);
-    expect(extras.code).toBeUndefined();
     expect(extras.repository).toBeUndefined();
     for (const { background, ink, accent } of [extras.brand.dark, extras.brand.light]) {
       expect(contrast(background, ink)).toBeGreaterThanOrEqual(4.5);

@@ -157,7 +157,7 @@ export class ProjectTuner {
     if (!this.dial) return;
     const rect = this.dialCanvas().nativeElement.getBoundingClientRect();
     const distance = event.clientX - rect.left - rect.width / 2;
-    this.tuneTo(Math.round(this.spring.position + distance / this.dial.unit));
+    this.tuneTo(Math.round(this.spring.position + this.dial.stationsAt(distance)));
   }
 
   private tuneTo(target: number): void {

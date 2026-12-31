@@ -1,6 +1,7 @@
 import { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { LanguageService } from '../../core/services/language.service';
+import { codeSamplesOf } from '../../data/code-samples';
 import { projects } from '../../data/portfolio-content';
 import { Project } from '../../models/project.model';
 import { ProjectApi } from './api/project-api';
@@ -155,14 +156,23 @@ describe('projects section versions that start with the cover', () => {
     }
   });
 
-  it('Código: should show the code of the chosen project, linked to its commit', async () => {
+  it('Código: should show another piece of code each time a project is opened, linked to its commit', async () => {
     const { root, press } = await render(ProjectCode);
     await press('ArrowLeft');
-    const link = root.querySelector<HTMLAnchorElement>('.file')!;
-    expect(link.href).toMatch(/^https:\/\/github\.com\/jgltrindade\/NAD\/blob\/[0-9a-f]{40}\/js\/prancha-3d\.js#L71-L77$/);
-    const lines = [...root.querySelectorAll<HTMLLIElement>('.lines li')];
-    expect(lines.map((line) => line.value)).toEqual([71, 72, 73, 74, 75, 76, 77]);
-    expect(lines[0].textContent!.trim()).toBe('function proj(p) {');
+    const seen = new Set<string>();
+    const samples = codeSamplesOf(projects.at(-1)!);
+    for (let i = 0; i < samples.length; i++) {
+      const { href } = root.querySelector<HTMLAnchorElement>('.file')!;
+      const { lines, firstLine } = samples.find(({ url }) => url === href)!;
+      seen.add(href);
+      const items = [...root.querySelectorAll<HTMLLIElement>('.lines li')];
+      expect(items.map((item) => item.value)).toEqual(lines.map((_, k) => firstLine + k));
+      expect(items[0].textContent!.trim()).toBe(lines[0]);
+      await press('ArrowRight');
+      await press('ArrowLeft');
+    }
+    // Só repete depois de mostrar todos.
+    expect(seen.size).toBe(samples.length);
   });
 
   it('Código: should move the edge with the keyboard without changing the project', async () => {
@@ -227,6 +237,59 @@ describe('projects section versions that start with the cover', () => {
     expect(images[0]).toContain('vagaaqui-capa');
   });
 
+  it('API: should type the response once it is on the screen', async () => {
+    let appear = () => {};
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
+          appear = () => callback([{ isIntersecting: false }, { isIntersecting: true }]);
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    // Os quadros da animação andam só quando o teste manda.
+    let frames: FrameRequestCallback[] = [];
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => frames.push(callback));
+    try {
+      const { fixture, root, click } = await render(ProjectApi);
+      const advance = async (ms: number) => {
+        const due = frames;
+        frames = [];
+        due.forEach((callback) => callback(performance.now() + ms));
+        await fixture.whenStable();
+      };
+      const body = root.querySelector('.response__body')!;
+      const pending = () => body.querySelectorAll('li.untyped').length;
+      const lines = body.querySelectorAll('li').length;
+      const json = () => JSON.parse(body.textContent!);
+      // O texto inteiro já está na página; só não aparece ainda.
+      expect(json().nome).toBe('PsicoSaaS');
+      expect(pending()).toBe(lines);
+
+      appear();
+      await fixture.whenStable();
+      await advance(200);
+      expect(pending()).toBeGreaterThan(0);
+      expect(pending()).toBeLessThan(lines);
+      expect(body.querySelectorAll('.cursor').length).toBeGreaterThan(0);
+      expect(json().nome).toBe('PsicoSaaS');
+
+      await advance(5000);
+      expect(pending()).toBe(0);
+      expect(body.querySelector('.cursor')).toBeNull();
+
+      await click(root.querySelectorAll('.tabs button')[1]);
+      expect(pending()).toBeGreaterThan(0);
+      await advance(5000);
+      expect(pending()).toBe(0);
+      expect(body.textContent).toContain(projects[0].highlights[0].items.pt[0]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('API: should copy the response', async () => {
     const { root, click } = await render(ProjectApi);
     const writeText = vi.fn().mockResolvedValue(undefined);
@@ -253,7 +316,7 @@ describe('projects section versions that start with the cover', () => {
     expect(usable('.more').length).toBe(0);
   });
 
-  it('Uma legenda: should show the project under the mouse until one is chosen', async () => {
+  it('Uma legenda: should show the project under the mouse and open its details on click', async () => {
     const { fixture, root, click } = await render(ProjectCaption);
     const tiles = root.querySelectorAll('.tile');
     const hover = async (index: number) => {
@@ -269,9 +332,15 @@ describe('projects section versions that start with the cover', () => {
     expect(title()).toContain('Altum Morada');
     await hover(3);
     expect(title()).toContain('FornoHub');
+    const dialog = root.querySelector('dialog')!;
+    expect(dialog.open).toBe(false);
     await click(tiles[4]);
-    await hover(0);
+    expect(dialog.open).toBe(true);
+    expect(dialog.querySelector('h3')!.textContent).toBe('IrrigaTON');
     expect(title()).toContain('IrrigaTON');
-    expect(tiles[4].getAttribute('aria-pressed')).toBe('true');
+    await click(dialog.querySelector('.close'));
+    expect(dialog.open).toBe(false);
+    await hover(0);
+    expect(title()).toContain('PsicoSaaS');
   });
 });

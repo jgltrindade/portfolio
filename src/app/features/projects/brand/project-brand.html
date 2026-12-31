@@ -2,24 +2,32 @@
 @let lang = i18n.lang();
 @let colors = brand();
 
+<!-- Cor e malha da faixa. O componente leva esta camada para trás dos efeitos de fundo da seção. -->
+<div #layer class="layer container" [class.is-placed]="placed()" aria-hidden="true">
+  <div class="layer__band" [style.--brand-background]="colors.background">
+    <canvas #canvas width="0" height="0"></canvas>
+  </div>
+</div>
+
 <div class="brand" role="region" [attr.aria-label]="t.preview.label" [class.is-live]="selection.changed()">
   <div
     #band
     class="band"
+    [class.is-clear]="placed()"
     [class.is-back]="selection.backwards()"
     [style.--brand-background]="colors.background"
     [style.--brand-ink]="colors.ink"
     [style.--brand-accent]="colors.accent"
     (pointerdown)="onSwipe($event)"
   >
-    <canvas #canvas aria-hidden="true" width="0" height="0"></canvas>
-
     <!-- Todos no mesmo espaço: o mais alto define a altura da faixa, que não muda ao trocar de projeto. -->
     <div class="band__stack" [class.is-changing]="active() !== shown()">
       @for (project of projects(); track project.id; let i = $index) {
         @let isShown = i === shown();
         @let name = names()[i];
-        <article
+        <!-- Não é um <article>: os efeitos de fundo desviam deles inteiros, e aqui só devem desviar do texto e da imagem. -->
+        <div
+          role="article"
           class="project"
           [class.is-active]="isShown"
           [attr.inert]="isShown ? null : ''"
@@ -65,7 +73,7 @@
             <p class="stack">{{ project.technologies.join(', ') }}</p>
             <app-project-links more [project]="project" (details)="details.set(project)" />
           </div>
-        </article>
+        </div>
       }
     </div>
   </div>

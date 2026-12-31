@@ -13,6 +13,11 @@ describe('highlight', () => {
     expect(of('comment')).toEqual(['// public string']);
   });
 
+  it('should understand the triple quotes of C#', () => {
+    expect(highlight('Query<long>($"""').at(-1)).toEqual({ text: '$"""', kind: 'string' });
+    expect(highlight('""").First()')[0]).toEqual({ text: '"""', kind: 'string' });
+  });
+
   it('should accept an empty line', () => {
     expect(highlight('')).toEqual([]);
   });

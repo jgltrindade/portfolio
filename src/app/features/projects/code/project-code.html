@@ -46,14 +46,22 @@
         <span class="grip"><app-icon name="chevron-left" /><app-icon name="chevron-right" /></span>
       </div>
 
-      <div class="panel__body">
-        @if (extras().code; as code) {
+      <div #body class="panel__body">
+        @if (code(); as code) {
           <p class="note">{{ code.note[lang] }}</p>
-          <a class="file" [href]="codeUrl()" target="_blank" rel="noopener noreferrer">
+          <a class="file" [href]="code.url" target="_blank" rel="noopener noreferrer">
             <span class="file__name">{{ fileName() }}</span>
             <span class="file__link">{{ c.github }}</span>
             <span class="visually-hidden">{{ i18n.t().a11y.opensInNewTab }}</span>
           </a>
+          <!-- Largura do painel em que nenhuma linha quebra (pullLimit). -->
+          <span
+            #ruler
+            class="ruler"
+            aria-hidden="true"
+            [style.--digits]="digits() + 'ch'"
+            [style.--longest]="longestLine() + 'ch'"
+          ></span>
           <ol class="lines" role="list" [style.--digits]="digits() + 'ch'">
             @for (line of lines(); track line.number) {
               <li [value]="line.number">

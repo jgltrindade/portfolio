@@ -3,7 +3,7 @@
 @let lang = i18n.lang();
 @let current = projects()[active()];
 
-<div class="api" role="region" [attr.aria-label]="t.preview.label" [class.is-live]="interacted()">
+<div class="api" role="region" [attr.aria-label]="t.preview.label" [class.is-live]="selection.changed()">
   <div class="request">
     <span class="request__method">GET</span>
     <code>{{ a.path }}</code>
@@ -57,21 +57,34 @@
       <span class="response__status">200 OK</span>
       <button type="button" (click)="copy()">{{ copyLabel() }}</button>
     </div>
-    <div class="response__body" role="region" tabindex="0" [attr.aria-label]="a.response">
-      @for (key of [request() + active() + lang]; track key) {
-        <ol role="list">
-          @for (line of lines(); track $index) {
-            <li [style.--indent]="line.indent" [style.--index]="$index">
-              @if (line.key) {<span class="keyword">"{{ line.key }}"</span>: }
-              @if (line.href) {<a class="type" [href]="line.href" target="_blank" rel="noopener noreferrer">{{ line.text }}</a>}
-              @else {<span [class]="line.kind">{{ line.text }}</span>}{{ line.end }}
-              @if (line.isImage) {
-                <img [src]="line.href" alt="" width="960" height="600" loading="lazy" draggable="false" />
-              }
-            </li>
-          }
-        </ol>
-      }
+    <div #body class="response__body" role="region" tabindex="0" [attr.aria-label]="a.response">
+      @let typing = typed();
+      <ol role="list">
+        @for (line of lines(); track $index) {
+          <!-- O que falta digitar já ocupa o seu lugar, invisível. -->
+          @let count = typing - line.textFrom;
+          @let shown = line.text.slice(0, count > 0 ? count : 0);
+          @let rest = line.text.slice(shown.length);
+          @let isDone = typing >= line.typedTo;
+          <li [style.--indent]="line.indent" [class.untyped]="typing <= line.typedFrom">
+            @if (line.key) {<span class="keyword">"{{ line.key }}"</span>: }
+            @if (line.href) {<a class="type" [href]="line.href" target="_blank" rel="noopener noreferrer">{{ shown }}@if (!isDone) {<i class="cursor"></i>}<span class="untyped">{{ rest }}</span></a>}
+            @else {<span [class]="line.kind">{{ shown }}@if (!isDone) {<i class="cursor"></i>}<span class="untyped">{{ rest }}</span></span>}
+            <span [class.untyped]="!isDone">{{ line.end }}</span>
+            @if (line.isImage) {
+              <img
+                [class.untyped]="!isDone"
+                [src]="line.href"
+                alt=""
+                width="960"
+                height="600"
+                loading="lazy"
+                draggable="false"
+              />
+            }
+          </li>
+        }
+      </ol>
     </div>
   </div>
 

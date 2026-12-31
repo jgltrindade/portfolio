@@ -97,6 +97,9 @@ h3 {
 .card__more {
   display: grid;
   grid-template-rows: 0fr;
+  // O texto tem a largura do card aberto: sem isto, o último card alargaria a rolagem da fileira.
+  position: relative;
+  overflow-x: clip;
   opacity: 0;
   transition:
     grid-template-rows 0.45s var(--ease),

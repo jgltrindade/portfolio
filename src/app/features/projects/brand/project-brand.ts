@@ -42,7 +42,7 @@ const LETTER_EM = 0.6;
 /**
  * Marca: uma faixa de ponta a ponta na cor do projeto, com o nome dele em letras gigantes e a capa.
  * Um clique na imagem passa para as outras telas. Na troca de projeto, a cor atravessa a malha da faixa em onda
- * (brand-mesh.ts).
+ * (brand-mesh.ts). Os efeitos de fundo da seção passam por cima da cor e por trás do conteúdo da faixa.
  */
 @Component({
   selector: 'app-project-brand',
@@ -65,6 +65,7 @@ export class ProjectBrand {
   private readonly window = this.document.defaultView as Window & typeof globalThis;
   private readonly phone = mediaQuery(PHONE);
   private readonly reducedMotion = mediaQuery(REDUCED_MOTION);
+  private readonly layer = viewChild.required<ElementRef<HTMLElement>>('layer');
   private readonly band = viewChild.required<ElementRef<HTMLElement>>('band');
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
 
@@ -76,6 +77,8 @@ export class ProjectBrand {
   /** Imagem do projeto. A primeira é a capa. */
   protected readonly screen = linkedSignal({ source: this.shown, computation: () => 0 });
 
+  /** A cor da faixa já está atrás dos efeitos da seção. */
+  protected readonly placed = signal(false);
   protected readonly brand = computed(() => this.colorsOf(this.shown()));
 
   /** Largura do nome em `em`: com ela, o CSS calcula o maior tamanho de letra que cabe na faixa. */
@@ -144,18 +147,35 @@ export class ProjectBrand {
   }
 
   private setUp(destroyRef: DestroyRef): void {
+    let layer: HTMLElement | undefined;
+    let width = 0;
+    let height = 0;
     const resize = new this.window.ResizeObserver(() => {
-      const { clientWidth, clientHeight } = this.band().nativeElement;
-      this.mesh?.resize(clientWidth, clientHeight, this.phone() ? PHONE_SIDE : DESKTOP_SIDE);
+      const band = this.band().nativeElement;
+      layer?.style.setProperty('--band-top', `${topWithin(band, band.closest('.container'))}px`);
+      layer?.style.setProperty('--band-height', `${band.offsetHeight}px`);
+      this.placed.set(true);
+      if (band.clientWidth === width && band.clientHeight === height) return;
+      width = band.clientWidth;
+      height = band.clientHeight;
+      this.mesh?.resize(width, height, this.phone() ? PHONE_SIDE : DESKTOP_SIDE);
     });
     afterNextRender(() => {
+      const band = this.band().nativeElement;
+      const container = band.closest('.container');
       this.mesh = new BrandMesh(this.window, this.canvas().nativeElement, this.brand());
-      resize.observe(this.band().nativeElement);
+      layer = this.layer().nativeElement;
+      container?.before(layer);
+      resize.observe(band);
+      // O texto acima da faixa também muda de altura (idioma, largura da tela).
+      if (container) resize.observe(container);
       void this.measureNames();
     });
     destroyRef.onDestroy(() => {
       resize.disconnect();
       this.mesh?.destroy();
+      // Fora do lugar de origem, o Angular não a remove junto com o componente.
+      layer?.remove();
     });
   }
 
@@ -168,4 +188,15 @@ export class ProjectBrand {
     context.font = font;
     this.measure.set((text) => context.measureText(text).width / 100 + text.length * NAME_SPACING_EM);
   }
+}
+
+/** Distância do topo de `element` ao de `ancestor`, sem contar transformações (a seção encolhe ao sair da tela). */
+function topWithin(element: HTMLElement, ancestor: Element | null): number {
+  let top = 0;
+  let current: Element | null = element;
+  while (current instanceof HTMLElement && current !== ancestor && ancestor?.contains(current)) {
+    top += current.offsetTop;
+    current = current.offsetParent;
+  }
+  return current === ancestor ? top : top - ((ancestor as HTMLElement | null)?.offsetTop ?? 0);
 }

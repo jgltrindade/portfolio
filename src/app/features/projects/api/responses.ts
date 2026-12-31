@@ -1,3 +1,4 @@
+import { CodeSample } from '../../../data/code-samples';
 import { Lang } from '../../../models/localized.model';
 import { ProjectExtras } from '../../../models/project-extras.model';
 import { Project } from '../../../models/project.model';
@@ -10,6 +11,8 @@ export type Request = (typeof REQUESTS)[number];
 interface Context {
   project: Project;
   extras: ProjectExtras;
+  /** Um trecho do código do projeto. */
+  sample?: CodeSample;
   name: string;
   lang: Lang;
   t: UiText['projects'];
@@ -18,7 +21,7 @@ interface Context {
 }
 
 /** Resposta de cada pedido, montada com os dados do portfólio. Campos sem informação ficam de fora. */
-export function responseTo(request: Request, { project, extras, name, lang, t, urlOf }: Context): Json {
+export function responseTo(request: Request, { project, extras, sample, name, lang, t, urlOf }: Context): Json {
   const { keys } = t.preview.api;
   switch (request) {
     case 'project':
@@ -38,7 +41,7 @@ export function responseTo(request: Request, { project, extras, name, lang, t, u
         [keys.highlights]: project.highlights.flatMap((group) => group.items[lang]),
       };
     case 'code': {
-      const { code, repository } = extras;
+      const { repository } = extras;
       return {
         [keys.project]: name,
         ...(repository && {
@@ -46,12 +49,12 @@ export function responseTo(request: Request, { project, extras, name, lang, t, u
           ...(repository.tests && { [keys.tests]: repository.tests }),
           [keys.checkedOn]: repository.checkedOn,
         }),
-        ...(code && {
+        ...(sample && {
           [keys.sample]: {
-            [keys.file]: code.file,
-            [keys.line]: code.firstLine,
-            [keys.does]: code.note[lang],
-            [keys.link]: `${project.repositoryUrl}/blob/${code.commit}/${encodeURI(code.file)}#L${code.firstLine}`,
+            [keys.file]: sample.file,
+            [keys.line]: sample.firstLine,
+            [keys.does]: sample.note[lang],
+            [keys.link]: sample.url,
           },
         }),
       };

@@ -10,8 +10,8 @@ import { NONE, ProjectSelection } from '../shared/selection';
 const HOVER_MS = 130;
 
 /**
- * Uma legenda: todas as capas em uma grade e um só texto, que muda conforme a capa escolhida. Passar o mouse mostra;
- * um clique ou toque fixa.
+ * Uma legenda: todas as capas em uma grade e um só texto, que muda conforme a capa. Passar o mouse mostra a legenda;
+ * um clique ou toque abre os detalhes do projeto.
  */
 @Component({
   selector: 'app-project-caption',
@@ -20,8 +20,8 @@ const HOVER_MS = 130;
   styleUrl: './project-caption.scss',
   templateUrl: './project-caption.html',
   host: {
-    '(keydown.arrowleft)': 'step(-1)',
-    '(keydown.arrowright)': 'step(1)',
+    '(keydown.arrowleft)': 'selection.step(-1)',
+    '(keydown.arrowright)': 'selection.step(1)',
   },
 })
 export class ProjectCaption {
@@ -37,7 +37,6 @@ export class ProjectCaption {
   /** No celular, o texto fica entre as capas, perto de todas: logo depois da primeira fileira completa. */
   protected readonly tilesBeforeCaption = computed(() => (this.projects().length % 2 ? 3 : 2));
 
-  private pinned = false;
   private hoverTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
@@ -49,20 +48,15 @@ export class ProjectCaption {
     return columns - (this.projects().length % columns);
   }
 
-  protected pin(index: number): void {
+  protected open(index: number): void {
     this.cancelHover();
-    this.pinned = true;
     this.selection.choose(index);
-  }
-
-  protected step(delta: number): void {
-    this.pinned = true;
-    this.selection.step(delta);
+    this.details.set(this.projects()[index]);
   }
 
   protected onHover(index: number, event: PointerEvent): void {
     this.cancelHover();
-    if (event.pointerType !== 'mouse' || this.pinned) return;
+    if (event.pointerType !== 'mouse') return;
     if (this.active() === NONE) this.selection.choose(index);
     else this.hoverTimer = setTimeout(() => this.selection.choose(index), HOVER_MS);
   }

@@ -7,17 +7,6 @@ export interface BrandColors {
   accent: string;
 }
 
-/** Trecho de código copiado do repositório, sem alterações. */
-export interface CodeSample {
-  /** Commit de onde o trecho saiu: o link continua certo mesmo que o arquivo mude depois. */
-  commit: string;
-  file: string;
-  firstLine: number;
-  /** O que o trecho faz, em uma frase. */
-  note: Localized;
-  lines: string[];
-}
-
 /** Números lidos do repositório, com a data da leitura. */
 export interface RepositoryFacts {
   /** ISO, ex.: `2026-12-31`. */
@@ -38,6 +27,5 @@ export interface ProjectExtras {
     picture: string;
   };
   brand: { dark: BrandColors; light: BrandColors };
-  code?: CodeSample;
   repository?: RepositoryFacts;
 }

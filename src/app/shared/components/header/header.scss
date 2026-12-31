@@ -6,7 +6,6 @@
 // A troca anima só opacity, transform e translate: sem recalcular layout nem redimensionar
 // áreas com backdrop-filter, o que mantém a transição fluida também no Firefox.
 :host {
-  --header-inset: 0rem; // recuo extra da bolha em relação às margens do conteúdo
   --pad-start: var(--space-6); // espaço interno da bolha
   --pad-end: var(--space-4);
   --morph: 320ms var(--ease);
@@ -16,10 +15,6 @@
   z-index: 50;
   display: block;
   pointer-events: none; // cliques nas margens vazias passam para a página
-
-  @include md {
-    --header-inset: clamp(1rem, 6vw - 2rem, 3.5rem);
-  }
 
   @include below-md {
     --pad-start: var(--space-5);
@@ -68,6 +63,7 @@
     @include glass;
     top: var(--header-offset);
     left: 50%;
+    // Igual a --header-w, mas sem contar a barra de rolagem.
     width: min(
       100% - 2 * (var(--gutter) + var(--header-inset)),
       var(--container) - 2 * var(--header-inset)

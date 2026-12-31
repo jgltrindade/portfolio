@@ -13,11 +13,12 @@
     <button
       type="button"
       class="tile"
+      aria-haspopup="dialog"
+      [class.is-active]="i === active()"
       [class.is-after]="i >= tilesBeforeCaption()"
       [style.--picture]="extras()[i].cover.picture"
-      [attr.aria-label]="i18n.text(project.name)"
-      [attr.aria-pressed]="i === active()"
-      (click)="pin(i)"
+      [attr.aria-label]="t.preview.details + ': ' + i18n.text(project.name)"
+      (click)="open(i)"
       (pointerenter)="onHover(i, $event)"
       (pointerleave)="cancelHover()"
     >

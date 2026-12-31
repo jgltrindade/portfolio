@@ -37,13 +37,13 @@ O painel de estilos ou o parâmetro `projetos` na URL trocam o carrossel por uma
 | --- | --- | --- |
 | `persianas` | Um projeto aberto e uma lâmina para cada um dos outros. | `blinds/` |
 | `baralho` | Um monte de cartas: a de cima é jogada para o lado e, virada, mostra as outras telas do projeto. | `deck/` |
-| `sintonia` | Um rádio em que cada projeto é uma estação. Fora dela, a tela e o texto viram chiado de triângulos. | `tuner/` |
-| `codigo` | A capa e, na frente dela, um trecho de código do repositório. A beira de triângulos é arrastável. | `code/` |
+| `sintonia` | Um rádio de botão giratório em que cada projeto é uma estação. Fora dela, a tela e o texto viram chiado de triângulos. | `tuner/` |
+| `codigo` | A capa e, na frente dela, um trecho de código do repositório, diferente a cada vez que o projeto é aberto. A beira de triângulos é arrastável. | `code/` |
 | `marca` | Uma faixa na cor do projeto, com o nome gigante e a capa. | `brand/` |
 | `grade` | Um mosaico de capas com filtros por tecnologia. A escolhida cresce. | `grid/` |
-| `api` | Cada projeto é a resposta de um pedido (`GET /projetos/vagaaqui`), ao lado da capa. | `api/` |
-| `detalhe` | Uma fileira de recortes das capas. O escolhido abre a capa inteira. | `close-up/` |
-| `legenda` | Todas as capas em uma grade, com um só texto. | `caption/` |
+| `api` | Cada projeto é a resposta de um pedido (`GET /projetos/vagaaqui`), digitada ao lado da capa. | `api/` |
+| `detalhe` | Uma fileira de recortes das capas, centralizada nas telas grandes. O escolhido abre a capa inteira. | `close-up/` |
+| `legenda` | Todas as capas em uma grade, com um só texto. Um clique na capa abre os detalhes. | `caption/` |
 
 Nas Persianas e na Sintonia, as imagens do projeto trocam sozinhas a cada 5 s (pausam com o mouse em cima). As versões, menos o carrossel e as Persianas, dividem as peças de `shared/`. Da versão Código em diante, a capa (primeira imagem do projeto) vem sempre antes das outras telas. Sem o parâmetro, o site continua com o carrossel e nem baixa o código das outras versões. A lista fica em `src/app/models/projects-layout.model.ts`.
 
@@ -61,11 +61,13 @@ Todo o conteúdo fica em arquivos tipados, separados dos componentes:
 | Arquivo | Conteúdo |
 |---|---|
 | `src/app/data/portfolio-content.ts` | Perfil, disponibilidade, foto, experiências, projetos, tecnologias, formação e idiomas |
-| `src/app/data/project-extras.ts` | O que só as versões em teste da seção de projetos usam: frase curta, enquadramento da capa, cores da marca, trecho de código, linguagens e número de testes. É opcional: um projeto novo funciona sem isto |
+| `src/app/data/project-extras.ts` | O que só as versões em teste da seção de projetos usam: frase curta, enquadramento da capa, cores da marca, linguagens e número de testes. É opcional: um projeto novo funciona sem isto |
+| `src/app/data/code-samples.ts` | Trechos de código dos projetos (cinco de cada), copiados dos repositórios sem alterações, com o link para as linhas no GitHub. Também é opcional |
 | `src/app/core/i18n/ui-text.ts` | Textos de interface PT/EN (navegação, hero, títulos de seção, rótulos, acessibilidade, SEO) |
 | `src/styles.scss` | Tokens de design (cores dos temas, tipografia, espaçamento, raio, movimento), malha de fundo (`.mesh-bg`), entrada (`.enter`) e surgimento ao rolar (`.reveal`) |
 | `src/app/shared/components/tech-icon/tech-icons.ts` | Ícones das tecnologias e o mapa nome → ícone (tecnologia sem entrada aparece sem ícone) |
 | `src/index.html` | Meta tags iniciais, Open Graph, fontes e script anti-flash do tema |
+| `angular.json` | Build. Deixe `inlineCritical` em `false`: os desenhos em canvas leem as cores do tema no CSS e, se ele chegar depois, ficam com as do tema escuro |
 
 Regras de integridade: campos vazios (`''` ou `[]`) são **ocultados** no site. Não preencha links, stacks, instituições ou status sem confirmação — nunca use URLs fictícias.
 
@@ -110,7 +112,7 @@ As seções Sobre, Projetos e Formação têm um fundo animado de triângulos. P
 | M | `'whale'` | Baleia: atravessa a seção com o filhote, no meio do plâncton |
 | N | `'black-hole'` | Buraco negro: um disco gira em volta dele e curva a imagem de quem passa por trás |
 | O | `'jellyfish'` | Águas-vivas: atravessam a seção pulsando e acendem os tentáculos |
-| P | `'christmas'` | Natal: pinheiro com pisca-pisca e neve que se acumula em cima do conteúdo |
+| P | `'christmas'` | Natal: pinheiro com pisca-pisca e neve que se acumula em cima do conteúdo (nos projetos, só em cima do título) |
 | Q | `'gift'` | Natal: a seção vira um presente, com fita, laço e presentinhos que caem no chão e abrem a tampa soltando triângulos |
 | R | `'sleigh'` | Natal: as renas, com a do nariz que brilha na ponta, puxam o trenó do Papai Noel pela seção e deixam um rastro de pó de estrela |
 | – | `'none'` | Sem fundo |

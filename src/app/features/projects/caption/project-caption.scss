@@ -70,7 +70,7 @@
     opacity: 0.8;
   }
 
-  &[aria-pressed='true'] {
+  &.is-active {
     box-shadow:
       0 0 0 2px var(--color-bg),
       0 0 0 4px var(--color-accent);

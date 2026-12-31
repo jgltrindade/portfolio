@@ -4,11 +4,13 @@ import {
   DOCUMENT,
   DestroyRef,
   ElementRef,
+  afterNextRender,
   afterRenderEffect,
   computed,
   inject,
   input,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { LanguageService } from '../../../core/services/language.service';
@@ -24,10 +26,12 @@ import { NONE, ProjectSelection } from '../shared/selection';
 
 /** Um pouco mais que a abertura do card (project-close-up.scss), em ms. */
 const FOLLOW_MS = 540;
+/** Telas em que a fileira começa pelo meio, com sobra igual dos dois lados. */
+const WIDE = '(min-width: 96rem)';
 
 /**
  * Detalhe: uma fileira com um pedaço da ilustração da capa de cada projeto. O escolhido se abre, mostra a capa
- * inteira e uma frase; o resto fica no painel de detalhes.
+ * inteira e uma frase; o resto fica no painel de detalhes. Nas telas grandes, a fileira começa centralizada.
  */
 @Component({
   selector: 'app-project-close-up',
@@ -47,6 +51,7 @@ export class ProjectCloseUp {
 
   private readonly window = inject(DOCUMENT).defaultView as Window & typeof globalThis;
   private readonly reducedMotion = mediaQuery(REDUCED_MOTION);
+  private readonly wide = mediaQuery(WIDE);
   private readonly strip = viewChild.required<ElementRef<HTMLElement>>('strip');
 
   protected readonly details = signal<Project | null>(null);
@@ -60,8 +65,17 @@ export class ProjectCloseUp {
     afterRenderEffect(() => {
       const index = this.active();
       if (index !== NONE) this.follow(this.strip().nativeElement.children[index] as HTMLElement);
+      // Ao fechar, a fileira volta ao meio.
+      else if (untracked(() => this.selection.changed() && this.wide())) this.follow();
     });
-    inject(DestroyRef).onDestroy(() => this.stopFollowing());
+    const destroyRef = inject(DestroyRef);
+    destroyRef.onDestroy(() => this.stopFollowing());
+    if (!this.window.ResizeObserver) return;
+    const resize = new this.window.ResizeObserver(() => {
+      if (this.active() === NONE && this.wide()) this.strip().nativeElement.scrollLeft = this.middleOf();
+    });
+    afterNextRender(() => resize.observe(this.strip().nativeElement));
+    destroyRef.onDestroy(() => resize.disconnect());
   }
 
   /** Um clique no projeto aberto fecha. */
@@ -85,8 +99,16 @@ export class ProjectCloseUp {
     this.window.cancelAnimationFrame?.(this.frame);
   }
 
-  /** Mantém o card no meio da fileira enquanto ele cresce e o anterior encolhe. */
-  private follow(card: HTMLElement): void {
+  /** Rolagem que deixa no meio da tela o card ou, sem ele, a fileira inteira. */
+  private middleOf(card?: HTMLElement): number {
+    const { children, clientWidth } = this.strip().nativeElement;
+    const first = card ?? (children[0] as HTMLElement);
+    const last = card ?? (children[children.length - 1] as HTMLElement);
+    return (first.offsetLeft + last.offsetLeft + last.offsetWidth - clientWidth) / 2;
+  }
+
+  /** Mantém o card, ou a fileira, no meio enquanto um cresce e o outro encolhe. */
+  private follow(card?: HTMLElement): void {
     this.stopFollowing();
     if (!this.window.ResizeObserver) return;
     const strip = this.strip().nativeElement;
@@ -94,8 +116,7 @@ export class ProjectCloseUp {
     const start = this.window.performance.now();
     const tick = (now: number) => {
       const progress = this.reducedMotion() ? 1 : clamp((now - start) / FOLLOW_MS);
-      const target = card.offsetLeft + (card.offsetWidth - strip.clientWidth) / 2;
-      strip.scrollLeft = from + (target - from) * (1 - (1 - progress) ** 3);
+      strip.scrollLeft = from + (this.middleOf(card) - from) * (1 - (1 - progress) ** 3);
       if (progress < 1) this.frame = this.window.requestAnimationFrame(tick);
     };
     this.frame = this.window.requestAnimationFrame(tick);

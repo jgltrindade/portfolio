@@ -8,7 +8,7 @@ export interface Token {
 /** Na ordem dos grupos da expressão abaixo. */
 const KINDS: TokenKind[] = ['comment', 'string', 'keyword', 'number', 'type'];
 const TOKENS =
-  /(\/\/.*$)|(\$?"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(public|private|protected|static|readonly|const|var|let|new|return|if|else|for|foreach|while|switch|throw|await|async|function|this|is|null|out|true|false|bool|int|long|double|decimal|string)\b|\b(\d[\d.]*m?)\b|\b([A-Z]\w*)\b/g;
+  /(\/\/.*$)|(\$?"{3}|\$?"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(public|private|protected|static|readonly|const|var|let|new|return|if|else|for|foreach|while|switch|throw|await|async|function|using|case|when|try|catch|in|not|with|typeof|undefined|this|is|null|out|true|false|bool|byte|int|long|double|decimal|string|object)\b|\b(\d[\d.]*m?)\b|\b([A-Z]\w*)\b/g;
 
 /** Separa uma linha de C#, TypeScript ou JavaScript em partes para colorir (ver `_syntax.scss`). */
 export function highlight(line: string): Token[] {
